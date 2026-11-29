@@ -3,29 +3,30 @@
 #include <stdexcept>
 #include <string>
 
+#include "base-types.hpp"
 #include "rectangle.hpp"
 
 namespace melnikov
 {
-  const std::string INV_WIDTH = "Invalid rectangle width";
-  const std::string INV_HEIGHT = "Invalid rectangle height";
-  const std::string INV_COORDS = "Invalid coordinates";
-  const std::string INV_SCALE_FAC = "Invalid scale factor";
+  const std::string inv_width = "Invalid rectangle width";
+  const std::string inv_height = "Invalid rectangle height";
+  const std::string inv_coords = "Invalid coordinates";
+  const std::string inv_scale_fac = "Invalid scale factor";
 
   Rectangle::Rectangle(double width, double height, point_t center):
     data_{width, height, center}
   {
     if (!std::isfinite(width) || width <= 0.0)
     {
-      throw std::invalid_argument(INV_WIDTH);
+      throw std::invalid_argument(inv_width);
     }
     if (!std::isfinite(height) || height <= 0.0)
     {
-      throw std::invalid_argument(INV_HEIGHT);
+      throw std::invalid_argument(inv_height);
     }
     if (!std::isfinite(center.x) || !std::isfinite(center.y))
     {
-      throw std::invalid_argument(INV_COORDS);
+      throw std::invalid_argument(inv_coords);
     }
   }
 
@@ -43,7 +44,7 @@ namespace melnikov
   {
     if (!std::isfinite(dx) || !std::isfinite(dy))
     {
-      throw std::invalid_argument(INV_COORDS);
+      throw std::invalid_argument(inv_coords);
     }
     data_.pos.x += dx;
     data_.pos.y += dy;
@@ -53,7 +54,7 @@ namespace melnikov
   {
     if (!std::isfinite(center.x) || !std::isfinite(center.y))
     {
-      throw std::invalid_argument(INV_COORDS);
+      throw std::invalid_argument(inv_coords);
     }
     data_.pos = center;
   }
@@ -62,7 +63,7 @@ namespace melnikov
   {
     if (!std::isfinite(k) || k <= 0.0)
     {
-      throw std::invalid_argument(INV_SCALE_FAC);
+      throw std::invalid_argument(inv_scale_fac);
     }
     data_.height *= k;
     data_.width *= k;

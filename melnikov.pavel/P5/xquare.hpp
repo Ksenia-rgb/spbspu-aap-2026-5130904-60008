@@ -1,6 +1,7 @@
 #ifndef XQUARE_HPP
 #define XQUARE_HPP
 
+#include "base-types.hpp"
 #include "shape.hpp"
 
 namespace melnikov
