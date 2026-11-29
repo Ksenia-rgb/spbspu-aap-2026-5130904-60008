@@ -15,7 +15,7 @@ int main()
     return 1;
   }
 
-  int razmer_stroki = input.size();
+  int razmerstroki = input.size();
 
   char *stroka = nullptr;
   char *sostav = nullptr;
@@ -48,8 +48,8 @@ int charpovtor(const char *stroka, int razmerstroki, char *sostavpovtora) noexce
 {
   int count = 0;
 
-  for (int i = 0; i < razmer_stroki; ++i) {
-    for (int j = i + 1; j < razmer_stroki; ++j) {
+  for (int i = 0; i < razmerstroki; ++i) {
+    for (int j = i + 1; j < razmerstroki; ++j) {
       if (stroka[i] == stroka[j]) {
         sostavpovtora[count] = stroka[i];
         count++;
