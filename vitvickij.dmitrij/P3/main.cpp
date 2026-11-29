@@ -152,7 +152,7 @@ namespace vitvickij
     }
 
     const int size = row * col;
-    std::unique_ptr< int[] > arr(new int[size]{});
+    const std::unique_ptr< int[] > arr(new int[size]{});
 
     for (int i = 0; i < row; ++i)
     {
@@ -182,7 +182,7 @@ namespace vitvickij
       for (int j = 1; j < col - 1; ++j)
       {
         const int current = arr[i * col + j];
-        bool is_Min = true;
+        bool is_min = true;
 
         for (int di = -1; di <= 1; ++di)
         {
@@ -195,18 +195,18 @@ namespace vitvickij
 
             if (current >= arr[(i + di) * col + (j + dj)])
             {
-              is_Min = false;
+              is_min = false;
               break;
             }
           }
 
-          if (!is_Min)
+          if (!is_min)
           {
             break;
           }
         }
 
-        if (is_Min)
+        if (is_min)
         {
           ++res;
         }
