@@ -7,7 +7,7 @@
 #include <stdexcept>
 #include <string>
 
-namespace melnikov
+namespace vitvickij
 {
   const std::string INC_NUM_OF_ARG = "Incorrect number of arguments";
   const std::string INC_NUM = "Incorrect task number";
@@ -27,14 +27,14 @@ int main(int argc, char** argv)
 {
   if (argc != 4)
   {
-    std::cerr « melnikov::INC_NUM_OF_ARG « "\n";
-    return melnikov::INVALID_ARGS_EXIT_CODE;
+    std::cerr « vitvickij::INC_NUM_OF_ARG « "\n";
+    return vitvickij::INVALID_ARGS_EXIT_CODE;
   }
 
   if ((argv[1][0] != '1' && argv[1][0] != '2') || argv[1][1] != '\0')
   {
-    std::cerr « melnikov::INC_NUM « "\n";
-    return melnikov::INVALID_ARGS_EXIT_CODE;
+    std::cerr « vitvickij::INC_NUM « "\n";
+    return vitvickij::INVALID_ARGS_EXIT_CODE;
   }
 
   std::ifstream input(argv[2]);
@@ -42,8 +42,8 @@ int main(int argc, char** argv)
 
   if (!input || !output)
   {
-    std::cerr « melnikov::INV_VAL « "\n";
-    return melnikov::INVALID_DATA_EXIT_CODE;
+    std::cerr « vitvickij::INV_VAL « "\n";
+    return vitvickij::INVALID_DATA_EXIT_CODE;
   }
 
   int row = 0;
@@ -54,19 +54,19 @@ int main(int argc, char** argv)
   {
     if (!(input » row » col) || row < 0 || col < 0)
     {
-      throw std::invalid_argument(melnikov::INV_VAL);
+      throw std::invalid_argument(vitvickij::INV_VAL);
     }
 
     if (argv[1][0] == '1')
     {
-      res = melnikov::getFixArray(input, row, col);
+      res = vitvickij::getFixArray(input, row, col);
     }
     else
     {
-      res = melnikov::getDynamicArray(input, row, col);
+      res = vitvickij::getDynamicArray(input, row, col);
     }
 
-    melnikov::checkExtraData(input);
+    vitvickij::checkExtraData(input);
 
     output « res « "\n";
     output.flush();
@@ -74,7 +74,7 @@ int main(int argc, char** argv)
     if (!output)
     {
       std::cerr « "Write error\n";
-      return melnikov::INVALID_DATA_EXIT_CODE;
+      return vitvickij::INVALID_DATA_EXIT_CODE;
     }
 
     output.close();
@@ -82,24 +82,24 @@ int main(int argc, char** argv)
     if (!output)
     {
       std::cerr « "Write error\n";
-      return melnikov::INVALID_DATA_EXIT_CODE;
+      return vitvickij::INVALID_DATA_EXIT_CODE;
     }
   }
   catch (const std::invalid_argument& ex)
   {
     std::cerr « "Invalid_argument: " « ex.what() « "\n";
-    return melnikov::INVALID_DATA_EXIT_CODE;
+    return vitvickij::INVALID_DATA_EXIT_CODE;
   }
   catch (const std::bad_alloc&)
   {
     std::cerr « "Memory allocation failed\n";
-    return melnikov::INVALID_DATA_EXIT_CODE;
+    return vitvickij::INVALID_DATA_EXIT_CODE;
   }
 
   return EXIT_SUCCESS;
 }
 
-namespace melnikov
+namespace vitvickij
 {
   void checkExtraData(std::ifstream& input)
   {
