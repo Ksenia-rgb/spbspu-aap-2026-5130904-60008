@@ -68,8 +68,8 @@ namespace ajdarbekov
       std::cin.get();
     }
 
-    int nextChar = std::cin.peek();
-    if ((nextChar != '\n' && nextChar != std::char_traits<char>::eof()) ||
+    const int NEXT_CHAR = std::cin.peek();
+    if ((NEXT_CHAR != '\n' && NEXT_CHAR != std::char_traits<char>::eof()) ||
         !std::isfinite(scale_point.x) || !std::isfinite(scale_point.y) ||
         !std::isfinite(k) || k <= 0.0) {
     throw std::invalid_argument(INVALID_ARGUMENT);
