@@ -15,15 +15,14 @@ int main()
     return 1;
   }
 
-  int razmerstroki = input.size();
+  const int razmerstroki = input.size();
 
   char *stroka = nullptr;
   char *sostav = nullptr;
   try {
     stroka = new char[razmerstroki + 1];
     sostav = new char[razmerstroki + 1];
-  }
-  catch(...){
+  } catch(...) {
     std::cerr << "out of memory" << "\n";
     return 1;
   }
@@ -65,11 +64,12 @@ int charpovtor(const char *stroka, int razmerstroki, char *sostavpovtora) noexce
 
 void ubratpovtor(char *sostavpovtora) noexcept
 {
-  int element[10000] = {0};
+  const int simvolov = 256;
+  int element[simvolov] = {0};
   int write = 0;
 
   for (int read = 0; sostavpovtora[read] != '\0'; ++read) {
-    unsigned char c = sostavpovtora[read];
+    const unsigned char c = sostavpovtora[read];
 
     if (element[c] == 0) {
       sostavpovtora[write] = c;
