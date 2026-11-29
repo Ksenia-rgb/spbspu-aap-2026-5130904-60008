@@ -1,8 +1,8 @@
 #include <iostream>
 #include <string>
 
-int char_povtor(const char *stroka, int razmer_stroki, char *sostav_povtora) noexcept;
-void ubrat_povtor(char *sostav_povtora) noexcept;
+int charpovtor(const char *stroka, int razmerstroki, char *sostavpovtora) noexcept;
+void ubratpovtor(char *sostavpovtora) noexcept;
 
 int main()
 {
@@ -20,21 +20,21 @@ int main()
   char *stroka = nullptr;
   char *sostav = nullptr;
   try {
-    stroka = new char[razmer_stroki + 1];
-    sostav = new char[razmer_stroki + 1];
+    stroka = new char[razmerstroki + 1];
+    sostav = new char[razmerstroki + 1];
   }
   catch(...){
     std::cerr << "out of memory" << "\n";
     return 1;
   }
-  for (int i = 0; i < razmer_stroki; ++i) {
+  for (int i = 0; i < razmerstroki; ++i) {
     stroka[i] = input[i];
   }
 
-  stroka[razmer_stroki] = '\0';
+  stroka[razmerstroki] = '\0';
 
-  char_povtor(stroka, razmer_stroki, sostav);
-  ubrat_povtor(sostav);
+  charpovtor(stroka, razmerstroki, sostav);
+  ubratpovtor(sostav);
 
   std::cout << sostav << '\n';
 
@@ -44,39 +44,39 @@ int main()
   return 0;
 }
 
-int char_povtor(const char *stroka, int razmer_stroki, char *sostav_povtora) noexcept
+int charpovtor(const char *stroka, int razmerstroki, char *sostavpovtora) noexcept
 {
   int count = 0;
 
   for (int i = 0; i < razmer_stroki; ++i) {
     for (int j = i + 1; j < razmer_stroki; ++j) {
       if (stroka[i] == stroka[j]) {
-        sostav_povtora[count] = stroka[i];
+        sostavpovtora[count] = stroka[i];
         count++;
         break;
       }
     }
   }
 
-  sostav_povtora[count] = '\0';
+  sostavpovtora[count] = '\0';
 
   return count;
 }
 
-void ubrat_povtor(char *sostav_povtora) noexcept
+void ubratpovtor(char *sostavpovtora) noexcept
 {
   int element[10000] = {0};
   int write = 0;
 
-  for (int read = 0; sostav_povtora[read] != '\0'; ++read) {
-    unsigned char c = sostav_povtora[read];
+  for (int read = 0; sostavpovtora[read] != '\0'; ++read) {
+    unsigned char c = sostavpovtora[read];
 
     if (element[c] == 0) {
-      sostav_povtora[write] = c;
+      sostavpovtora[write] = c;
       write++;
       element[c] = 1;
     }
   }
 
-  sostav_povtora[write] = '\0';
+  sostavpovtora[write] = '\0';
 }
