@@ -6,8 +6,8 @@ namespace kovalenko {
   constexpr double half = 0.5;
 
   Diamond::Diamond(double diag_h, double diag_v, const point_t& pos):
-    diagH_(diag_h),
-    diagV_(diag_v),
+    diag_h_(diag_h),
+    diag_v_(diag_v),
     center_(pos)
   {
     if (diag_h <= 0.0 || diag_v <= 0.0) {
@@ -17,12 +17,12 @@ namespace kovalenko {
 
   double Diamond::getArea() const
   {
-    return (diagH_ * diagV_) * half;
+    return (diag_h_ * diag_v_) * half;
   }
 
   rectangle_t Diamond::getFrameRect() const
   {
-    return {diagH_, diagV_, center_};
+    return {diag_h_, diag_v_, center_};
   }
 
   void Diamond::move(const point_t& pos)
@@ -41,8 +41,8 @@ namespace kovalenko {
     if (k <= 0.0) {
       throw std::invalid_argument("Scale factor must be positive");
     }
-    diagH_ *= k;
-    diagV_ *= k;
+    diag_h_ *= k;
+    diag_v_ *= k;
   }
 
 }
