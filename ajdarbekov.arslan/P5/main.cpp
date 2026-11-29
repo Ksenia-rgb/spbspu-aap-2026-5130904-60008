@@ -64,15 +64,16 @@ namespace ajdarbekov
       throw std::invalid_argument(INVALID_ARGUMENT);
     }
 
-    while (std::cin.peek() == ' ' || std::cin.peek() == '\t') {
+    while (std::cin.peek() == ' ' || std::cin.peek() == '\t')
+    {
       std::cin.get();
     }
 
     const int NEXT_CHAR = std::cin.peek();
-    if ((NEXT_CHAR != '\n' && NEXT_CHAR != std::char_traits<char>::eof()) ||
-        !std::isfinite(scale_point.x) || !std::isfinite(scale_point.y) ||
-        !std::isfinite(k) || k <= 0.0) {
-    throw std::invalid_argument(INVALID_ARGUMENT);
+    if ((NEXT_CHAR != '\n' && NEXT_CHAR != std::char_traits< char >::eof()) || !std::isfinite(scale_point.x)
+        || !std::isfinite(scale_point.y) || !std::isfinite(k) || k <= 0.0)
+    {
+      throw std::invalid_argument(INVALID_ARGUMENT);
     }
 
     scaleShapes(SHAPES, QUANTITY, scale_point, k);
