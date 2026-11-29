@@ -22,7 +22,7 @@ int main()
   try {
     stroka = new char[razmerstroki + 1];
     sostav = new char[razmerstroki + 1];
-  } catch(...) {
+  } catch (...) {
     std::cerr << "out of memory" << "\n";
     return 1;
   }
