@@ -1,7 +1,7 @@
 #include <iostream>
 #include <string>
 
-int char_povtor(const char @id54320355 (*stroka), int razmer_stroki, char *sostav_povtora) noexcept;
+int char_povtor(const char *stroka, int razmer_stroki, char *sostav_povtora) noexcept;
 void ubrat_povtor(char *sostav_povtora) noexcept;
 
 int main()
@@ -18,7 +18,7 @@ int main()
   int razmer_stroki = input.size();
 
   char *stroka = nullptr;
-  char *stroka = nullptr;
+  char *sostav = nullptr;
   try {
     stroka = new char[razmer_stroki + 1];
     sostav = new char[razmer_stroki + 1];
