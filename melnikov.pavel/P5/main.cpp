@@ -1,3 +1,4 @@
+
 #include <cmath>
 #include <cstddef>
 #include <cstdlib>
@@ -11,12 +12,19 @@
 namespace melnikov
 {
   const std::string INV_INP = "Invalid input";
-  constexpr double two = 2.0;
+
+  constexpr double TWO = 2.0;
+  constexpr double RECTANGLE_WIDTH = 4.0;
+  constexpr double RECTANGLE_HEIGHT = 2.0;
+  constexpr double XQUARE_SIDE = 3.2;
+  const point_t XQUARE_POS = {0.0, 3.0};
+  const point_t RECTANGLE_POS = {1.0, 1.0};
 
   void solve();
   void scaleFromPoint(Shape &, point_t, double);
   void printFrame(Shape &);
   void printTotalFrame(Shape **, std::size_t);
+  void scaleAll(Shape **, std::size_t, point_t, double);
 }
 
 int main()
@@ -30,6 +38,7 @@ int main()
     std::cerr << ex.what() << "\n";
     return EXIT_FAILURE;
   }
+
   return 0;
 }
 
@@ -37,13 +46,8 @@ namespace melnikov
 {
   void solve()
   {
-    constexpr double rectangleWidth = 4.0;
-    constexpr double rectangleHeight = 2.0;
-    constexpr double xquareSide = 3.2;
-    constexpr double xquareY = 3.0;
-
-    Rectangle rectangle(rectangleWidth, rectangleHeight, {1.0, 1.0});
-    Xquare xquare(xquareSide, {0.0, xquareY});
+    Rectangle rectangle(RECTANGLE_WIDTH, RECTANGLE_HEIGHT, RECTANGLE_POS);
+    Xquare xquare(XQUARE_SIDE, XQUARE_POS);
 
     Shape *shapes[2] = {&rectangle, &xquare};
 
@@ -66,21 +70,20 @@ namespace melnikov
       std::cout << "\t" << ++i << " frame: ";
       printFrame(*shape);
     }
+
     printTotalFrame(shapes, sizeof(shapes) / sizeof(shapes[0]));
 
     double x = 0.0;
     double y = 0.0;
     double k = 0.0;
 
-    if (!(std::cin >> x >> y >> k) || !std::isfinite(x) || !std::isfinite(y) || !std::isfinite(k))
+    if (!(std::cin >> x >> y >> k) || !std::isfinite(x) || !std::isfinite(y) ||
+        !std::isfinite(k) || !((std::cin >> std::ws).eof()))
     {
       throw std::invalid_argument(INV_INP);
     }
 
-    for (Shape *const shape : shapes)
-    {
-      scaleFromPoint(*shape, {x, y}, k);
-    }
+    scaleAll(shapes, sizeof(shapes) / sizeof(shapes[0]), {x, y}, k);
 
     std::cout << "After:\n";
 
@@ -101,6 +104,7 @@ namespace melnikov
       std::cout << "\t" << ++i << " frame: ";
       printFrame(*shape);
     }
+
     printTotalFrame(shapes, sizeof(shapes) / sizeof(shapes[0]));
   }
 
@@ -112,6 +116,14 @@ namespace melnikov
     const double new_y = point.y + k * (shape.getFrameRect().pos.y - point.y);
 
     shape.move({new_x, new_y});
+  }
+
+  void scaleAll(Shape **shapes, std::size_t count, point_t point, double k)
+  {
+    for (std::size_t i = 0; i < count; ++i)
+    {
+      scaleFromPoint(*shapes[i], point, k);
+    }
   }
 
   void printFrame(Shape &shape)
@@ -127,19 +139,19 @@ namespace melnikov
   void printTotalFrame(Shape **shapes, std::size_t count)
   {
     rectangle_t frame = shapes[0]->getFrameRect();
-    double min_x = frame.pos.x - frame.width / two;
-    double max_x = frame.pos.x + frame.width / two;
-    double min_y = frame.pos.y - frame.height / two;
-    double max_y = frame.pos.y + frame.height / two;
+    double min_x = frame.pos.x - frame.width / TWO;
+    double max_x = frame.pos.x + frame.width / TWO;
+    double min_y = frame.pos.y - frame.height / TWO;
+    double max_y = frame.pos.y + frame.height / TWO;
 
     for (std::size_t i = 1; i < count; ++i)
     {
       frame = shapes[i]->getFrameRect();
 
-      const double frame_min_x = frame.pos.x - frame.width / two;
-      const double frame_max_x = frame.pos.x + frame.width / two;
-      const double frame_min_y = frame.pos.y - frame.height / two;
-      const double frame_max_y = frame.pos.y + frame.height / two;
+      const double frame_min_x = frame.pos.x - frame.width / TWO;
+      const double frame_max_x = frame.pos.x + frame.width / TWO;
+      const double frame_min_y = frame.pos.y - frame.height / TWO;
+      const double frame_max_y = frame.pos.y + frame.height / TWO;
 
       min_x = (min_x < frame_min_x ? min_x : frame_min_x);
       max_x = (max_x > frame_max_x ? max_x : frame_max_x);
@@ -149,7 +161,7 @@ namespace melnikov
 
     std::cout << "\tTotal frame: width = " << max_x - min_x;
     std::cout << ", height = " << max_y - min_y;
-    std::cout << ", pos_x = " << (min_x + max_x) / two;
-    std::cout << ", pos_y = " << (min_y + max_y) / two << "\n";
+    std::cout << ", pos_x = " << (min_x + max_x) / TWO;
+    std::cout << ", pos_y = " << (min_y + max_y) / TWO << "\n";
   }
 }
