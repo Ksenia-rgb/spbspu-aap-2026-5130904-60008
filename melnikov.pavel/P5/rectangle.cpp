@@ -12,19 +12,17 @@ namespace melnikov
   const std::string INV_COORDS = "Invalid coordinates";
   const std::string INV_SCALE_FAC = "Invalid scale factor";
 
-  Rectangle::Rectangle(double width, double height, point_t center)
-    : data_{width, height, center}
+  Rectangle::Rectangle(double width, double height, point_t center):
+    data_{width, height, center}
   {
-    if (!std::isfinite(width) || width <= 0)
+    if (!std::isfinite(width) || width <= 0.0)
     {
       throw std::invalid_argument(INV_WIDTH);
     }
-
-    if (!std::isfinite(height) || height <= 0)
+    if (!std::isfinite(height) || height <= 0.0)
     {
       throw std::invalid_argument(INV_HEIGHT);
     }
-
     if (!std::isfinite(center.x) || !std::isfinite(center.y))
     {
       throw std::invalid_argument(INV_COORDS);
@@ -47,7 +45,6 @@ namespace melnikov
     {
       throw std::invalid_argument(INV_COORDS);
     }
-
     data_.pos.x += dx;
     data_.pos.y += dy;
   }
@@ -58,7 +55,6 @@ namespace melnikov
     {
       throw std::invalid_argument(INV_COORDS);
     }
-
     data_.pos = center;
   }
 
@@ -68,8 +64,8 @@ namespace melnikov
     {
       throw std::invalid_argument(INV_SCALE_FAC);
     }
-
     data_.height *= k;
     data_.width *= k;
   }
 }
+

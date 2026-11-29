@@ -77,8 +77,8 @@ namespace melnikov
     double y = 0.0;
     double k = 0.0;
 
-    if (!(std::cin >> x >> y >> k) || !std::isfinite(x) || !std::isfinite(y) ||
-        !std::isfinite(k) || !((std::cin >> std::ws).eof()))
+    if (!(std::cin >> x >> y >> k) || !std::isfinite(x) || !std::isfinite(y)
+        || !std::isfinite(k) || !((std::cin >> std::ws).eof()))
     {
       throw std::invalid_argument(INV_INP);
     }

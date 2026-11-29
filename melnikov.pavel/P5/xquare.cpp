@@ -1,3 +1,4 @@
+
 #include <cmath>
 #include <stdexcept>
 #include <string>
@@ -10,10 +11,12 @@ namespace melnikov
   const std::string INV_COORDS = "Invalid coordinates";
   const std::string INV_SCALE_FAC = "Invalid scale factor";
 
-  Xquare::Xquare(double side, point_t center)
-    : data_{side, center}
+  constexpr double TWO = 2.0;
+
+  Xquare::Xquare(double side, point_t center):
+    data_{side, center}
   {
-    if (!std::isfinite(side) || side <= 0)
+    if (!std::isfinite(side) || side <= 0.0)
     {
       throw std::invalid_argument(INV_SIDE);
     }
@@ -31,11 +34,7 @@ namespace melnikov
 
   rectangle_t Xquare::getFrameRect() const
   {
-    return rectangle_t{
-      data_.side * std::sqrt(2.0),
-      data_.side * std::sqrt(2.0),
-      data_.pos
-    };
+    return rectangle_t{data_.side * std::sqrt(TWO), data_.side * std::sqrt(TWO), data_.pos};
   }
 
   void Xquare::move(double dx, double dy)
