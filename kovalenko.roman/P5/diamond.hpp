@@ -7,7 +7,7 @@ namespace kovalenko {
 
   class Diamond: public Shape {
   public:
-    Diamond(double diagH, double diagV, const point_t& pos);
+    Diamond(double diag_h, double diag_v, const point_t& pos);
 
     double getArea() const override;
     rectangle_t getFrameRect() const override;
@@ -16,7 +16,7 @@ namespace kovalenko {
     void scale(double k) override;
 
   private:
-    double diagH_, diagV_;
+    double diag_h_, diag_v_;
     point_t center_;
   };
 
