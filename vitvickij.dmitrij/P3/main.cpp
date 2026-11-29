@@ -105,7 +105,7 @@ namespace vitvickij
   {
     input >> std::ws;
 
-    if (input.peek() != std::char_traits<char>::eof())
+    if (input.peek() != std::char_traits< char >::eof())
     {
       throw std::invalid_argument(INV_VAL);
     }
@@ -152,7 +152,7 @@ namespace vitvickij
     }
 
     const int size = row * col;
-    std::unique_ptr<int[]> arr(new int[size]{});
+    std::unique_ptr< int[] > arr(new int[size]{});
 
     for (int i = 0; i < row; ++i)
     {
@@ -182,7 +182,7 @@ namespace vitvickij
       for (int j = 1; j < col - 1; ++j)
       {
         const int current = arr[i * col + j];
-        bool isMin = true;
+        bool is_Min = true;
 
         for (int di = -1; di <= 1; ++di)
         {
@@ -195,18 +195,18 @@ namespace vitvickij
 
             if (current >= arr[(i + di) * col + (j + dj)])
             {
-              isMin = false;
+              is_Min = false;
               break;
             }
           }
 
-          if (!isMin)
+          if (!is_Min)
           {
             break;
           }
         }
 
-        if (isMin)
+        if (is_Min)
         {
           ++res;
         }
