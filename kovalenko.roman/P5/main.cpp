@@ -62,7 +62,7 @@ void printInfo(Shape** shapes, std::size_t count, const char* title)
   }
 
   std::cout << "TOTAL area=" << total_area << " frame=(" << (max_x - min_x) << ", " << (max_y - min_y) << ", "
-            << ((min_x + max_x) / * half) << ", " << ((min_y + max_y) / * half) << ")\n\n";
+            << ((min_x + max_x) * half) << ", " << ((min_y + max_y) * half) << ")\n\n";
 }
 
 void scaleFigures(Shape** shapes, std::size_t count, const point_t& pivot, double k)
