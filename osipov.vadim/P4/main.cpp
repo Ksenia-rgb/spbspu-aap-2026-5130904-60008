@@ -44,7 +44,7 @@ int main()
   return 0;
 }
 
-int char_povtor(const char @id54320355 (*stroka), int razmer_stroki, char *sostav_povtora) noexcept
+int char_povtor(const char *stroka, int razmer_stroki, char *sostav_povtora) noexcept
 {
   int count = 0;
 
