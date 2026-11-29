@@ -48,21 +48,21 @@ void printInfo(Shape** shapes, std::size_t count, const char* title)
     double const top = rect.pos.y + rect.height * half;
 
     if (left < min_x) {
-      minX = left;
+      min_x = left;
     }
     if (right > max_x) {
-      maxX = right;
+      max_x = right;
     }
     if (bottom < min_y) {
-      minY = bottom;
+      min_y = bottom;
     }
     if (top > max_y) {
-      maxY = top;
+      max_y = top;
     }
   }
 
-  std::cout << "TOTAL area=" << totalArea << " frame=(" << (max_x - min_x) << ", " << (max_y - min_y) << ", "
-            << ((min_x + max_x) / *half) << ", " << ((min_y + max_y) / *half) << ")\n\n";
+  std::cout << "TOTAL area=" << total_area << " frame=(" << (max_x - min_x) << ", " << (max_y - min_y) << ", "
+            << ((min_x + max_x) / * half) << ", " << ((min_y + max_y) / * half) << ")\n\n";
 }
 
 void scaleFigures(Shape** shapes, std::size_t count, const point_t& pivot, double k)
