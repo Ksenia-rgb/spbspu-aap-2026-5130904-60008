@@ -27,13 +27,13 @@ int main(int argc, char** argv)
 {
   if (argc != 4)
   {
-    std::cerr « vitvickij::INC_NUM_OF_ARG « "\n";
+    std::cerr << vitvickij::INC_NUM_OF_ARG << "\n";
     return vitvickij::INVALID_ARGS_EXIT_CODE;
   }
 
   if ((argv[1][0] != '1' && argv[1][0] != '2') || argv[1][1] != '\0')
   {
-    std::cerr « vitvickij::INC_NUM « "\n";
+    std::cerr << vitvickij::INC_NUM << "\n";
     return vitvickij::INVALID_ARGS_EXIT_CODE;
   }
 
@@ -42,7 +42,7 @@ int main(int argc, char** argv)
 
   if (!input || !output)
   {
-    std::cerr « vitvickij::INV_VAL « "\n";
+    std::cerr << vitvickij::INV_VAL << "\n";
     return vitvickij::INVALID_DATA_EXIT_CODE;
   }
 
@@ -52,7 +52,7 @@ int main(int argc, char** argv)
 
   try
   {
-    if (!(input » row » col) || row < 0 || col < 0)
+    if (!(input >> row >> col) || row < 0 || col < 0)
     {
       throw std::invalid_argument(vitvickij::INV_VAL);
     }
@@ -68,12 +68,12 @@ int main(int argc, char** argv)
 
     vitvickij::checkExtraData(input);
 
-    output « res « "\n";
+    output << res << "\n";
     output.flush();
 
     if (!output)
     {
-      std::cerr « "Write error\n";
+      std::cerr << "Write error\n";
       return vitvickij::INVALID_DATA_EXIT_CODE;
     }
 
@@ -81,18 +81,18 @@ int main(int argc, char** argv)
 
     if (!output)
     {
-      std::cerr « "Write error\n";
+      std::cerr << "Write error\n";
       return vitvickij::INVALID_DATA_EXIT_CODE;
     }
   }
   catch (const std::invalid_argument& ex)
   {
-    std::cerr « "Invalid_argument: " « ex.what() « "\n";
+    std::cerr << "Invalid_argument: " << ex.what() << "\n";
     return vitvickij::INVALID_DATA_EXIT_CODE;
   }
   catch (const std::bad_alloc&)
   {
-    std::cerr « "Memory allocation failed\n";
+    std::cerr << "Memory allocation failed\n";
     return vitvickij::INVALID_DATA_EXIT_CODE;
   }
 
@@ -103,7 +103,7 @@ namespace vitvickij
 {
   void checkExtraData(std::ifstream& input)
   {
-    input » std::ws;
+    input >> std::ws;
 
     if (input.peek() != std::char_traits<char>::eof())
     {
@@ -129,7 +129,7 @@ namespace vitvickij
     {
       for (int j = 0; j < col; ++j)
       {
-        if (!(input » arr[i * col + j]))
+        if (!(input >> arr[i * col + j]))
         {
           throw std::invalid_argument(INV_VAL);
         }
@@ -158,7 +158,7 @@ namespace vitvickij
     {
       for (int j = 0; j < col; ++j)
       {
-        if (!(input » arr[i * col + j]))
+        if (!(input >> arr[i * col + j]))
         {
           throw std::invalid_argument(INV_VAL);
         }
