@@ -24,7 +24,7 @@ namespace ajdarbekov
   void run();
   void shapesInfo(const Shape* const*, size_t);
   void frameAll(const Shape* const*, size_t);
-  void scaleShapes(const Shape* const*, size_t, point_t, double);
+  void scaleShapes(Shape* const*, size_t, point_t, double);
 }
 
 int main()
@@ -64,10 +64,15 @@ namespace ajdarbekov
       throw std::invalid_argument(INVALID_ARGUMENT);
     }
 
-    std::cin >> std::ws;
-    if (!std::cin.eof())
-    {
-      throw std::invalid_argument(INVALID_ARGUMENT);
+    while (std::cin.peek() == ' ' || std::cin.peek() == '\t') {
+      std::cin.get();
+    }
+
+    int nextChar = std::cin.peek();
+    if ((nextChar != '\n' && nextChar != std::char_traits<char>::eof()) ||
+        !std::isfinite(scale_point.x) || !std::isfinite(scale_point.y) ||
+        !std::isfinite(k) || k <= 0.0) {
+    throw std::invalid_argument(INVALID_ARGUMENT);
     }
 
     scaleShapes(SHAPES, QUANTITY, scale_point, k);
