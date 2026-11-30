@@ -1,0 +1,70 @@
+#include "bubble.hpp"
+
+#include <stdexcept>
+#include <string>
+
+#include "constants.hpp"
+
+namespace dumina
+{
+  namespace
+  {
+    const std::string ERROR_BUBBLE_RADIUS = "Bubble: radius must be positive";
+    const std::string ERROR_BUBBLE_POS = "Bubble: center must be inside the circle and differ from its center";
+    const std::string ERROR_SCALE_FACTOR = "Bubble: scale factor must be positive";
+  }
+
+  Bubble::Bubble(const point_t& circleCenter, double radius, const point_t& pos):
+    pos_(pos),
+    circleCenter_(circleCenter),
+    radius_(radius)
+  {
+    if (radius <= 0.0)
+    {
+      throw std::invalid_argument(ERROR_BUBBLE_RADIUS);
+    }
+    const double dx = pos.x - circleCenter.x;
+    const double dy = pos.y - circleCenter.y;
+    const double distanceSquared = dx * dx + dy * dy;
+    if (distanceSquared <= 0.0 || distanceSquared >= radius * radius)
+    {
+      throw std::invalid_argument(ERROR_BUBBLE_POS);
+    }
+  }
+
+  double Bubble::getArea() const
+  {
+    return PI * radius_ * radius_;
+  }
+
+  rectangle_t Bubble::getFrameRect() const
+  {
+    const double diameter = radius_ * DIAMETER_FACTOR;
+    return {diameter, diameter, circleCenter_};
+  }
+
+  void Bubble::move(const point_t& point)
+  {
+    move(point.x - pos_.x, point.y - pos_.y);
+  }
+
+  void Bubble::move(double dx, double dy)
+  {
+    pos_.x += dx;
+    pos_.y += dy;
+    circleCenter_.x += dx;
+    circleCenter_.y += dy;
+  }
+
+  void Bubble::scale(double factor)
+  {
+    if (factor <= 0.0)
+    {
+      throw std::invalid_argument(ERROR_SCALE_FACTOR);
+    }
+    circleCenter_.x = pos_.x + (circleCenter_.x - pos_.x) * factor;
+    circleCenter_.y = pos_.y + (circleCenter_.y - pos_.y) * factor;
+    radius_ *= factor;
+  }
+
+}
