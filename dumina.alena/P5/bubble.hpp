@@ -8,7 +8,7 @@ namespace dumina
   class Bubble: public Shape
   {
   public:
-    Bubble(const point_t& circleCenter, double radius, const point_t& pos);
+    Bubble(const point_t& circle_center, double radius, const point_t& pos);
 
     double getArea() const override;
     rectangle_t getFrameRect() const override;
@@ -18,7 +18,7 @@ namespace dumina
 
   private:
     point_t pos_;
-    point_t circleCenter_;
+    point_t circle_center_;
     double radius_;
   };
 }

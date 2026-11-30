@@ -14,17 +14,17 @@ namespace dumina
     const std::string ERROR_SCALE_FACTOR = "Bubble: scale factor must be positive";
   }
 
-  Bubble::Bubble(const point_t& circleCenter, double radius, const point_t& pos):
+  Bubble::Bubble(const point_t& circle_center, double radius, const point_t& pos):
     pos_(pos),
-    circleCenter_(circleCenter),
+    circle_center_(circle_center),
     radius_(radius)
   {
     if (radius <= 0.0)
     {
       throw std::invalid_argument(ERROR_BUBBLE_RADIUS);
     }
-    const double dx = pos.x - circleCenter.x;
-    const double dy = pos.y - circleCenter.y;
+    const double dx = pos.x - circle_center.x;
+    const double dy = pos.y - circle_center.y;
     const double distanceSquared = dx * dx + dy * dy;
     if (distanceSquared <= 0.0 || distanceSquared >= radius * radius)
     {
@@ -40,7 +40,7 @@ namespace dumina
   rectangle_t Bubble::getFrameRect() const
   {
     const double diameter = radius_ * DIAMETER_FACTOR;
-    return {diameter, diameter, circleCenter_};
+    return {diameter, diameter, circle_center_};
   }
 
   void Bubble::move(const point_t& point)
@@ -52,8 +52,8 @@ namespace dumina
   {
     pos_.x += dx;
     pos_.y += dy;
-    circleCenter_.x += dx;
-    circleCenter_.y += dy;
+    circle_center_.x += dx;
+    circle_center_.y += dy;
   }
 
   void Bubble::scale(double factor)
@@ -62,8 +62,8 @@ namespace dumina
     {
       throw std::invalid_argument(ERROR_SCALE_FACTOR);
     }
-    circleCenter_.x = pos_.x + (circleCenter_.x - pos_.x) * factor;
-    circleCenter_.y = pos_.y + (circleCenter_.y - pos_.y) * factor;
+    circle_center_.x = pos_.x + (circle_center_.x - pos_.x) * factor;
+    circle_center_.y = pos_.y + (circle_center_.y - pos_.y) * factor;
     radius_ *= factor;
   }
 

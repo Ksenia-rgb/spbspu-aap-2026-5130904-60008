@@ -25,6 +25,19 @@ namespace
   const std::size_t SHAPES_COUNT = 3;
   const double HALF = 0.5;
 
+  const double RECTANGLE_WIDTH = 4.0;
+  const double RECTANGLE_HEIGHT = 2.0;
+
+  const double CIRCLE_X = 5.0;
+  const double CIRCLE_Y = 5.0;
+  const double CIRCLE_RADIUS = 1.5;
+
+  const double BUBBLE_X = -4.0;
+  const double BUBBLE_Y = 3.0;
+  const double BUBBLE_RADIUS = 2.0;
+  const double BUBBLE_POINT_X = -3.5;
+  const double BUBBLE_POINT_Y = 3.5;
+
   void printFrame(const rectangle_t& frame)
   {
     std::cout << "width = " << frame.width << ", height = " << frame.height << ", center = (" << frame.pos.x << ", "
@@ -52,15 +65,15 @@ namespace
   void printShapes(const std::string& title, Shape* const* shapes, std::size_t count)
   {
     std::cout << "=== " << title << " ===\n";
-    double totalArea = 0.0;
+    double total_area = 0.0;
     for (std::size_t i = 0; i < count; ++i)
     {
       const double area = shapes[i]->getArea();
       std::cout << "Shape " << i + 1 << ": area = " << area << "; frame: ";
       printFrame(shapes[i]->getFrameRect());
-      totalArea += area;
+      total_area += area;
     }
-    std::cout << "Total area = " << totalArea << '\n';
+    std::cout << "Total area = " << total_area << '\n';
     std::cout << "Total frame: ";
     printFrame(getTotalFrame(shapes, count));
   }
@@ -95,9 +108,9 @@ int main()
 {
   try
   {
-    Rectangle rectangle({0.0, 0.0}, 4.0, 2.0);
-    Circle circle({5.0, 5.0}, 1.5);
-    Bubble bubble({-4.0, 3.0}, 2.0, {-3.5, 3.5});
+    Rectangle rectangle({0.0, 0.0}, RECTANGLE_WIDTH, RECTANGLE_HEIGHT);
+    Circle circle({CIRCLE_X, CIRCLE_Y}, CIRCLE_RADIUS);
+    Bubble bubble({BUBBLE_X, BUBBLE_Y}, BUBBLE_RADIUS, {BUBBLE_POINT_X, BUBBLE_POINT_Y});
     Shape* shapes[SHAPES_COUNT] = {&rectangle, &circle, &bubble};
 
     point_t center = {0.0, 0.0};
