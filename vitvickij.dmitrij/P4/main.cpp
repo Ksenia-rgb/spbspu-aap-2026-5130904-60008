@@ -40,7 +40,7 @@ public:
     if (other.data_ != nullptr)
     {
       std::memcpy(data_, other.data_, size_ + 1);
-    } 
+    }
     else
     {
       data_[0] = '\0';
