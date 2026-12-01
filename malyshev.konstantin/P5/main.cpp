@@ -34,12 +34,12 @@ int main()
   {
     malyshev::Rectangle rectangle(malyshev::rect_w, malyshev::rect_h, {malyshev::rect_x, malyshev::rect_y});
     malyshev::Xquare xquare(malyshev::xquare_s, {malyshev::xquare_x, malyshev::xquare_y});
-    
+
     malyshev::Shape *shapes[] = {&rectangle, &xquare};
     const std::size_t count = sizeof(shapes) / sizeof(shapes[0]);
 
     std::cout << "до масштабирования: \n";
-    
+
     double total_area = 0.0;
     for (std::size_t i = 0; i < count; ++i)
     {
@@ -53,13 +53,13 @@ int main()
       malyshev::printFrame(*shapes[i]);
     }
     malyshev::printTotalFrame(shapes, count);
-    
+
     double x = 0.0, y = 0.0, k = 0.0;
     if (!(std::cin >> x >> y >> k) || !std::isfinite(x) || !std::isfinite(y) || !std::isfinite(k))
     {
       throw std::invalid_argument(malyshev::inv_inp);
     }
-    
+
     malyshev::scaleAllFromPoint(shapes, count, {x, y}, k);
 
     std::cout << "после масштабирования: \n";
@@ -83,7 +83,7 @@ int main()
     std::cerr << ex.what() << "\n";
     return EXIT_FAILURE;
   }
-  
+
   return EXIT_SUCCESS;
 }
 
@@ -96,7 +96,7 @@ namespace malyshev
       const point_t old_center = shapes[i]->getFrameRect().pos;
       const double new_x = point.x + k * (old_center.x - point.x);
       const double new_y = point.y + k * (old_center.y - point.y);
-      
+
       shapes[i]->move({new_x, new_y});
       shapes[i]->scale(k);
     }
