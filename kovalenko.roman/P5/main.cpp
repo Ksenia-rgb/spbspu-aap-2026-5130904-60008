@@ -77,11 +77,11 @@ void scaleFigures(Shape** shapes, std::size_t count, const point_t& pivot, doubl
   for (std::size_t i = 0; i < count; ++i)
   {
     point_t const center = shapes[i]->getFrameRect().pos;
-    point_t new_сent;
-    new_сent.x = pivot.x + k * (center.x - pivot.x);
-    new_сent.y = pivot.y + k * (center.y - pivot.y);
+    point_t pos2;
+    pos2.x = pivot.x + k * (center.x - pivot.x);
+    pos2.y = pivot.y + k * (center.y - pivot.y);
     shapes[i]->scale(k);
-    shapes[i]->move(new_сent);
+    shapes[i]->move(pos2);
   }
 }
 
