@@ -19,7 +19,7 @@ int main()
     while (std::cin.get(ch) && ch != '\n') {
       if (razmerstroki + 1 >= capacity){
         int newcapacity = capacity * 2;
-        char *temp = newchar[newcapacity];
+        char *temp = new char[newcapacity];
         for (int i = 0; i < razmerstroki; ++i){
           temp[i] = stroka[i];
         }
