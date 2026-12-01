@@ -7,7 +7,7 @@ namespace alimuradov
 {
   constexpr double two = 2.0;
 
-  Bubble::Bubble(const point_t & center, double radius, const point_t & inner) :
+  Bubble::Bubble(const point_t & center, double radius, const point_t & inner):
     data_{radius, center, inner}
   {
     if (radius <= 0.0)
@@ -22,7 +22,7 @@ namespace alimuradov
     }
   }
 
-  Bubble::Bubble(double cx, double cy, double radius, double ix, double iy) :
+  Bubble::Bubble(double cx, double cy, double radius, double ix, double iy):
     Bubble({cx, cy}, radius, {ix, iy})
   {}
 
