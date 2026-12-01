@@ -15,12 +15,17 @@ int main()
   int capacity = constanta;
 
   try {
+    if (std::cin.peek() == EOF or '\n') {
+      std::cerr << "no input" << "\n";
+      return 1;
+    }
+
     stroka = new char[capacity];
     char ch = 0;
     while (std::cin.get(ch) && ch != '\n') {
       if (razmerstroki + 1 >= capacity) {
         const int newcapacity = capacity * 2;
-        char * const temp = new char[newcapacity];
+        char *const temp = new char[newcapacity];
         for (int i = 0; i < razmerstroki; ++i) {
           temp[i] = stroka[i];
         }
@@ -31,7 +36,7 @@ int main()
       sostav[razmerstroki] = ch;
       razmerstroki++;
     }
-  stroka[razmerstroki] ='\0';
+  stroka[razmerstroki] = '\0';
 
   sostav = new char[razmerstroki + 1];
 
@@ -52,9 +57,10 @@ int main()
 
   return 0;
 }
-namespace osipov{
+namespace osipov {
 
-int charpovtor(const char *stroka, int razmerstroki, char *sostavpovtora) noexcept {
+int charpovtor(const char *stroka, int razmerstroki,
+               char *sostavpovtora) noexcept {
   int count = 0;
 
   for (int i = 0; i < razmerstroki; ++i) {
