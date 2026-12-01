@@ -29,7 +29,7 @@ int main()
         stroka = temp;
         capacity = newcapacity;
       }
-      sostav[razmerstroki] = ch;
+      stroka[razmerstroki] = ch;
       razmerstroki++;
     }
   if (std::cin.fail() && razmerstroki == 0) {
