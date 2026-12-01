@@ -1,8 +1,8 @@
 #include <iostream>
-#include <string>
 #include <stdexcept>
 #include <algorithm>
 #include <cmath>
+#include <iomanip>
 
 #include "rectangle.hpp"
 #include "circle.hpp"
@@ -19,7 +19,7 @@ namespace ajdarbekov
   const point_t POINT2 = {5.0, -4.0};
   const point_t POINT3 = {-3.0, 1.0};
   const size_t QUANTITY = 3;
-  const std::string INVALID_ARGUMENT = "Invalid argument";
+  const char* const INVALID_ARGUMENT = "Invalid argument";
 
   void run();
   void shapesInfo(const Shape* const*, size_t);
@@ -92,12 +92,12 @@ namespace ajdarbekov
       const rectangle_t FRAME = shapes[i]->getFrameRect();
       total_area += AREA;
       std::cout << "shape № " << (i + 1) << "\n";
-      std::cout << "area = " << AREA << "\n";
+      std::cout << std::fixed << std::setprecision(TWO) << "area = " << AREA << "\n";
       std::cout << "frame width = " << FRAME.width << "\n";
       std::cout << "frame height = " << FRAME.height << "\n";
       std::cout << "frame center = " << FRAME.pos.x << ", " << FRAME.pos.y << "\n" << "\n";
     }
-    std::cout << "Total area = " << total_area << "\n" << "\n";
+    std::cout << std::fixed << std::setprecision(TWO) << "Total area = " << total_area << "\n" << "\n";
 
     frameAll(shapes, quantity);
   }

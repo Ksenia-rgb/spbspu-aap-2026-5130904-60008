@@ -1,4 +1,3 @@
-#include <string>
 #include <stdexcept>
 #include <cmath>
 
@@ -6,10 +5,10 @@
 
 namespace ajdarbekov
 {
-  const std::string INVALID_RADIUS = "Invalid radius of circle";
-  const std::string INVALID_COORDINATES = "Invalid coordinates of circle";
-  const std::string INVALID_PARAMETER = "Invalid parameter of scale";
-  const double PI = 3.14;
+  const char* const INVALID_RADIUS = "Invalid radius of circle";
+  const char* const INVALID_COORDINATES = "Invalid coordinates of circle";
+  const char* const INVALID_PARAMETER = "Invalid parameter of scale";
+  const double PI = std::acos(-1.0);
   const double TWO = 2.0;
 
   Circle::Circle(double radius, point_t center):

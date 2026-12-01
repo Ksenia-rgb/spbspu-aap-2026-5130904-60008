@@ -1,4 +1,3 @@
-#include <string>
 #include <stdexcept>
 #include <cmath>
 
@@ -6,10 +5,10 @@
 
 namespace ajdarbekov
 {
-  const std::string INVALID_WIDTH = "Invalid width of rectangle";
-  const std::string INVALID_HEIGHT = "Invalid height of rectangle";
-  const std::string INVALID_COORDINATES = "Invalid coordinates of rectangle";
-  const std::string INVALID_PARAMETER = "Invalid parameter of scale";
+  const char* const INVALID_WIDTH = "Invalid width of rectangle";
+  const char* const INVALID_HEIGHT = "Invalid height of rectangle";
+  const char* const INVALID_COORDINATES = "Invalid coordinates of rectangle";
+  const char* const INVALID_PARAMETER = "Invalid parameter of scale";
 
   Rectangle::Rectangle(double width, double height, point_t center):
     data_{width, height, center}
