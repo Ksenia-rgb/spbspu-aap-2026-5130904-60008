@@ -10,11 +10,10 @@ namespace
 {
   using namespace alimuradov;
 
-  void printShapeInfo(const Shape & shape, const char * name)
+  void printShapeInfo(const Shape & shape)
   {
     const rectangle_t fr = shape.getFrameRect();
-    std::cout << name << ":\n"
-              << "  area      = " << shape.getArea() << "\n"
+    std::cout << "  area      = " << shape.getArea() << "\n"
               << "  frameRect = { w = " << fr.width
               << ", h = " << fr.height
               << ", pos = (" << fr.pos.x << "; " << fr.pos.y << ") }\n";
@@ -68,10 +67,10 @@ namespace
 
   void printAll(Shape ** shapes, std::size_t n)
   {
-    const char * names[] = {"Circle", "Bubble"};
     for (std::size_t i = 0; i < n; ++i)
     {
-      printShapeInfo(*shapes[i], names[i]);
+      std::cout << "#" << (i + 1) << ":\n";
+      printShapeInfo(*shapes[i]);
     }
     std::cout << "Total area      = " << totalArea(shapes, n) << "\n";
     const rectangle_t cf = commonFrameRect(shapes, n);
