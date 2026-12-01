@@ -2,13 +2,15 @@
 #include "base-types.hpp"
 #include <stdexcept>
 
-namespace kovalenko {
+namespace kovalenko
+{
 
   Square::Square(double side, const point_t& pos):
     side_(side),
     center_(pos)
   {
-    if (side <= 0.0) {
+    if (side <= 0.0)
+    {
       throw std::invalid_argument("Square side must be positive");
     }
   }
@@ -36,7 +38,8 @@ namespace kovalenko {
 
   void Square::scale(double k)
   {
-    if (k <= 0.0) {
+    if (k <= 0.0)
+    {
       throw std::invalid_argument("Scale factor must be positive");
     }
     side_ *= k;

@@ -3,9 +3,11 @@
 
 #include "shape.hpp"
 
-namespace kovalenko {
+namespace kovalenko
+{
 
-  class Diamond: public Shape {
+  class Diamond: public Shape
+  {
   public:
     Diamond(double diag_h, double diag_v, const point_t& pos);
 

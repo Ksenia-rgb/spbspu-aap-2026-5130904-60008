@@ -3,9 +3,11 @@
 
 #include "base-types.hpp"
 
-namespace kovalenko {
+namespace kovalenko
+{
 
-  class Shape {
+  class Shape
+  {
   public:
     virtual ~Shape() = default;
     virtual double getArea() const = 0;

@@ -15,7 +15,8 @@
 
 using namespace kovalenko;
 
-namespace kovalenko {
+namespace kovalenko
+{
   constexpr double half = 0.5;
 }
 
@@ -25,7 +26,8 @@ void printInfo(Shape** shapes, std::size_t count, const char* title)
   double total_area = 0.0;
 
   double min_x = 0, max_x = 0, min_y = 0, max_y = 0;
-  if (count > 0) {
+  if (count > 0)
+  {
     rectangle_t const firstRect = shapes[0]->getFrameRect();
     min_x = firstRect.pos.x - firstRect.width * half;
     max_x = firstRect.pos.x + firstRect.width * half;
@@ -33,7 +35,8 @@ void printInfo(Shape** shapes, std::size_t count, const char* title)
     max_y = firstRect.pos.y + firstRect.height * half;
   }
 
-  for (std::size_t i = 0; i < count; ++i) {
+  for (std::size_t i = 0; i < count; ++i)
+  {
     double const area = shapes[i]->getArea();
     total_area += area;
 
@@ -47,16 +50,20 @@ void printInfo(Shape** shapes, std::size_t count, const char* title)
     double const bottom = rect.pos.y - rect.height * half;
     double const top = rect.pos.y + rect.height * half;
 
-    if (left < min_x) {
+    if (left < min_x)
+    {
       min_x = left;
     }
-    if (right > max_x) {
+    if (right > max_x)
+    {
       max_x = right;
     }
-    if (bottom < min_y) {
+    if (bottom < min_y)
+    {
       min_y = bottom;
     }
-    if (top > max_y) {
+    if (top > max_y)
+    {
       max_y = top;
     }
   }
@@ -67,19 +74,21 @@ void printInfo(Shape** shapes, std::size_t count, const char* title)
 
 void scaleFigures(Shape** shapes, std::size_t count, const point_t& pivot, double k)
 {
-  for (std::size_t i = 0; i < count; ++i) {
+  for (std::size_t i = 0; i < count; ++i)
+  {
     point_t const center = shapes[i]->getFrameRect().pos;
-    point_t new_сenter_er;
-    new_сenter_er.x = pivot.x + k * (center.x - pivot.x);
-    new_сenter_er.y = pivot.y + k * (center.y - pivot.y);
+    point_t new_сent;
+    new_сent.x = pivot.x + k * (center.x - pivot.x);
+    new_сent.y = pivot.y + k * (center.y - pivot.y);
     shapes[i]->scale(k);
-    shapes[i]->move(new_сenter_er);
+    shapes[i]->move(new_сent);
   }
 }
 
 int main()
 {
-  try {
+  try
+  {
     constexpr double rectWidth = 4.0;
     constexpr double rectHeight = 2.0;
     constexpr point_t rectCenter{2.0, 1.0};
@@ -105,20 +114,24 @@ int main()
     double k = NAN;
 
     std::cout << "Enter pivot point (x y) and scale factor (k): ";
-    if (!(std::cin >> pivot.x >> pivot.y >> k)) {
+    if (!(std::cin >> pivot.x >> pivot.y >> k))
+    {
       std::cerr << "ERROR: Invalid input format. Expected: x y k\n";
       return 1;
     }
 
     char tail = 0;
-    while (std::cin.get(tail) && tail != '\n') {
-      if (!std::isspace(static_cast< unsigned char >(tail))) {
+    while (std::cin.get(tail) && tail != '\n')
+    {
+      if (!std::isspace(static_cast< unsigned char >(tail)))
+      {
         std::cerr << "ERROR: Unexpected characters after input.\n";
         return 1;
       }
     }
 
-    if (k <= 0.0 || !std::isfinite(k) || !std::isfinite(pivot.x) || !std::isfinite(pivot.y)) {
+    if (k <= 0.0 || !std::isfinite(k) || !std::isfinite(pivot.x) || !std::isfinite(pivot.y))
+    {
       std::cerr << "ERROR: Scale factor must be positive and finite. Coordinates must be finite.\n";
       return 1;
     }
@@ -126,7 +139,9 @@ int main()
     scaleFigures(shapes, count, pivot, k);
     printInfo(shapes, count, "AFTER");
 
-  } catch (const std::exception& e) {
+  }
+  catch (const std::exception& e)
+  {
     std::cerr << "ERROR: " << e.what() << '\n';
     return 1;
   }

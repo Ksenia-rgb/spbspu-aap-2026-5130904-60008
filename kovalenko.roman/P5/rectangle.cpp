@@ -2,14 +2,16 @@
 #include "base-types.hpp"
 #include <stdexcept>
 
-namespace kovalenko {
+namespace kovalenko
+{
 
   Rectangle::Rectangle(double width, double height, const point_t& pos):
     width_(width),
     height_(height),
     center_(pos)
   {
-    if (width <= 0.0 || height <= 0.0) {
+    if (width <= 0.0 || height <= 0.0)
+    {
       throw std::invalid_argument("Rectangle dimensions must be positive");
     }
   }
@@ -37,7 +39,8 @@ namespace kovalenko {
 
   void Rectangle::scale(double k)
   {
-    if (k <= 0.0) {
+    if (k <= 0.0)
+    {
       throw std::invalid_argument("Scale factor must be positive");
     }
     width_ *= k;
