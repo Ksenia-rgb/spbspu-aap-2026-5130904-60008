@@ -138,7 +138,6 @@ int main()
 
     scaleFigures(shapes, count, pivot, k);
     printInfo(shapes, count, "AFTER");
-
   }
   catch (const std::exception& e)
   {
