@@ -5,7 +5,7 @@
 
 namespace alimuradov
 {
-  class Bubble : public Shape
+  class Bubble: public Shape
   {
   public:
     Bubble(const point_t & center, double radius, const point_t & inner);
