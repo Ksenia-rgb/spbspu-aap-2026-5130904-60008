@@ -1,39 +1,48 @@
 #include <iostream>
-#include <string>
+#include <new>
 
-int charpovtor(const char *stroka, int razmerstroki, char *sostavpovtora) noexcept;
-void ubratpovtor(char *sostavpovtora) noexcept;
+namespace osipov{
 
+  int charpovtor(const char *stroka, int razmerstroki, char *sostavpovtora) noexcept;
+  void ubratpovtor(char *sostavpovtora) noexcept;
+}
 int main()
 {
-  std::string input;
-
-  std::getline(std::cin, input);
-
-  if (input.empty()) {
-    std::cerr << "empty string" << "\n";
-    return 1;
-  }
-
-  const int razmerstroki = input.size();
-
   char *stroka = nullptr;
   char *sostav = nullptr;
+  int razmerstroki = 0;
+  int capacity = 16;
+
   try {
-    stroka = new char[razmerstroki + 1];
-    sostav = new char[razmerstroki + 1];
+    stroka = new char[capacity];
+    char ch = 0;
+    while (std::cin.get(ch) && ch != '\n') {
+      if (rezmerstroki + 1 >= capacity){
+        int newcapacity = capacity * 2;
+        char *temp = newchar[newcapacity]
+        for (int i = 0; i < rezmerstroki; ++i{
+          temp[i] = stroka[i];
+        }
+        delite[] stroka;
+        stroka = temp;
+        capacity = newcapacity;
+      }
+      stroka[razmerstroki] = ch;
+      razmerstroki++;
+    }
+  sostav[razmerstroki] ='\0';
+
+  sostavc = new char[razmer_stroki + 1];
+
   } catch (...) {
     std::cerr << "out of memory" << "\n";
+    delete[] stroka;
+    delete[] sostav;
     return 1;
   }
-  for (int i = 0; i < razmerstroki; ++i) {
-    stroka[i] = input[i];
-  }
 
-  stroka[razmerstroki] = '\0';
-
-  charpovtor(stroka, razmerstroki, sostav);
-  ubratpovtor(sostav);
+  osipov::charpovtor(stroka, razmerstroki, sostav);
+  osipov::ubratpovtor(sostav);
 
   std::cout << sostav << '\n';
 
@@ -42,6 +51,7 @@ int main()
 
   return 0;
 }
+namespace osipov{
 
 int charpovtor(const char *stroka, int razmerstroki, char *sostavpovtora) noexcept
 {
@@ -79,4 +89,5 @@ void ubratpovtor(char *sostavpovtora) noexcept
   }
 
   sostavpovtora[write] = '\0';
+}
 }
