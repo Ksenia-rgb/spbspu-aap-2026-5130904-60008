@@ -38,7 +38,9 @@ namespace kovalenko
 
       rectangle_t const rect = shapes[i]->getFrameRect();
 
-      std::cout << i + 1 << ": area=" << area << " frame=(" << rect.width << ", " << rect.height << ", " << rect.pos.x << ", " << rect.pos.y << ")\n";
+      std::cout << i + 1 << ": area=" << area;
+      std::cout << " frame=(" << rect.width << ", " << rect.height;
+      std::cout << ", " << rect.pos.x << ", " << rect.pos.y << ")\n";
 
       double const left = rect.pos.x - rect.width * half;
       double const right = rect.pos.x + rect.width * half;
@@ -64,7 +66,9 @@ namespace kovalenko
     }
     const double mid_x = min_x * half + max_x * half;
     const double mid_y = min_y * half + max_y * half;
-    std::cout << "TOTAL area=" << total_area << " frame=(" << (max_x - min_x) << ", " << (max_y - min_y) << ", " << mid_x << ", " << mid_y << ")\n\n";
+    std::cout << "TOTAL area=" << total_area;
+    std::cout << " frame=(" << (max_x - min_x) << ", " << (max_y - min_y);
+    std::cout << ", " << mid_x << ", " << mid_y << ")\n\n";
   }
 
   void scaleFigures(Shape** shapes, std::size_t count, const point_t& pivot, double k)
