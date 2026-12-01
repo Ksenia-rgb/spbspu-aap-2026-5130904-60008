@@ -5,7 +5,7 @@
 namespace malyshev
 {
   Rectangle::Rectangle(double width, double height, const point_t center):
-    data_{width, height, center} 
+    data_{width, height, center}
   {
     if (height <= 0.0 || width <= 0.0)
     {
@@ -51,3 +51,4 @@ namespace malyshev
     data_.height *= k;
   }
 }
+

@@ -1,7 +1,6 @@
 #ifndef BASE_TYPES_H
 #define BASE_TYPES_H
 
-
 namespace malyshev
 {
   struct point_t
@@ -10,13 +9,13 @@ namespace malyshev
     double y;
   };
 
-  struct rectangle_t 
+  struct rectangle_t
   {
     double width;
     double height;
     point_t pos;
   };
-  
 }
 
 #endif
+

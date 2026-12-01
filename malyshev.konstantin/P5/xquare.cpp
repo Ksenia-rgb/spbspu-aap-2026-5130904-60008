@@ -6,7 +6,7 @@ namespace malyshev
 {
   Xquare::Xquare(double side, const point_t center):
     side_(side),
-   center_(center)
+    center_(center)
   {
     if (side_ <= 0.0 || !std::isfinite(side_))
     {
@@ -20,13 +20,13 @@ namespace malyshev
 
   double Xquare::getArea() const
   {
-    return side_*side_;
+    return side_ * side_;
   }
 
   rectangle_t Xquare::getFrameRect() const
   {
     double diag = side_ * std::sqrt(2.0);
-    return {diag, diag,center_};
+    return {diag, diag, center_};
   }
 
   void Xquare::move(const point_t position)
@@ -52,3 +52,4 @@ namespace malyshev
     side_ *= k;
   }
 }
+

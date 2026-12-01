@@ -18,7 +18,9 @@ namespace malyshev
   void printFrame(Shape &shape);
   void printTotalFrame(Shape **shapes, std::size_t count);
 }
-int main(){
+
+int main()
+{
   try
   {
     malyshev::Rectangle rectangle(2.5, 1.0, {1.0, 1.0});
@@ -36,7 +38,7 @@ int main(){
       total_area += shapes[i]->getArea();
     }
     std::cout << "\tTotal area = " << total_area << ".\n";
-     for (std::size_t i = 0; i < count; ++i)
+    for (std::size_t i = 0; i < count; ++i)
     {
       std::cout << "\t" << i + 1 << " frame: ";
       malyshev::printFrame(*shapes[i]);
@@ -128,3 +130,4 @@ namespace malyshev
     std::cout << ", pos_y = " << (min_y + max_y) / two << "\n";
   }
 }
+
