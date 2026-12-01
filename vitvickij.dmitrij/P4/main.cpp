@@ -216,35 +216,35 @@ std::istream& getline(std::istream& input, ASCIIString& str)
   return input;
 }
 
-std::size_t removeDigits(const char* source, char* destination, std::size_t bufferSize)
+std::size_t removeDigits(const char* source, char* destination, std::size_t buffer_size)
 {
-  if (source == nullptr || destination == nullptr || bufferSize == 0)
+  if (source == nullptr || destination == nullptr || buffer_size == 0)
   {
     return 0;
   }
 
-  std::size_t resultSize = 0;
+  std::size_t result_size = 0;
 
   for (std::size_t i = 0; source[i] != '\0'; ++i)
   {
-    unsigned char symbol = static_cast< unsigned char >(source[i]);
+    const unsigned char symbol = static_cast< unsigned char >(source[i]);
 
     if (!std::isdigit(symbol))
     {
-      if (resultSize + 1 >= bufferSize)
+      if (result_size + 1 >= buffer_size)
       {
         destination[0] = '\0';
         return 0;
       }
 
-      destination[resultSize] = source[i];
-      ++resultSize;
+      destination[result_size] = source[i];
+      ++result_size;
     }
   }
 
-  destination[resultSize] = '\0';
+  destination[result_size] = '\0';
 
-  return resultSize;
+  return result_size;
 }
 
 int main()
@@ -261,11 +261,11 @@ int main()
       return 1;
     }
 
-    char* result = new char[source.size() + 1];
+    char* const result = new char[source.size() + 1];
 
-    std::size_t resultSize = removeDigits(source.c_str(), result, source.size() + 1);
+    const std::size_t result_size = removeDigits(source.c_str(), result, source.size() + 1);
 
-    std::cout.write(result, resultSize);
+    std::cout.write(result, result_size);
     std::cout << '\n';
 
     delete[] result;
