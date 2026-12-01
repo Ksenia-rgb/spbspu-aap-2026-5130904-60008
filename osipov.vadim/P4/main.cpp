@@ -15,10 +15,6 @@ int main()
   int capacity = constanta;
 
   try {
-    if (std::cin.peek() == EOF or '\n') {
-      std::cerr << "no input" << "\n";
-      return 1;
-    }
 
     stroka = new char[capacity];
     char ch = 0;
@@ -36,8 +32,14 @@ int main()
       sostav[razmerstroki] = ch;
       razmerstroki++;
     }
-  stroka[razmerstroki] = '\0';
+  if (std::cin.fail() && razmerstroki == 0) {
+    delete[] stroka;
+    delete[] sostav;
+    std::cerr << "no input" << "\n";
+    return 1;
+    }
 
+  stroka[razmerstroki] = '\0';
   sostav = new char[razmerstroki + 1];
 
   } catch (...) {
