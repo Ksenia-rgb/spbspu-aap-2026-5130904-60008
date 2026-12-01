@@ -20,9 +20,14 @@ public:
 
   explicit ASCIIString(const char* str):
     data_(nullptr),
-    size_(std::strlen(str)),
+    size_(str == nullptr ? 0 : std::strlen(str)),
     capacity_(size_ + 1)
   {
+    if (str == nullptr)
+    {
+      throw std::invalid_argument("Null string");
+    }
+
     data_ = new char[capacity_];
     std::memcpy(data_, str, size_ + 1);
   }
@@ -32,7 +37,14 @@ public:
     size_(other.size_),
     capacity_(other.size_ + 1)
   {
-    std::memcpy(data_, other.data_, size_ + 1);
+    if (other.data_ != nullptr)
+    {
+      std::memcpy(data_, other.data_, size_ + 1);
+    }
+    else
+    {
+      data_[0] = '\0';
+    }
   }
 
   ASCIIString(ASCIIString&& other) noexcept:
@@ -148,9 +160,9 @@ public:
     return data_;
   }
 
-  const char* c_str() const
+  const char* cStr() const
   {
-    return data_;
+    return data_ == nullptr ? "" : data_;
   }
 
   std::size_t size() const
@@ -170,23 +182,27 @@ private:
 
   void expand()
   {
-    std::size_t newCapacity = capacity_ == 0 ? 1 : capacity_ * 2;
+    if (capacity_ > std::numeric_limits<std::size_t>::max() / 2)
+    {
+      throw std::bad_alloc();
+    }
 
-    char* newData = new char[newCapacity];
+    const std::size_t new_capacity = capacity_ == 0 ? 2 : capacity_ * 2;
+    char* const new_data = new char[new_capacity];
 
     if (data_ != nullptr)
     {
-      std::memcpy(newData, data_, size_ + 1);
+      std::memcpy(new_data, data_, size_ + 1);
     }
     else
     {
-      newData[0] = '\0';
+      new_data[0] = '\0';
     }
 
     delete[] data_;
 
-    data_ = newData;
-    capacity_ = newCapacity;
+    data_ = new_data;
+    capacity_ = new_capacity;
   }
 
   void swap(ASCIIString& other) noexcept
@@ -201,11 +217,11 @@ std::istream& getline(std::istream& input, ASCIIString& str)
 {
   str = ASCIIString();
 
-  int symbol;
+  int symbol = 0;
 
   while ((symbol = input.get()) != EOF && symbol != '\n')
   {
-    str.pushBack(static_cast< char >(symbol));
+    str.pushBack(static_cast<char>(symbol));
   }
 
   if (symbol == EOF && str.size() == 0)
@@ -227,7 +243,7 @@ std::size_t removeDigits(const char* source, char* destination, std::size_t buff
 
   for (std::size_t i = 0; source[i] != '\0'; ++i)
   {
-    const unsigned char symbol = static_cast< unsigned char >(source[i]);
+    const unsigned char symbol = static_cast<unsigned char>(source[i]);
 
     if (!std::isdigit(symbol))
     {
@@ -263,9 +279,9 @@ int main()
 
     char* const result = new char[source.size() + 1];
 
-    const std::size_t result_size = removeDigits(source.c_str(), result, source.size() + 1);
+    const std::size_t result_size = removeDigits(source.cStr(), result, source.size() + 1);
 
-    std::cout.write(result, result_size);
+    std::cout.write(result, static_cast<std::streamsize>(result_size));
     std::cout << '\n';
 
     delete[] result;
