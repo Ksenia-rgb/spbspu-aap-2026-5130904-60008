@@ -5,7 +5,7 @@
 
 namespace malyshev
 {
-  class Xquare : public Shape
+  class Xquare: public Shape
   {
   public:
     Xquare(double side, point_t center);
