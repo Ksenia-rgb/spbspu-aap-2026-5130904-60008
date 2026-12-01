@@ -38,8 +38,7 @@ namespace kovalenko
 
       rectangle_t const rect = shapes[i]->getFrameRect();
 
-      std::cout << i + 1 << ": area=" << area << " frame=(" << rect.width << ", " << rect.height << ", " << rect.pos.x
-      << ", " << rect.pos.y << ")\n";
+      std::cout << i + 1 << ": area=" << area << " frame=(" << rect.width << ", " << rect.height << ", " << rect.pos.x << ", " << rect.pos.y << ")\n";
 
       double const left = rect.pos.x - rect.width * half;
       double const right = rect.pos.x + rect.width * half;
@@ -65,9 +64,7 @@ namespace kovalenko
     }
     const double mid_x = min_x * half + max_x * half;
     const double mid_y = min_y * half + max_y * half;
-    std::cout << "TOTAL area=" << total_area
-    << " frame=(" << (max_x - min_x) << ", " << (max_y - min_y) << ", "
-    << mid_x << ", " << mid_y << ")\n\n";
+    std::cout << "TOTAL area=" << total_area << " frame=(" << (max_x - min_x) << ", " << (max_y - min_y) << ", " << mid_x << ", " << mid_y << ")\n\n";
   }
 
   void scaleFigures(Shape** shapes, std::size_t count, const point_t& pivot, double k)
@@ -75,14 +72,14 @@ namespace kovalenko
     for (std::size_t i = 0; i < count; ++i)
     {
       point_t const center = shapes[i]->getFrameRect().pos;
-      long double const px = static_cast<long double>(pivot.x);
-      long double const py = static_cast<long double>(pivot.y);
-      long double const cx = static_cast<long double>(center.x);
-      long double const cy = static_cast<long double>(center.y);
-      long double const kk = static_cast<long double>(k);
+      long double const px = static_cast <long double> (pivot.x);
+      long double const py = static_cast <long double> (pivot.y);
+      long double const cx = static_cast <long double> (center.x);
+      long double const cy = static_cast <long double> (center.y);
+      long double const kk = static_cast <long double> (k);
       point_t pos2;
-      pos2.x = static_cast<double>(px + kk * (cx - px));
-      pos2.y = static_cast<double>(py + kk * (cy - py));
+      pos2.x = static_cast <double> (px + kk * (cx - px));
+      pos2.y = static_cast <double> (py + kk * (cy - py));
       shapes[i]->scale(k);
       shapes[i]->move(pos2);
     }
