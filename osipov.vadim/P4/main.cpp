@@ -17,13 +17,13 @@ int main()
     stroka = new char[capacity];
     char ch = 0;
     while (std::cin.get(ch) && ch != '\n') {
-      if (rezmerstroki + 1 >= capacity){
+      if (razmerstroki + 1 >= capacity){
         int newcapacity = capacity * 2;
-        char *temp = newchar[newcapacity]
-        for (int i = 0; i < rezmerstroki; ++i{
+        char *temp = newchar[newcapacity];
+        for (int i = 0; i < razmerstroki; ++i){
           temp[i] = stroka[i];
         }
-        delite[] stroka;
+        delete[] stroka;
         stroka = temp;
         capacity = newcapacity;
       }
@@ -32,7 +32,7 @@ int main()
     }
   sostav[razmerstroki] ='\0';
 
-  sostavc = new char[razmer_stroki + 1];
+  sostav = new char[razmerstroki + 1];
 
   } catch (...) {
     std::cerr << "out of memory" << "\n";
