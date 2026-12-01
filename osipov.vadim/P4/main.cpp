@@ -1,11 +1,12 @@
 #include <iostream>
 #include <new>
 
-namespace osipov {
-
+namespace osipov
+{
   int charpovtor(const char *stroka, int razmerstroki, char *sostavpovtora) noexcept;
   void ubratpovtor(char *sostavpovtora) noexcept;
 }
+
 int main()
 {
   char *stroka = nullptr;
@@ -14,15 +15,18 @@ int main()
   const int constanta = 16;
   int capacity = constanta;
 
-  try {
-
+  try
+  {
     stroka = new char[capacity];
     char ch = 0;
-    while (std::cin.get(ch) && ch != '\n') {
-      if (razmerstroki + 1 >= capacity) {
+    while (std::cin.get(ch) && ch != '\n')
+    {
+      if (razmerstroki + 1 >= capacity)
+      {
         const int newcapacity = capacity * 2;
         char *const temp = new char[newcapacity];
-        for (int i = 0; i < razmerstroki; ++i) {
+        for (int i = 0; i < razmerstroki; ++i)
+        {
           temp[i] = stroka[i];
         }
         delete[] stroka;
@@ -32,17 +36,20 @@ int main()
       stroka[razmerstroki] = ch;
       razmerstroki++;
     }
-  if (std::cin.fail() && razmerstroki == 0) {
-    delete[] stroka;
-    delete[] sostav;
-    std::cerr << "no input" << "\n";
-    return 1;
+
+    if (std::cin.fail() && razmerstroki == 0)
+    {
+      delete[] stroka;
+      delete[] sostav;
+      std::cerr << "no input" << "\n";
+      return 1;
     }
 
-  stroka[razmerstroki] = '\0';
-  sostav = new char[razmerstroki + 1];
-
-  } catch (...) {
+    stroka[razmerstroki] = '\0';
+    sostav = new char[razmerstroki + 1];
+  }
+  catch (...)
+  {
     std::cerr << "out of memory" << "\n";
     delete[] stroka;
     delete[] sostav;
@@ -59,42 +66,51 @@ int main()
 
   return 0;
 }
-namespace osipov {
 
-int charpovtor(const char *stroka, int razmerstroki,
-               char *sostavpovtora) noexcept {
-  int count = 0;
+namespace osipov
+{
 
-  for (int i = 0; i < razmerstroki; ++i) {
-    for (int j = i + 1; j < razmerstroki; ++j) {
-      if (stroka[i] == stroka[j]) {
-        sostavpovtora[count] = stroka[i];
-        count++;
-        break;
+  int charpovtor(const char *stroka, int razmerstroki, char *sostavpovtora) noexcept
+  {
+    int count = 0;
+
+    for (int i = 0; i < razmerstroki; ++i)
+    {
+      for (int j = i + 1; j < razmerstroki; ++j)
+      {
+        if (stroka[i] == stroka[j])
+        {
+          sostavpovtora[count] = stroka[i];
+          count++;
+          break;
+        }
       }
     }
+
+    sostavpovtora[count] = '\0';
+
+    return count;
   }
 
-  sostavpovtora[count] = '\0';
+  void ubratpovtor(char *sostavpovtora) noexcept
+  {
+    const int simvolov = 256;
+    int element[simvolov] = {0};
+    int write = 0;
 
-  return count;
-}
+    for (int read = 0; sostavpovtora[read] != '\0'; ++read)
+    {
+      const unsigned char c = sostavpovtora[read];
 
-void ubratpovtor(char *sostavpovtora) noexcept {
-  const int simvolov = 256;
-  int element[simvolov] = {0};
-  int write = 0;
-
-  for (int read = 0; sostavpovtora[read] != '\0'; ++read) {
-    const unsigned char c = sostavpovtora[read];
-
-    if (element[c] == 0) {
-      sostavpovtora[write] = c;
-      write++;
-      element[c] = 1;
+      if (element[c] == 0)
+      {
+        sostavpovtora[write] = c;
+        write++;
+        element[c] = 1;
+      }
     }
+
+    sostavpovtora[write] = '\0';
   }
 
-  sostavpovtora[write] = '\0';
-}
 }
