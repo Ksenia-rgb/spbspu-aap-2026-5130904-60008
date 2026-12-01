@@ -1,10 +1,13 @@
 #include "bubble.hpp"
-#include <stdexcept>
+
 #include <cmath>
+#include <stdexcept>
 
 namespace alimuradov
 {
-  Bubble::Bubble(const point_t & center, double radius, const point_t & inner):
+  constexpr double two = 2.0;
+
+  Bubble::Bubble(const point_t & center, double radius, const point_t & inner) :
     data_{radius, center, inner}
   {
     if (radius <= 0.0)
@@ -19,7 +22,7 @@ namespace alimuradov
     }
   }
 
-  Bubble::Bubble(double cx, double cy, double radius, double ix, double iy):
+  Bubble::Bubble(double cx, double cy, double radius, double ix, double iy) :
     Bubble({cx, cy}, radius, {ix, iy})
   {}
 
@@ -31,7 +34,7 @@ namespace alimuradov
 
   rectangle_t Bubble::getFrameRect() const
   {
-    return {2.0 * data_.radius, 2.0 * data_.radius, data_.center};
+    return {two * data_.radius, two * data_.radius, data_.center};
   }
 
   void Bubble::move(const point_t & pos)
