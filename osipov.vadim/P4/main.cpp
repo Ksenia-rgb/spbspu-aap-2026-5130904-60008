@@ -1,7 +1,7 @@
 #include <iostream>
 #include <new>
 
-namespace osipov{
+namespace osipov {
 
   int charpovtor(const char *stroka, int razmerstroki, char *sostavpovtora) noexcept;
   void ubratpovtor(char *sostavpovtora) noexcept;
@@ -11,26 +11,27 @@ int main()
   char *stroka = nullptr;
   char *sostav = nullptr;
   int razmerstroki = 0;
-  int capacity = 16;
+  const int constanta = 16;
+  int capacity = constanta;
 
   try {
     stroka = new char[capacity];
     char ch = 0;
     while (std::cin.get(ch) && ch != '\n') {
-      if (razmerstroki + 1 >= capacity){
-        int newcapacity = capacity * 2;
-        char *temp = new char[newcapacity];
-        for (int i = 0; i < razmerstroki; ++i){
+      if (razmerstroki + 1 >= capacity) {
+        const int newcapacity = capacity * 2;
+        char * const temp = new char[newcapacity];
+        for (int i = 0; i < razmerstroki; ++i) {
           temp[i] = stroka[i];
         }
         delete[] stroka;
         stroka = temp;
         capacity = newcapacity;
       }
-      stroka[razmerstroki] = ch;
+      sostav[razmerstroki] = ch;
       razmerstroki++;
     }
-  sostav[razmerstroki] ='\0';
+  stroka[razmerstroki] ='\0';
 
   sostav = new char[razmerstroki + 1];
 
@@ -53,8 +54,7 @@ int main()
 }
 namespace osipov{
 
-int charpovtor(const char *stroka, int razmerstroki, char *sostavpovtora) noexcept
-{
+int charpovtor(const char *stroka, int razmerstroki, char *sostavpovtora) noexcept {
   int count = 0;
 
   for (int i = 0; i < razmerstroki; ++i) {
@@ -72,8 +72,7 @@ int charpovtor(const char *stroka, int razmerstroki, char *sostavpovtora) noexce
   return count;
 }
 
-void ubratpovtor(char *sostavpovtora) noexcept
-{
+void ubratpovtor(char *sostavpovtora) noexcept {
   const int simvolov = 256;
   int element[simvolov] = {0};
   int write = 0;
