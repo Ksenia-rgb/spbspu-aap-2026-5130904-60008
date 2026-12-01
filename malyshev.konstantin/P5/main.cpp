@@ -14,6 +14,15 @@ namespace malyshev
   const std::string inv_inp = "Invalid input";
   constexpr double two = 2.0;
 
+  constexpr double rect_w = 2.5;
+  constexpr double rect_h = 1.0;
+  constexpr double rect_x = 1.0;
+  constexpr double rect_y = 1.0;
+
+  constexpr double xquare_s = 1.1;
+  constexpr double xquare_x = 4.0;
+  constexpr double xquare_y = 3.0;
+
   void scaleAllFromPoint(Shape **shapes, std::size_t count, point_t point, double k);
   void printFrame(Shape &shape);
   void printTotalFrame(Shape **shapes, std::size_t count);
@@ -23,14 +32,14 @@ int main()
 {
   try
   {
-    malyshev::Rectangle rectangle(2.5, 1.0, {1.0, 1.0});
-    malyshev::Xquare xquare(1.1, {4.0, 3.0});
-
+    malyshev::Rectangle rectangle(malyshev::rect_w, malyshev::rect_h, {malyshev::rect_x, malyshev::rect_y});
+    malyshev::Xquare xquare(malyshev::xquare_s, {malyshev::xquare_x, malyshev::xquare_y});
+    
     malyshev::Shape *shapes[] = {&rectangle, &xquare};
-    std::size_t count = sizeof(shapes) / sizeof(shapes[0]);
+    const std::size_t count = sizeof(shapes) / sizeof(shapes[0]);
 
     std::cout << "до масштабирования: \n";
-
+    
     double total_area = 0.0;
     for (std::size_t i = 0; i < count; ++i)
     {
@@ -44,13 +53,13 @@ int main()
       malyshev::printFrame(*shapes[i]);
     }
     malyshev::printTotalFrame(shapes, count);
-
+    
     double x = 0.0, y = 0.0, k = 0.0;
     if (!(std::cin >> x >> y >> k) || !std::isfinite(x) || !std::isfinite(y) || !std::isfinite(k))
     {
       throw std::invalid_argument(malyshev::inv_inp);
     }
-
+    
     malyshev::scaleAllFromPoint(shapes, count, {x, y}, k);
 
     std::cout << "после масштабирования: \n";
@@ -74,7 +83,7 @@ int main()
     std::cerr << ex.what() << "\n";
     return EXIT_FAILURE;
   }
-
+  
   return EXIT_SUCCESS;
 }
 
@@ -87,7 +96,7 @@ namespace malyshev
       const point_t old_center = shapes[i]->getFrameRect().pos;
       const double new_x = point.x + k * (old_center.x - point.x);
       const double new_y = point.y + k * (old_center.y - point.y);
-
+      
       shapes[i]->move({new_x, new_y});
       shapes[i]->scale(k);
     }
