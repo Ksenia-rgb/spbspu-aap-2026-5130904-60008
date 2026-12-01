@@ -1,13 +1,16 @@
 #include "circle.hpp"
+
 #include <stdexcept>
 
 namespace alimuradov
 {
-  Circle::Circle(double radius):
+  constexpr double two = 2.0;
+
+  Circle::Circle(double radius) :
     Circle({0.0, 0.0}, radius)
   {}
 
-  Circle::Circle(const point_t & pos, double radius):
+  Circle::Circle(const point_t & pos, double radius) :
     data_{radius, pos}
   {
     if (radius <= 0.0)
@@ -16,7 +19,7 @@ namespace alimuradov
     }
   }
 
-  Circle::Circle(double x, double y, double radius):
+  Circle::Circle(double x, double y, double radius) :
     Circle({x, y}, radius)
   {}
 
@@ -28,7 +31,7 @@ namespace alimuradov
 
   rectangle_t Circle::getFrameRect() const
   {
-    return {2.0 * data_.radius, 2.0 * data_.radius, data_.pos};
+    return {two * data_.radius, two * data_.radius, data_.pos};
   }
 
   void Circle::move(const point_t & pos)
