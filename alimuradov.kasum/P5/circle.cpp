@@ -6,11 +6,11 @@ namespace alimuradov
 {
   constexpr double two = 2.0;
 
-  Circle::Circle(double radius) :
+  Circle::Circle(double radius):
     Circle({0.0, 0.0}, radius)
   {}
 
-  Circle::Circle(const point_t & pos, double radius) :
+  Circle::Circle(const point_t & pos, double radius):
     data_{radius, pos}
   {
     if (radius <= 0.0)
@@ -19,7 +19,7 @@ namespace alimuradov
     }
   }
 
-  Circle::Circle(double x, double y, double radius) :
+  Circle::Circle(double x, double y, double radius):
     Circle({x, y}, radius)
   {}
 
