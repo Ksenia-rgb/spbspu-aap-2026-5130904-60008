@@ -1,10 +1,10 @@
-#include "rectangle.h"
+#include "rectangle.hpp"
 #include <cmath>
 #include <stdexcept>
 
 namespace malyshev
 {
-  Rectangle::Rectangle(double width, double height, const point_t center):
+  Rectangle::Rectangle(double width, double height, point_t center):
     data_{width, height, center}
   {
     if (height <= 0.0 || width <= 0.0)
@@ -27,7 +27,7 @@ namespace malyshev
     return data_;
   }
 
-  void Rectangle::move(const point_t position)
+  void Rectangle::move(point_t position)
   {
     if (!std::isfinite(position.x) || !std::isfinite(position.y))
     {

@@ -1,4 +1,4 @@
-#include "xquare.h"
+#include "xquare.hpp"
 #include <cmath>
 #include <stdexcept>
 

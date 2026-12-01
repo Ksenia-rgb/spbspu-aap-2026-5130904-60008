@@ -1,14 +1,14 @@
-#ifndef XQUARE_H
-#define XQUARE_H
+#ifndef RECTANGLE_HPP
+#define RECTANGLE_HPP
 
-#include "shape.h"
+#include "shape.hpp"
 
 namespace malyshev
 {
-  class Xquare : public Shape
+  class Rectangle : public Shape
   {
   public:
-    Xquare(double side, point_t center);
+    Rectangle(double width, double height, point_t center);
     double getArea() const override;
     rectangle_t getFrameRect() const override;
 
@@ -17,8 +17,7 @@ namespace malyshev
     void scale(double k) override;
 
   private:
-    double side_;
-    point_t center_;
+    rectangle_t data_;
   };
 }
 
