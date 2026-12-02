@@ -7,10 +7,8 @@
 #include <iostream>
 #include <stdexcept>
 
-namespace
+namespace alimuradov
 {
-  using namespace alimuradov;
-
   constexpr double two = 2.0;
 
   constexpr double circle1_radius = 2.0;
@@ -79,12 +77,10 @@ namespace
   {
     for (std::size_t i = 0; i < n; ++i)
     {
-      const rectangle_t fr = shapes[i]->getFrameRect();
-      const point_t old_center = fr.pos;
-      shapes[i]->move(p);
+      const rectangle_t before = shapes[i]->getFrameRect();
+      const point_t target = {p.x + k * (before.pos.x - p.x), p.y + k * (before.pos.y - p.y)};
       shapes[i]->scale(k);
-      const point_t new_center = {p.x + (old_center.x - p.x) * k, p.y + (old_center.y - p.y) * k};
-      shapes[i]->move(new_center);
+      shapes[i]->move(target);
     }
   }
 
@@ -94,8 +90,9 @@ namespace
     {
       std::cout << "#" << (i + 1) << ":\n";
       printShapeInfo(*shapes[i]);
+      std::cout << "\n";
     }
-    std::cout << "Total area      = " << totalArea(shapes, n) << "\n";
+    std::cout << "Total area      = " << totalArea(shapes, n) << "\n\n";
     const rectangle_t cf = commonFrameRect(shapes, n);
     std::cout << "Common frameRect = { w = " << cf.width << ", h = " << cf.height << ", pos = (" << cf.pos.x << "; "
               << cf.pos.y << ") }\n";
@@ -104,10 +101,12 @@ namespace
 
 int main()
 {
+  using namespace alimuradov;
+
   Circle c1(circle1_radius);
   Circle c2(circle2_pos, circle2_radius);
   Bubble b1(bubble1_center, bubble1_radius, bubble1_inner);
-  Bubble b2(bubble2_center.x, bubble2_center.y, bubble2_radius, bubble2_inner.x, bubble2_inner.y);
+  Bubble b2(bubble2_center, bubble2_radius, bubble2_inner);
 
   Shape * shapes[] = {&c1, &c2, &b1, &b2};
   const std::size_t n = sizeof(shapes) / sizeof(shapes[0]);
