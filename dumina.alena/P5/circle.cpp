@@ -1,5 +1,6 @@
 #include "circle.hpp"
 
+#include <cmath>
 #include <stdexcept>
 #include <string>
 
@@ -9,15 +10,29 @@ namespace dumina
 {
   namespace
   {
-    const std::string ERROR_CIRCLE_RADIUS = "Circle: radius must be positive";
-    const std::string ERROR_SCALE_FACTOR = "Circle: scale factor must be positive";
+    const std::string ERROR_CIRCLE_CENTER = "Circle: center must be finite";
+    const std::string ERROR_CIRCLE_RADIUS = "Circle: radius must be finite and  positive";
+    const std::string ERROR_SCALE_FACTOR = "Circle: scale factor must be finite and  positive";
+    bool isPositiveFinite(double value)
+    {
+      return std::isfinite(value) && value > 0.0;
+    }
+
+    bool isFinitePoint(const point_t& point)
+    {
+      return std::isfinite(point.x) && std::isfinite(point.y);
+    }
   }
 
   Circle::Circle(const point_t& center, double radius):
     center_(center),
     radius_(radius)
   {
-    if (radius <= 0.0)
+    if (!isFinitePoint(center))
+    {
+      throw std::invalid_argument(ERROR_CIRCLE_CENTER);
+    }
+    if (!isPositiveFinite(radius))
     {
       throw std::invalid_argument(ERROR_CIRCLE_RADIUS);
     }
@@ -47,7 +62,7 @@ namespace dumina
 
   void Circle::scale(double factor)
   {
-    if (factor <= 0.0)
+    if (!isPositiveFinite(factor))
     {
       throw std::invalid_argument(ERROR_SCALE_FACTOR);
     }

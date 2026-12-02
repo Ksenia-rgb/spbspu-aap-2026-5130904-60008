@@ -1,6 +1,9 @@
 #include <algorithm>
 #include <cstddef>
+#include <cmath>
+#include <cstdlib>
 #include <iostream>
+#include <sstream>
 #include <stdexcept>
 #include <string>
 
@@ -9,17 +12,11 @@
 #include "rectangle.hpp"
 #include "shape.hpp"
 
-using dumina::Bubble;
-using dumina::Circle;
-using dumina::point_t;
-using dumina::Rectangle;
-using dumina::rectangle_t;
-using dumina::Shape;
-
-namespace
+namespace dumina
 {
   const std::string ERROR_INPUT = "Error: expected three numbers: x y factor";
   const std::string ERROR_FACTOR = "Error: scale factor must be positive";
+  const std::string ALLOWED_NUMBER_CHARS = "+-0123456789.eE";
   const int EXIT_OK = 0;
   const int EXIT_ERROR = 1;
   const std::size_t SHAPES_COUNT = 3;
@@ -37,6 +34,11 @@ namespace
   const double BUBBLE_RADIUS = 2.0;
   const double BUBBLE_POINT_X = -3.5;
   const double BUBBLE_POINT_Y = 3.5;
+
+  bool isPositiveFinite(double value)
+  {
+    return std::isfinite(value) && value > 0.0;
+  }
 
   void printFrame(const rectangle_t& frame)
   {
@@ -96,44 +98,77 @@ namespace
       scaleAboutPoint(*shapes[i], center, factor);
     }
   }
+  bool parseNumber(const std::string& text, double& value)
+  {
+    if (text.empty() || text.find_first_not_of(ALLOWED_NUMBER_CHARS) != std::string::npos)
+    {
+      return false;
+    }
+    char* end = nullptr;
+    value = std::strtod(text.c_str(), &end);
+    const bool wholeTextUsed = (end == text.c_str() + text.size());
+    return wholeTextUsed && std::isfinite(value);
+  }
 
   bool readParameters(point_t& center, double& factor)
   {
     std::cout << "Enter scaling center x y and factor: ";
-    return static_cast< bool >(std::cin >> center.x >> center.y >> factor);
+    std::string line;
+    if (!std::getline(std::cin, line))
+    {
+      return false;
+    }
+    std::istringstream stream(line);
+    std::string x_text;
+    std::string y_text;
+    std::string factor_text;
+    std::string extra;
+    if (!(stream >> x_text >> y_text >> factor_text) || (stream >> extra))
+    {
+      return false;
+    }
+    return parseNumber(x_text, center.x) && parseNumber(y_text, center.y) && parseNumber(factor_text, factor);
   }
 }
 
 int main()
 {
+  using dumina::Bubble;
+  using dumina::Circle;
+  using dumina::point_t;
+  using dumina::Rectangle;
+  using dumina::rectangle_t;
+  using dumina::Shape;
+
   try
   {
-    Rectangle rectangle({0.0, 0.0}, RECTANGLE_WIDTH, RECTANGLE_HEIGHT);
-    Circle circle({CIRCLE_X, CIRCLE_Y}, CIRCLE_RADIUS);
-    Bubble bubble({BUBBLE_X, BUBBLE_Y}, BUBBLE_RADIUS, {BUBBLE_POINT_X, BUBBLE_POINT_Y});
-    Shape* shapes[SHAPES_COUNT] = {&rectangle, &circle, &bubble};
+    Rectangle rectangle({0.0, 0.0}, dumina::RECTANGLE_WIDTH, dumina::RECTANGLE_HEIGHT);
+    Circle circle({dumina::CIRCLE_X, dumina::CIRCLE_Y}, dumina::CIRCLE_RADIUS);
+    Bubble bubble(
+        {dumina::BUBBLE_X, dumina::BUBBLE_Y}, dumina::BUBBLE_RADIUS, {dumina::BUBBLE_POINT_X, dumina::BUBBLE_POINT_Y});
+    Shape* shapes[dumina::SHAPES_COUNT] = {&rectangle, &circle, &bubble};
 
     point_t center = {0.0, 0.0};
     double factor = 0.0;
-    if (!readParameters(center, factor))
+    if (!dumina::readParameters(center, factor))
     {
-      std::cerr << ERROR_INPUT << '\n';
-      return EXIT_ERROR;
+      std::cerr << dumina::ERROR_INPUT << '\n';
+      return dumina::EXIT_ERROR;
     }
-    if (factor <= 0.0)
+    if (!dumina::isPositiveFinite(factor))
     {
-      std::cerr << ERROR_FACTOR << '\n';
-      return EXIT_ERROR;
+      std::cerr << dumina::ERROR_FACTOR << '\n';
+      return dumina::EXIT_ERROR;
     }
 
-    printShapes("Before scaling", shapes, SHAPES_COUNT);
-    scaleAll(shapes, SHAPES_COUNT, center, factor);
-    printShapes("After scaling", shapes, SHAPES_COUNT);
+    printShapes("Before scaling", shapes, dumina::SHAPES_COUNT);
+    scaleAll(shapes, dumina::SHAPES_COUNT, center, factor);
+    printShapes("After scaling", shapes, dumina::SHAPES_COUNT);
   }
   catch (const std::invalid_argument& error)
   {
     std::cerr << "Error: " << error.what() << '\n';
-    return EXIT_ERROR;
+    return dumina::EXIT_ERROR;
   }
-  return EXIT_OK;
+  return dumina::EXIT_OK;
 }
