@@ -5,6 +5,7 @@
 
 namespace alimuradov
 {
+  constexpr double pi = 3.14159265358979323846;
   constexpr double two = 2.0;
 
   Bubble::Bubble(const point_t & center, double radius, const point_t & inner):
@@ -22,13 +23,8 @@ namespace alimuradov
     }
   }
 
-  Bubble::Bubble(double cx, double cy, double radius, double ix, double iy):
-    Bubble({cx, cy}, radius, {ix, iy})
-  {}
-
   double Bubble::getArea() const
   {
-    const double pi = 3.14159265358979323846;
     return pi * data_.radius * data_.radius;
   }
 
@@ -52,10 +48,6 @@ namespace alimuradov
 
   void Bubble::scale(double k)
   {
-    if (k <= 0.0)
-    {
-      throw std::invalid_argument("Bubble::scale: coefficient must be positive");
-    }
     data_.center.x = data_.pos.x + (data_.center.x - data_.pos.x) * k;
     data_.center.y = data_.pos.y + (data_.center.y - data_.pos.y) * k;
     data_.radius *= k;
