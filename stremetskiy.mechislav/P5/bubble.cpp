@@ -4,8 +4,8 @@
 
 namespace stremetskiy
 {
-  static const char *INVALID_R = "Invalid radius of bubble";
-  static const char *INVALID_COEFF = "Invalid coefficient of scale";
+  static const char *INVALIDR = "Invalid radius of bubble";
+  static const char *INVALIDK = "Invalid coefficient of scale";
   const double PI = std::acos(-1.0);
   const double TWO = 2.0;
 
@@ -14,7 +14,7 @@ namespace stremetskiy
   {
     if (r_ <= 0.0)
     {
-      throw std::invalid_argument(INVALID_R);
+      throw std::invalid_argument(INVALIDR);
     }
   }
 
@@ -39,8 +39,8 @@ namespace stremetskiy
 
   void Bubble::move(const point_t &p)
   {
-    double dx = p.x - pos_.x;
-    double dy = p.y - pos_.y;
+    const double dx = p.x - pos_.x;
+    const double dy = p.y - pos_.y;
     move(dx, dy);
   }
 
@@ -48,7 +48,7 @@ namespace stremetskiy
   {
     if (k <= 0.0)
     {
-      throw std::invalid_argument(INVALID_COEFF);
+      throw std::invalid_argument(INVALIDK);
     }
     r_ *= k;
 

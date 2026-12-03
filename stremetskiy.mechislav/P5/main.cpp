@@ -13,8 +13,8 @@ namespace stremetskiy
 {
   const double WIDTH = 3.0;
   const double HEIGHT = 2.0;
-  const double R_CIRCLE = 4.0;
-  const double R_BUBBLE = 6.0;
+  const double RADIUSOFCIRCLE = 4.0;
+  const double RADIUSOFBUBBLE = 6.0;
 
   const point_t POINT1 = {0.0, 0.0};
   const point_t POINT2 = {5.0, 5.0};
@@ -53,8 +53,8 @@ namespace stremetskiy
     Shape *shapes[SHAPES_COUNT] = {nullptr, nullptr, nullptr};
 
     shapes[0] = new Rectangle(WIDTH, HEIGHT, POINT1);
-    shapes[1] = new Circle(R_CIRCLE, POINT2);
-    shapes[2] = new Bubble(R_BUBBLE, POINT3, POINT4);
+    shapes[1] = new Circle(RADIUSOFCIRCLE, POINT2);
+    shapes[2] = new Bubble(RADIUSOFBUBBLE, POINT3, POINT4);
 
     std::cout << "Before scaling:\n";
     printShapesInfo(shapes, SHAPES_COUNT);
@@ -114,8 +114,8 @@ namespace stremetskiy
     rectangle_t frame = shape->getFrameRect();
     point_t initial_center = frame.pos;
 
-    double new_x = scaleP.x + k * (initial_center.x - scaleP.x);
-    double new_y = scaleP.y + k * (initial_center.y - scaleP.y);
+    const double new_x = scaleP.x + k * (initial_center.x - scaleP.x);
+    const double new_y = scaleP.y + k * (initial_center.y - scaleP.y);
     shape->move({new_x, new_y});
 
     shape->scale(k);
@@ -143,9 +143,9 @@ namespace stremetskiy
       max_y = std::max(max_y, frame.pos.y + frame.height / TWO);
     }
 
-    double com_width = max_x - min_x;
-    double com_height = max_y - min_y;
-    point_t com_center = {min_x + com_width / TWO, min_y + com_height / TWO};
+    const double com_width = max_x - min_x;
+    const double com_height = max_y - min_y;
+    const point_t com_center = {min_x + com_width / TWO, min_y + com_height / TWO};
 
     return {com_width, com_height, com_center};
   }

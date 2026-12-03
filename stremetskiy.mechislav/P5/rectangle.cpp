@@ -3,15 +3,15 @@
 
 namespace stremetskiy
 {
-  static const char *INVALID_SIZE = "Invalid width or height of rectangle";
-  static const char *INVALID_COEFF = "Invalid coefficient for scale";
+  static const char *INVALIDSIZE = "Invalid width or height of rectangle";
+  static const char *INVALIDK = "Invalid coefficient for scale";
 
   Rectangle::Rectangle(double w, double h, point_t p)
       : width_(w), height_(h), pos_(p)
   {
     if (w <= 0.0 || height_ <= 0.0)
     {
-      throw std::invalid_argument(INVALID_SIZE);
+      throw std::invalid_argument(INVALIDSIZE);
     }
   }
 
@@ -40,7 +40,7 @@ namespace stremetskiy
   {
     if (k <= 0.0)
     {
-      throw std::invalid_argument(INVALID_COEFF);
+      throw std::invalid_argument(INVALIDK);
     }
     width_ *= k;
     height_ *= k;
