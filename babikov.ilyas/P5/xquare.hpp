@@ -3,17 +3,15 @@
 
 #include "shape.hpp"
 
-namespace babikov
-{
-class Xquare : public Shape
-{
+namespace babikov {
+class Xquare : public Shape {
 public:
-  Xquare(double side, const point_t& center);
+  Xquare(double side, const point_t &center);
 
   double getArea() const override;
   rectangle_t getFrameRect() const override;
 
-  void move(const point_t& position) override;
+  void move(const point_t &position) override;
   void move(double dx, double dy) override;
 
   void scale(double coefficient) override;
@@ -21,6 +19,6 @@ public:
 private:
   xquare_t data_;
 };
-}
+} // namespace babikov
 
 #endif
