@@ -167,7 +167,7 @@ void kovalev::printShapes(const Shape* const* shapes, std::size_t count)
     const double area = shapes[i]->getArea();
     total_area += area;
     std::cout << NUMBER_ONE + i << ": area=" << area << " frame=";
-    printFrame(shapes[i]->getFrameRect())
+    printFrame(shapes[i]->getFrameRect());
     std::cout << '\n';
   }
   std::cout << "TOTAL area=" << total_area << '\n';
