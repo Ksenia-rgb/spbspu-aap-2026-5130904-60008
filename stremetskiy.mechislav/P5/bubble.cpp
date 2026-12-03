@@ -31,10 +31,10 @@ namespace stremetskiy
   void Bubble::move(double dx, double dy)
   {
     pos_.x += dx;
-    pos_.x += dy;
+    pos_.y += dy;
 
     center_.x += dx;
-    center_.x += dy;
+    center_.y += dy;
   }
 
   void Bubble::move(const point_t &p)
