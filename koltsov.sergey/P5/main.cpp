@@ -24,7 +24,7 @@ namespace koltsov
     constexpr std::size_t FIGURE_COUNT = 2;
     constexpr int DECIMAL_PRECISION = 2;
 
-    constexpr const char* INVALID_INPUT = "invalid scaling parameters";
+    constexpr const char* INVALID_INPUT = " invalid scaling parameters";
     constexpr const char* INVALID_SCALE = "Error: scale coefficient must be positive and finite";
     constexpr const char* EMPTY_FIGURES = "Cannot calculate frame for an empty collection";
 
