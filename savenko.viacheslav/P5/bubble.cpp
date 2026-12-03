@@ -5,8 +5,8 @@
 namespace savenko {
   Bubble::Bubble(double radius, point_t circle_center_, point_t shape_center_):
     radius_(radius),
-    circle_center__(circle_center_),
-    shapeCenter_(shape_center_)
+    circle_center_(circle_center_),
+    shape_center_(shape_center_)
   {
     if (!std::isfinite(radius) || radius <= 0.0) {
       throw std::invalid_argument("Radius must be positive and finite");
@@ -32,7 +32,7 @@ namespace savenko {
   rectangle_t Bubble::getFrameRect() const
   {
     constexpr double TWO = 2.0;
-    return rectangle_t{TWO * radius_, TWO * radius_, circle_center__};
+    return rectangle_t{TWO * radius_, TWO * radius_, circle_center_};
   }
 
   void Bubble::move(point_t position)
@@ -40,16 +40,16 @@ namespace savenko {
     if (!std::isfinite(position.x) || !std::isfinite(position.y)) {
       throw std::invalid_argument("Coordinates must be finite");
     }
-    const double dx = position.x - shapeCenter_.x;
-    const double dy = position.y - shapeCenter_.y;
-    shapeCenter_ = position;
-    circle_center__.x += dx;
-    circle_center__.y += dy;
+    const double dx = position.x - shape_center_.x;
+    const double dy = position.y - shape_center_.y;
+    shape_center_ = position;
+    circle_center_.x += dx;
+    circle_center_.y += dy;
   }
 
   void Bubble::move(double dx, double dy)
   {
-    move(point_t{shapeCenter_.x + dx, shapeCenter_.y + dy});
+    move(point_t{shape_center_.x + dx, shape_center_.y + dy});
   }
 
   void Bubble::scale(double k)
@@ -58,7 +58,7 @@ namespace savenko {
       throw std::invalid_argument("Scale must be positive and finite");
     }
     radius_ *= k;
-    circle_center__.x = shapeCenter_.x + k * (circle_center__.x - shapeCenter_.x);
-    circle_center__.y = shapeCenter_.y + k * (circle_center__.y - shapeCenter_.y);
+    circle_center_.x = shape_center_.x + k * (circle_center_.x - shape_center_.x);
+    circle_center_.y = shape_center_.y + k * (circle_center_.y - shape_center_.y);
   }
 }

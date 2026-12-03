@@ -23,7 +23,8 @@ namespace savenko {
 
   rectangle_t Circle::getFrameRect() const
   {
-    return rectangle_t{2.0 * radius_, 2.0 * radius_, center_};
+    constexpr double TWO = 2.0;
+    return rectangle_t{TWO * radius_, TWO * radius_, center_};
   }
 
   void Circle::move(point_t position)

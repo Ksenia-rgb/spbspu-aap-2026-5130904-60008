@@ -112,18 +112,18 @@ namespace savenko {
     double min_x = first.pos.x - first.width / TWO;
     double max_x = first.pos.x + first.width / TWO;
     double min_y = first.pos.y - first.height / TWO;
-    double maxY = first.pos.y + first.height / TWO;
+    double max_y = first.pos.y + first.height / TWO;
 
     for (std::size_t i = 1; i < count; ++i) {
       const rectangle_t rect = shapes[i]->getFrameRect();
       min_x = std::min(min_x, rect.pos.x - rect.width / TWO);
       max_x = std::max(max_x, rect.pos.x + rect.width / TWO);
       min_y = std::min(min_y, rect.pos.y - rect.height / TWO);
-      max_y = std::max(maxY, rect.pos.y + rect.height / TWO);
+      max_y = std::max(max_y, rect.pos.y + rect.height / TWO);
     }
 
     const double width = max_x - min_x;
-    const double height = maxY - min_y;
+    const double height = max_y - min_y;
     const point_t pos{min_x + width / TWO, min_y + height / TWO};
     return rectangle_t{width, height, pos};
   }
