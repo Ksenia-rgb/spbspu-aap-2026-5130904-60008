@@ -25,7 +25,7 @@ namespace babikov
   void printTotalFrame(Shape** shapes, std::size_t count);
   void printShapes(Shape** shapes, std::size_t count);
   void solve();
-} // namespace babikov
+}
 
 int main()
 {

@@ -5,7 +5,8 @@
 
 namespace babikov
 {
-  Xquare::Xquare(double side, const point_t& center) : data_{side, center}
+  Xquare::Xquare(double side, const point_t& center):
+    data_{ side, center }
   {
     if (!std::isfinite(side) || side <= 0.0)
     {
