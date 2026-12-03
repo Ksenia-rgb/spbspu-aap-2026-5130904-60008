@@ -1,4 +1,3 @@
-
 #include <cmath>
 #include <cstddef>
 #include <cstdlib>
@@ -70,7 +69,8 @@ void solve()
 
   std::cin >> std::ws;
 
-  if (!std::cin.eof() || !std::isfinite(x) || !std::isfinite(y) || !std::isfinite(coefficient) || coefficient <= 0.0)
+  if (!std::cin.eof() || !std::isfinite(x) || !std::isfinite(y) ||
+      !std::isfinite(coefficient) || coefficient <= 0.0)
   {
     throw std::invalid_argument("Invalid scaling parameters");
   }
@@ -109,7 +109,8 @@ void printFrame(const Shape& shape)
 {
   const rectangle_t frame = shape.getFrameRect();
 
-  std::cout << "width = " << frame.width << ", height = " << frame.height << ", center = (" << frame.pos.x << ", " << frame.pos.y << ")\n";
+  std::cout << "width = " << frame.width << ", height = " << frame.height
+            << ", center = (" << frame.pos.x << ", " << frame.pos.y << ")\n";
 }
 
 void printTotalFrame(Shape** shapes, std::size_t count)
@@ -156,7 +157,9 @@ void printTotalFrame(Shape** shapes, std::size_t count)
     }
   }
 
-  std::cout << "Total frame: width = " << max_x - min_x << ", height = " << max_y - min_y << ", center = (" << (min_x + max_x) / two << ", " << (min_y + max_y) / two << ")\n";
+  std::cout << "Total frame: width = " << max_x - min_x
+            << ", height = " << max_y - min_y << ", center = ("
+            << (min_x + max_x) / two << ", " << (min_y + max_y) / two << ")\n";
 }
 
 void printShapes(Shape** shapes, std::size_t count)
