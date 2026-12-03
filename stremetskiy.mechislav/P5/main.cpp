@@ -52,36 +52,31 @@ namespace stremetskiy
     const size_t SHAPES_COUNT = 3;
     Shape *shapes[SHAPES_COUNT] = {nullptr, nullptr, nullptr};
 
-    try
-    {
-      shapes[0] = new Rectangle(WIDTH, HEIGHT, POINT1);
-      shapes[1] = new Circle(R_CIRCLE, POINT2);
-      shapes[2] = new Bubble(R_BUBBLE, POINT3, POINT4);
-    }
-    catch (const std::exception &e)
-    {
-      std::cerr << "Initialization error: " << e.what() << "\n";
-      for (size_t i = 0; i < SHAPES_COUNT; ++i)
-        delete shapes[i];
-      throw;
-    }
+    shapes[0] = new Rectangle(WIDTH, HEIGHT, POINT1);
+    shapes[1] = new Circle(R_CIRCLE, POINT2);
+    shapes[2] = new Bubble(R_BUBBLE, POINT3, POINT4);
 
+    std::cout << "Before scaling:\n";
     printShapesInfo(shapes, SHAPES_COUNT);
 
-    point_t scalePoint;
+    point_t scalePoint = {0.0, 0.0};
     double k = 0.0;
 
     if (!(std::cin >> scalePoint.x >> scalePoint.y >> k))
     {
       for (size_t i = 0; i < SHAPES_COUNT; ++i)
+      {
         delete shapes[i];
+      }
       throw std::invalid_argument("Invalid input format.");
     }
 
     if (k <= ZERO)
     {
       for (size_t i = 0; i < SHAPES_COUNT; ++i)
+      {
         delete shapes[i];
+      }
       throw std::invalid_argument("Scale coefficient must be strictly greater than zero.");
     }
 
@@ -95,11 +90,13 @@ namespace stremetskiy
     catch (const std::exception &e)
     {
       for (size_t i = 0; i < SHAPES_COUNT; ++i)
+      {
         delete shapes[i];
+      }
       throw;
     }
 
-    std::cout << "=== After Scaling ===\n";
+    std::cout << "After Scaling:\n";
     printShapesInfo(shapes, SHAPES_COUNT);
 
     for (size_t i = 0; i < SHAPES_COUNT; ++i)
@@ -108,21 +105,21 @@ namespace stremetskiy
     }
   }
 
-  void scaleShape(Shape* shape, const stremetskiy::point_t& scaleP, double k)
-{
-  if (k <= 0.0)
+  void scaleShape(Shape *shape, const point_t &scale_p, double k)
   {
-    throw std::invalid_argument("Invalid scale coefficient");
+    if (k <= 0.0)
+    {
+      throw std::invalid_argument("Invalid scale coefficient");
+    }
+    rectangle_t frame = shape->getFrameRect();
+    point_t initial_center = frame.pos;
+
+    double new_x = scale_p.x + k * (initial_center.x - scale_p.x);
+    double new_y = scale_p.y + k * (initial_center.y - scale_p.y);
+    shape->move({new_x, new_y});
+
+    shape->scale(k);
   }
-  rectangle_t frame = shape->getFrameRect();
-  point_t initialCenter = frame.pos;
-
-  double newX = scaleP.x + k * (initialCenter.x - scaleP.x);
-  double newY = scaleP.y + k * (initialCenter.y - scaleP.y);
-  shape->move({newX, newY});
-
-  shape->scale(k);
-}
 
   rectangle_t getCommonFrameRect(Shape *const shapes[], size_t count)
   {
@@ -131,47 +128,50 @@ namespace stremetskiy
       return ZERORECT;
     }
 
-    rectangle_t firstFrame = shapes[0]->getFrameRect();
-    double minX = firstFrame.pos.x - firstFrame.width / TWO;
-    double maxX = firstFrame.pos.x + firstFrame.width / TWO;
-    double minY = firstFrame.pos.y - firstFrame.height / TWO;
-    double maxY = firstFrame.pos.y + firstFrame.height / TWO;
+    rectangle_t first_frame = shapes[0]->getFrameRect();
+    double min_x = first_frame.pos.x - first_frame.width / TWO;
+    double max_x = first_frame.pos.x + first_frame.width / TWO;
+    double min_y = first_frame.pos.y - first_frame.height / TWO;
+    double max_y = first_frame.pos.y + first_frame.height / TWO;
 
     for (size_t i = 1; i < count; ++i)
     {
       rectangle_t frame = shapes[i]->getFrameRect();
-      minX = std::min(minX, frame.pos.x - frame.width / TWO);
-      maxX = std::max(maxX, frame.pos.x + frame.width / TWO);
-      minY = std::min(minY, frame.pos.y - frame.height / TWO);
-      maxY = std::max(maxY, frame.pos.y + frame.height / TWO);
+      min_x = std::min(min_x, frame.pos.x - frame.width / TWO);
+      max_x = std::max(max_x, frame.pos.x + frame.width / TWO);
+      min_y = std::min(min_y, frame.pos.y - frame.height / TWO);
+      max_y = std::max(max_y, frame.pos.y + frame.height / TWO);
     }
 
-    double commonWidth = maxX - minX;
-    double commonHeight = maxY - minY;
-    point_t commonCenter = {minX + commonWidth / TWO, minY + commonHeight / TWO};
+    double com_width = max_x - min_x;
+    double com_height = max_y - min_y;
+    point_t com_center = {min_x + com_width / TWO, min_y + com_height / TWO};
 
-    return {commonWidth, commonHeight, commonCenter};
+    return {com_width, com_height, com_center};
   }
 
   void printShapesInfo(Shape *const shapes[], size_t count)
   {
-    double totalArea = ZERO;
+    double total_area = ZERO;
     std::cout << std::fixed << std::setprecision(2);
 
     for (size_t i = 0; i < count; ++i)
     {
       double area = shapes[i]->getArea();
-      totalArea += area;
+      total_area += area;
       rectangle_t frame = shapes[i]->getFrameRect();
 
-      std::cout << "Shape " << i + 1 << " - Area: " << area
-                << " | Frame: W=" << frame.width << ", H=" << frame.height
-                << ", Center=(" << frame.pos.x << ", " << frame.pos.y << ")\n";
+      std::cout << "Shape " << i + 1 << " - Area: " << area;
+      std::cout << " | Frame: W=" << frame.width << ", H=" << frame.height;
+      std::cout << ", Center=(" << frame.pos.x << ", ";
+      std::cout << frame.pos.y << ")\n";
     }
 
-    std::cout << "Total Area: " << totalArea << "\n";
-    rectangle_t commonFrame = getCommonFrameRect(shapes, count);
-    std::cout << "Common Frame - W=" << commonFrame.width << ", H=" << commonFrame.height
-              << ", Center=(" << commonFrame.pos.x << ", " << commonFrame.pos.y << ")\n\n";
+    std::cout << "Total Area: " << total_area << "\n";
+    rectangle_t common_frame = getCommonFrameRect(shapes, count);
+    std::cout << "Common Frame - W=" << common_frame.width;
+    std::cout << ", H=" << common_frame.height;
+    std::cout << ", Center=(" << common_frame.pos.x << ", ";
+    std::cout << common_frame.pos.y << ")\n\n";
   }
 }
