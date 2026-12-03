@@ -6,7 +6,7 @@
 namespace babikov
 {
   Rectangle::Rectangle(double width, double height, const point_t& center):
-    data_{ width, height, center }
+    data_(width, height, center)
   {
     if (!std::isfinite(width) || width <= 0.0)
     {
