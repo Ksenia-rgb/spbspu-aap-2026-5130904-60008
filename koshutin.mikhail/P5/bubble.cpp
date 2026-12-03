@@ -19,9 +19,7 @@ namespace koshutin
     {
       throw std::invalid_argument("Bubble centre must be inside circle");
     }
-
   }
-
   double Bubble::getArea() const
   {
     const double pi = 3.141592653589793;
@@ -36,10 +34,10 @@ namespace koshutin
 
   void Bubble::move(double dx, double dy)
   {
-   circle_centre_.x += dx;
-   circle_centre_.y += dy;
-   bubble_centre_.x += dx;
-   bubble_centre_.y += dy;
+    circle_centre_.x += dx;
+    circle_centre_.y += dy;
+    bubble_centre_.x += dx;
+    bubble_centre_.y += dy;
   }
 
   void Bubble::move(point_t pos)

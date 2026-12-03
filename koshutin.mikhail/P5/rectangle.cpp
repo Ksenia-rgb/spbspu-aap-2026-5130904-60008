@@ -33,8 +33,8 @@ namespace koshutin
 
   void Rectangle::move(point_t pos)
   {
-   centre_.x = pos.x;
-   centre_.y = pos.y;
+    centre_.x = pos.x;
+    centre_.y = pos.y;
   }
 
   void Rectangle::scale(double k)
