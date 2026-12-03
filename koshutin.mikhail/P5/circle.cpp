@@ -1,8 +1,6 @@
+#include "circle.hpp"
 #include <cmath>
 #include <stdexcept>
-
-#include "base-types.hpp"
-#include "circle.hpp"
 
 namespace koshutin
 {
@@ -18,12 +16,14 @@ namespace koshutin
 
   double Circle::getArea() const
   {
-    return 3.141592653589793 * radius_ * radius_;
+    const double pi = 3.141592653589793;
+    return pi * radius_ * radius_;
   }
 
   rectangle_t Circle::getFrameRect() const
   {
-    return {2 * radius_, 2 * radius_, centre_};
+    const double two = 2.0;
+    return {two * radius_, two * radius_, centre_};
   }
 
   void Circle::move(double dx, double dy)

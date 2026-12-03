@@ -1,7 +1,6 @@
+#include "rectangle.hpp"
 #include <cmath>
 #include <stdexcept>
-
-#include "rectangle.hpp"
 
 namespace koshutin
 {
@@ -14,7 +13,6 @@ namespace koshutin
     {
       throw std::invalid_argument("Invalid side(s) of rectangle");
     }
-
   }
 
   double Rectangle::getArea() const

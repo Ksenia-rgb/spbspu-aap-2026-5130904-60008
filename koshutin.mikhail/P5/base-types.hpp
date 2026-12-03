@@ -5,7 +5,8 @@ namespace koshutin
 {
   struct point_t
   {
-    double x,y;
+    double x;
+    double y;
   };
 
   struct rectangle_t

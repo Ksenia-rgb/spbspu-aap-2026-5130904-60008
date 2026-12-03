@@ -3,7 +3,6 @@
 #include <stdexcept>
 #include <cmath>
 #include <iomanip>
-#include <algorithm>
 
 #include "base-types.hpp"
 #include "shape.hpp"
