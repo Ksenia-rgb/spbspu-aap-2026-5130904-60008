@@ -67,7 +67,7 @@ int main()
     char next_char = '\0';
     while (std::cin.get(next_char) && next_char != '\n')
     {
-      if (!std::isspace(static_cast<unsigned char>(next_char)))
+      if (!std::isspace(static_cast< unsigned char >(next_char)))
       {
         throw std::invalid_argument(malyshev::inv_inp);
       }

@@ -17,7 +17,6 @@ namespace malyshev
     }
   }
 
-
   double Rectangle::getArea() const
   {
     return data_.width * data_.height;
