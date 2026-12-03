@@ -3,7 +3,7 @@
 #include <cmath>
 
 kovalev::Square::Square(double side, point_t center):
-  data_{width, height, center}
+  side_(side), center_(center)
 {
   if (!std::isfinite(side) || side <= 0.0)
   {
@@ -17,25 +17,26 @@ kovalev::Square::Square(double side, point_t center):
 
 double kovalev::Square::getArea() const
 {
-  return (data_.width * data_.height);
+  return (side_ * side_);
 }
 
 kovalev::rectangle_t kovalev::Square::getFrameRect() const
 {
-  return data_;
+  return kovalev::rectangle_t {side_, side_, center_};
 }
+
 void kovalev::Square::move(point_t position)
 {
   if (!std::isfinite(position.x) || !std::isfinite(position.y))
   {
     throw (std::invalid_argument("Position arguments must be finite"));
   }
-  data_.pos = position;
+  center_ = position;
 }
 
 void kovalev::Square::move(double dx, double dy)
 {
-  move(point_t{data_.pos.x + dx, data_.pos.y + dy});
+  move(point_t{center_.x + dx, center_.y + dy});
 }
 
 void kovalev::Square::scale(double k)
@@ -44,6 +45,5 @@ void kovalev::Square::scale(double k)
   {
     throw (std::invalid_argument("Scale must be positive and finite"));
   }
-  data_.width *= k;
-  data_.height *= k;
+  side_ *= k;
 }
