@@ -1,22 +1,26 @@
 #ifndef BASE_TYPES_HPP
 #define BASE_TYPES_HPP
 
-namespace babikov {
-struct point_t {
-  double x;
-  double y;
-};
+namespace babikov
+{
+  struct point_t
+  {
+    double x;
+    double y;
+  };
 
-struct rectangle_t {
-  double width;
-  double height;
-  point_t pos;
-};
+  struct rectangle_t
+  {
+    double width;
+    double height;
+    point_t pos;
+  };
 
-struct xquare_t {
-  double side;
-  point_t pos;
-};
-} // namespace babikov
+  struct xquare_t
+  {
+    double side;
+    point_t pos;
+  };
+}
 
 #endif
