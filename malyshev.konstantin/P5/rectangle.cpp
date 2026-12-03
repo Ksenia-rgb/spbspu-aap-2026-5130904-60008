@@ -7,15 +7,16 @@ namespace malyshev
   Rectangle::Rectangle(double width, double height, point_t center):
     data_{width, height, center}
   {
-    if (height <= 0.0 || width <= 0.0)
+    if (!std::isfinite(width) || !std::isfinite(height) || width <= 0.0 || height <= 0.0)
     {
-      throw std::invalid_argument("Width must be positive and finite");
+      throw std::invalid_argument("Width and height must be positive and finite");
     }
     if (!std::isfinite(center.x) || !std::isfinite(center.y))
     {
       throw std::invalid_argument("Coordinates must be finite");
     }
   }
+
 
   double Rectangle::getArea() const
   {

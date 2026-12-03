@@ -1,6 +1,7 @@
 #include <cmath>
 #include <cstddef>
 #include <cstdlib>
+#include <cctype>
 #include <iostream>
 #include <stdexcept>
 #include <string>
@@ -58,9 +59,18 @@ int main()
     double y = 0.0;
     double k = 0.0;
 
-    if (!(std::cin >> x >> y >> k) || !std::isfinite(x) || !std::isfinite(y) || !std::isfinite(k))
+    if (!(std::cin >> x >> y >> k) || !std::isfinite(x) || !std::isfinite(y) || !std::isfinite(k) || k <= 0.0)
     {
       throw std::invalid_argument(malyshev::inv_inp);
+    }
+
+    char next_char = '\0';
+    while (std::cin.get(next_char) && next_char != '\n')
+    {
+      if (!std::isspace(static_cast<unsigned char>(next_char)))
+      {
+        throw std::invalid_argument(malyshev::inv_inp);
+      }
     }
 
     malyshev::scaleAllFromPoint(shapes, count, {x, y}, k);
