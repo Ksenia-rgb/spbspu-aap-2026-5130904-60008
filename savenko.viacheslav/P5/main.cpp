@@ -58,10 +58,10 @@ namespace savenko {
     std::cout << "--- BEFORE SCALING ---\n";
     printShapesInfo(shapes, SHAPES_COUNT);
 
-    point_t scaleCenter{0.0, 0.0};
+    point_t scale_center{0.0, 0.0};
     double k = 0.0;
 
-    if (!(std::cin >> scaleCenter.x >> scaleCenter.y >> k)) {
+    if (!(std::cin >> scale_center.x >> scale_center.y >> k)) {
       throw std::invalid_argument("Invalid input format");
     }
 
@@ -72,7 +72,7 @@ namespace savenko {
       }
     }
 
-    scaleShapes(shapes, SHAPES_COUNT, scaleCenter, k);
+    scaleShapes(shapes, SHAPES_COUNT, scale_center, k);
 
     std::cout << "\n--- AFTER SCALING ---\n";
     printShapesInfo(shapes, SHAPES_COUNT);
@@ -106,23 +106,25 @@ namespace savenko {
       throw std::invalid_argument("Cannot frame an empty collection");
     }
 
+    constexpr double TWO = 2.0;
+
     const rectangle_t first = shapes[0]->getFrameRect();
-    double minX = first.pos.x - first.width / 2.0;
-    double maxX = first.pos.x + first.width / 2.0;
-    double minY = first.pos.y - first.height / 2.0;
-    double maxY = first.pos.y + first.height / 2.0;
+    double min_x = first.pos.x - first.width / TWO;
+    double max_x = first.pos.x + first.width / TWO;
+    double min_y = first.pos.y - first.height / TWO;
+    double maxY = first.pos.y + first.height / TWO;
 
     for (std::size_t i = 1; i < count; ++i) {
       const rectangle_t rect = shapes[i]->getFrameRect();
-      minX = std::min(minX, rect.pos.x - rect.width / 2.0);
-      maxX = std::max(maxX, rect.pos.x + rect.width / 2.0);
-      minY = std::min(minY, rect.pos.y - rect.height / 2.0);
-      maxY = std::max(maxY, rect.pos.y + rect.height / 2.0);
+      min_x = std::min(min_x, rect.pos.x - rect.width / TWO);
+      max_x = std::max(max_x, rect.pos.x + rect.width / TWO);
+      min_y = std::min(min_y, rect.pos.y - rect.height / TWO);
+      max_y = std::max(maxY, rect.pos.y + rect.height / TWO);
     }
 
-    const double width = maxX - minX;
-    const double height = maxY - minY;
-    const point_t pos{minX + width / 2.0, minY + height / 2.0};
+    const double width = max_x - min_x;
+    const double height = maxY - min_y;
+    const point_t pos{min_x + width / TWO, min_y + height / TWO};
     return rectangle_t{width, height, pos};
   }
 
@@ -134,15 +136,15 @@ namespace savenko {
 
   void printShapesInfo(const Shape * const * shapes, std::size_t count)
   {
-    double totalArea = 0.0;
+    double total_area = 0.0;
     for (std::size_t i = 0; i < count; ++i) {
       const double area = shapes[i]->getArea();
-      totalArea += area;
+      total_area += area;
       std::cout << "Shape #" << (i + 1) << ": area = " << area << ", frame rect: ";
       printRect(shapes[i]->getFrameRect());
       std::cout << '\n';
     }
-    std::cout << "Total area: " << totalArea << '\n';
+    std::cout << "Total area: " << total_area << '\n';
     std::cout << "Overall bounding rect: ";
     printRect(getBoundingRect(shapes, count));
     std::cout << '\n';

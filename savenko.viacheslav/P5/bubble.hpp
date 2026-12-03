@@ -1,5 +1,5 @@
-#ifndef SAVENKO_BUBBLE_HPP
-#define SAVENKO_BUBBLE_HPP
+#ifndef BUBBLE_HPP
+#define BUBBLE_HPP
 
 #include "shape.hpp"
 
@@ -15,7 +15,7 @@ namespace savenko {
 
   private:
     double radius_;
-    point_t circleCenter_;
+    point_t circle_center_;
     point_t shapeCenter_;
   };
 }

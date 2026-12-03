@@ -1,5 +1,5 @@
-#ifndef SAVENKO_RECTANGLE_HPP
-#define SAVENKO_RECTANGLE_HPP
+#ifndef RECTANGLE_HPP
+#define RECTANGLE_HPP
 
 #include "shape.hpp"
 

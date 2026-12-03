@@ -1,5 +1,5 @@
-#ifndef SAVENKO_CIRCLE_HPP
-#define SAVENKO_CIRCLE_HPP
+#ifndef CIRCLE_HPP
+#define CIRCLE_HPP
 
 #include "shape.hpp"
 
