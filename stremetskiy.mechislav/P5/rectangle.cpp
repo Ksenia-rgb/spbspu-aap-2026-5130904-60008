@@ -33,7 +33,7 @@ namespace stremetskiy
     pos_.y += dy;
   }
 
-  void Rectangle::move(const point_t &p)
+  void Rectangle::move(const point_t & p)
   {
     pos_ = p;
   }

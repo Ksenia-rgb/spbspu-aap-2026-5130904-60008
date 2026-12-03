@@ -39,7 +39,7 @@ namespace stremetskiy
     center_.y += dy;
   }
 
-  void Bubble::move(const point_t &p)
+  void Bubble::move(const point_t & p)
   {
     const double dx = p.x - pos_.x;
     const double dy = p.y - pos_.y;

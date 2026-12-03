@@ -35,7 +35,7 @@ namespace stremetskiy
     pos_.y += dy;
   }
 
-  void Circle::move(const point_t &p)
+  void Circle::move(const point_t & p)
   {
     pos_ = p;
   }
