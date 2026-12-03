@@ -4,7 +4,7 @@
 #include "shape.hpp"
 namespace kovalev
 {
-  class Square : public Shape
+  class Square: public Shape
   {
   public:
     Square(double side, point_t center);

@@ -7,15 +7,15 @@ kovalev::Rectangle::Rectangle(double width, double height, point_t center):
 {
   if (!std::isfinite(width) || width <= 0.0)
   {
-    throw (std::invalid_argument("Width must be positive and finite"));
+    throw(std::invalid_argument("Width must be positive and finite"));
   }
   if (!std::isfinite(height) || height <= 0.0)
   {
-    throw (std::invalid_argument("Height must be positive and finite"));
+    throw(std::invalid_argument("Height must be positive and finite"));
   }
   if (!std::isfinite(center.x) || !std::isfinite(center.y))
   {
-    throw (std::invalid_argument("Center must be finite"));
+    throw(std::invalid_argument("Center must be finite"));
   }
 }
 
@@ -33,22 +33,22 @@ void kovalev::Rectangle::move(point_t position)
 {
   if (!std::isfinite(position.x) || !std::isfinite(position.y))
   {
-    throw (std::invalid_argument("Center must be finite"));
+    throw(std::invalid_argument("Center must be finite"));
   }
   data_.pos = position;
 }
 
 void kovalev::Rectangle::move(double dx, double dy)
 {
-  move (point_t{data_.pos.x + dx, data_.pos.y + dy});
+  move(point_t{data_.pos.x + dx, data_.pos.y + dy});
 }
 
-void kovalev::Rectangle::scale (double k)
+void kovalev::Rectangle::scale(double k)
 {
-  if (!std::isfinite (k) || k <= 0.0)
+  if (!std::isfinite(k) || k <= 0.0)
   {
-    throw (std::invalid_argument("Scale must be positive and finite"));
+    throw(std::invalid_argument("Scale must be positive and finite"));
   }
-  data_.width *=k;
-  data_.height *=k;
+  data_.width *= k;
+  data_.height *= k;
 }

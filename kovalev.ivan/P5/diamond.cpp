@@ -2,6 +2,11 @@
 #include <cmath>
 #include "diamond.hpp"
 
+namespace kovalev
+{
+  double const mult = 0.5;
+}
+
 kovalev::Diamond::Diamond(double width, double height, point_t center):
   data_{width, height, center}
 {
@@ -17,12 +22,11 @@ kovalev::Diamond::Diamond(double width, double height, point_t center):
   {
     throw(std::invalid_argument("Center arguments must finite!"));
   }
-
 }
 
 double kovalev::Diamond::getArea() const
 {
-  return (data_.width*data_.height);
+  return(data_.width * data_.height * mult);
 }
 
 kovalev::rectangle_t kovalev::Diamond::getFrameRect() const

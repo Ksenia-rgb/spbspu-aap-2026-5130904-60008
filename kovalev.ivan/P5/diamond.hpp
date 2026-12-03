@@ -4,7 +4,7 @@
 
 namespace kovalev
 {
-  class Diamond : public Shape
+  class Diamond: public Shape
   {
   public:
     Diamond(double width, double height, point_t center);
