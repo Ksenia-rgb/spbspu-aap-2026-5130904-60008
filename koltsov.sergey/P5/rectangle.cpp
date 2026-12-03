@@ -1,4 +1,4 @@
-kk
+
 #include "rectangle.hpp"
 
 #include <cmath>
