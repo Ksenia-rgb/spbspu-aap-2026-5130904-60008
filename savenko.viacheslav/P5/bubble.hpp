@@ -16,7 +16,7 @@ namespace savenko {
   private:
     double radius_;
     point_t circle_center_;
-    point_t shapeCenter_;
+    point_t shape_center_;
   };
 }
 
