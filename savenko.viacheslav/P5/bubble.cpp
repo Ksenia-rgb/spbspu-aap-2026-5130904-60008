@@ -3,22 +3,22 @@
 #include <stdexcept>
 
 namespace savenko {
-  Bubble::Bubble(double radius, point_t circle_center, point_t shapeCenter):
+  Bubble::Bubble(double radius, point_t circle_center, point_t shape_center):
     radius_(radius),
     circle_center_(circle_center),
-    shapeCenter_(shapeCenter)
+    shape_center_(shape_center)
   {
     if (!std::isfinite(radius) || radius <= 0.0) {
       throw std::invalid_argument("Radius must be positive and finite");
     }
-    if (!std::isfinite(circle_center.x) || !std::isfinite(circle_center.y) || !std::isfinite(shapeCenter.x)
-        || !std::isfinite(shapeCenter.y)) {
+    if (!std::isfinite(circle_center.x) || !std::isfinite(circle_center.y) || !std::isfinite(shape_center.x)
+        || !std::isfinite(shape_center.y)) {
       throw std::invalid_argument("Coordinates must be finite");
     }
-    const double dx = shapeCenter.x - circle_center.x;
-    const double dy = shapeCenter.y - circle_center.y;
-    const double distSq = dx * dx + dy * dy;
-    if (distSq == 0.0 || distSq >= radius * radius) {
+    const double dx = shape_center.x - circle_center.x;
+    const double dy = shape_center.y - circle_center.y;
+    const double dist_sq = dx * dx + dy * dy;
+    if (dist_sq == 0.0 || dist_sq >= radius * radius) {
       throw std::invalid_argument("Shape center must be strictly inside the circle and not equal to circle center");
     }
   }

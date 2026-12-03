@@ -6,7 +6,7 @@
 namespace savenko {
   class Bubble: public Shape {
   public:
-    Bubble(double radius, point_t circleCenter, point_t shapeCenter);
+    Bubble(double radius, point_t circle_center, point_t shape_center);
     double getArea() const override;
     rectangle_t getFrameRect() const override;
     void move(point_t position) override;
