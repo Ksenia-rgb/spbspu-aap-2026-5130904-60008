@@ -26,7 +26,7 @@ kovalev::Diamond::Diamond(double width, double height, point_t center):
 
 double kovalev::Diamond::getArea() const
 {
-  return(data_.width * data_.height * mult);
+  return data_.width * data_.height * mult;
 }
 
 kovalev::rectangle_t kovalev::Diamond::getFrameRect() const
