@@ -10,20 +10,20 @@
 
 namespace kovalev
 {
-  const double half = 0.5;
-  const double rectWidth = 4.0;
-  const double rectHeight = 2.0;
-  const double squareSide = 3.0;
-  const double diamondHorizontal = 6.0;
-  const double diamondVertical = 4.0;
-  const point_t rectCenter = {2.0, 1.0};
-  const point_t squareCenter = {-2.0, 3.0};
-  const point_t diamondCenter = {-3.0, -2.0};
-  const int invalidArgumentCode = 1;
-  const int internalErrorCode = 2;
-  const std::size_t firstNumber = 1;
-  const char* const separator = ", ";
-  const char* const invalidInput = "ERROR: expected three numbers: x y k (k > 0)";
+  const double MULT = 0.5;
+  const double RECTANGLE_WIDTH = 4.0;
+  const double RECTANGLE_HEIGHT = 2.0;
+  const double SQUARE_SIDE = 3.0;
+  const double DIAMOND_HORIZONTAL = 8.0;
+  const double DIAMOND_VERTICAL = 4.0;
+  const point_t RECTANGLE_CENTER = {2.0, 1.0};
+  const point_t SQUARE_CENTER = {-2.0, 3.0};
+  const point_t DIAMOND_CENTER = {-3.0, -2.0};
+  const int INVALID_ARGUMENT = 1;
+  const int SYSTEM_ERROR = 2;
+  const std::size_t NUMBER_ONE = 1;
+  const char* const SEP = ", ";
+  const char* const INVALID_INPUT = "ERROR: expected three numbers: x y k (k > 0)";
 
   void run();
   void readNumber(double& value);
@@ -43,21 +43,21 @@ int main()
   catch (const std::invalid_argument& error)
   {
     std::cerr << error.what() << '\n';
-    return kovalev::invalidArgumentCode;
+    return kovalev::INVALID_ARGUMENT;
   }
   catch (const std::exception& error)
   {
     std::cerr << "ERROR: " << error.what() << '\n';
-    return kovalev::internalErrorCode;
+    return kovalev::SYSTEM_ERROR;
   }
   return 0;
 }
 
 void kovalev::run()
 {
-  Rectangle rectangle(rectWidth, rectHeight, rectCenter);
-  Square square(squareSide, squareCenter);
-  Diamond diamond(diamondHorizontal, diamondVertical, diamondCenter);
+  Rectangle rectangle(RECTANGLE_WIDTH, RECTANGLE_HEIGHT, RECTANGLE_CENTER);
+  Square square(SQUARE_SIDE, SQUARE_CENTER);
+  Diamond diamond(DIAMOND_HORIZONTAL, DIAMOND_VERTICAL, DIAMOND_CENTER);
   Shape* const shapes[] = {&rectangle, &square, &diamond};
   const std::size_t count = sizeof(shapes) / sizeof(shapes[0]);
 
@@ -76,12 +76,12 @@ void kovalev::readNumber(double& value)
 {
   if (!(std::cin >> value))
   {
-    throw std::invalid_argument(invalidInput);
+    throw std::invalid_argument(INVALID_INPUT);
   }
   const int next = std::cin.peek();
   if ((next != std::istream::traits_type::eof()) && !std::isspace(next))
   {
-    throw std::invalid_argument(invalidInput);
+    throw std::invalid_argument(INVALID_INPUT);
   }
 }
 
@@ -95,12 +95,12 @@ void kovalev::readScaling(point_t& pivot, double& k)
   {
     if (!std::isspace(static_cast< unsigned char >(symbol)))
     {
-      throw std::invalid_argument(invalidInput);
+      throw std::invalid_argument(INVALID_INPUT);
     }
   }
   if (k <= 0.0)
   {
-    throw std::invalid_argument(invalidInput);
+    throw std::invalid_argument(INVALID_INPUT);
   }
 }
 
@@ -118,24 +118,24 @@ void kovalev::scaleAll(Shape* const* shapes, std::size_t count, point_t pivot, d
 
 void kovalev::printFrame(rectangle_t frame)
 {
-  std::cout << '(' << frame.width << separator << frame.height << separator;
-  std::cout << frame.pos.x << separator << frame.pos.y << ')';
+  std::cout << '(' << frame.width << SEP << frame.height << SEP;
+  std::cout << frame.pos.x << SEP << frame.pos.y << ')';
 }
 
 void kovalev::printTotalFrame(const Shape* const* shapes, std::size_t count)
 {
   const rectangle_t first = shapes[0]->getFrameRect();
-  double left = first.pos.x - first.width * half;
-  double right = first.pos.x + first.width * half;
-  double bottom = first.pos.y - first.height * half;
-  double top = first.pos.y + first.height * half;
+  double left = first.pos.x - first.width * MULT;
+  double right = first.pos.x + first.width * MULT;
+  double bottom = first.pos.y - first.height * MULT;
+  double top = first.pos.y + first.height * MULT;
   for (std::size_t i = 0; i < count; ++i)
   {
     const rectangle_t frame = shapes[i]->getFrameRect();
-    const double frameLeft = frame.pos.x - frame.width * half;
-    const double frameRight = frame.pos.x + frame.width * half;
-    const double frameBottom = frame.pos.y - frame.height * half;
-    const double frameTop = frame.pos.y + frame.height * half;
+    const double frameLeft = frame.pos.x - frame.width * MULT;
+    const double frameRight = frame.pos.x + frame.width * MULT;
+    const double frameBottom = frame.pos.y - frame.height * MULT;
+    const double frameTop = frame.pos.y + frame.height * MULT;
     if (frameLeft < left)
     {
       left = frameLeft;
@@ -153,7 +153,7 @@ void kovalev::printTotalFrame(const Shape* const* shapes, std::size_t count)
       top = frameTop;
     }
   }
-  const point_t center = {(left + right) * half, (bottom + top) * half};
+  const point_t center = {(left + right) * MULT, (bottom + top) * MULT};
   std::cout << "TOTAL frame=";
   printFrame(rectangle_t{right - left, top - bottom, center});
   std::cout << '\n';
@@ -161,15 +161,15 @@ void kovalev::printTotalFrame(const Shape* const* shapes, std::size_t count)
 
 void kovalev::printShapes(const Shape* const* shapes, std::size_t count)
 {
-  double totalArea = 0.0;
+  double total_area = 0.0;
   for (std::size_t i = 0; i < count; ++i)
   {
     const double area = shapes[i]->getArea();
-    totalArea += area;
-    std::cout << firstNumber + i << ": area=" << area << " frame=";
-    printFrame(shapes[i]->getFrameRect());
+    total_area += area;
+    std::cout << NUMBER_ONE + i << ": area=" << area << " frame=";
+    printFrame(shapes[i]->getFrameRect())
     std::cout << '\n';
   }
-  std::cout << "TOTAL area=" << totalArea << '\n';
+  std::cout << "TOTAL area=" << total_area << '\n';
   printTotalFrame(shapes, count);
 }
