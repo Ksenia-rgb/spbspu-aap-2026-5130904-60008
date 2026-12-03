@@ -4,7 +4,7 @@
 
 namespace koshutin
 {
-  Circle::Circle(double radius,point_t centre):
+  Circle::Circle(double radius, point_t centre):
     centre_(centre),
     radius_(radius)
   {

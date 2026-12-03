@@ -8,11 +8,11 @@ namespace koshutin
   class Circle: public Shape
   {
   public:
-    Circle(double radius,point_t centre);
+    Circle(double radius, point_t centre);
     double getArea() const override;
     rectangle_t getFrameRect() const override;
 
-    void move(double dx,double dy) override;
+    void move(double dx, double dy) override;
     void move(point_t pos) override;
     void scale(double k) override;
   private:

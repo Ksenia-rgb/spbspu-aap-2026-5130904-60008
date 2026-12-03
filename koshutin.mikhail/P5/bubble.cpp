@@ -4,7 +4,7 @@
 
 namespace koshutin
 {
-  Bubble::Bubble(double radius,point_t circle_centre,point_t bubble_centre):
+  Bubble::Bubble(double radius, point_t circle_centre, point_t bubble_centre):
     radius_(radius),
     circle_centre_(circle_centre),
     bubble_centre_(bubble_centre)
@@ -15,7 +15,7 @@ namespace koshutin
     }
     const double dx = bubble_centre_.x - circle_centre_.x;
     const double dy = bubble_centre_.y - circle_centre_.y;
-    if (dx*dx + dy*dy >= radius*radius || dx*dx + dy*dy <= 0.0)
+    if (dx * dx + dy * dy >= radius * radius || dx * dx + dy * dy <= 0.0)
     {
       throw std::invalid_argument("Bubble centre must be inside circle");
     }

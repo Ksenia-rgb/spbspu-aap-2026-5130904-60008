@@ -8,10 +8,10 @@ namespace koshutin
   class Rectangle: public Shape
   {
   public:
-    Rectangle(double width,double height,point_t centre);
+    Rectangle(double width, double height, point_t centre);
     double getArea() const override;
     rectangle_t getFrameRect() const override;
-    void move(double dx,double dy) override;
+    void move(double dx, double dy) override;
     void move(point_t pos) override;
     void scale(double k) override;
 
