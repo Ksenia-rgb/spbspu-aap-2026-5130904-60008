@@ -5,8 +5,8 @@
 #include <iostream>
 #include <stdexcept>
 
-#include "rectangle.h"
-#include "xquare.h"
+#include "rectangle.hpp"
+#include "xquare.hpp"
 
 namespace koltsov
 {
