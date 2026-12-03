@@ -1,11 +1,11 @@
+#include "circle.hpp"
 #include <cmath>
 #include <stdexcept>
-#include "circle.hpp"
 
 namespace stremetskiy
 {
-  static const char * INVALID_R = "Invalid radius of circle";
-  static const char * INVALID_COEFF = "Invalid coefficient of scale";
+  static const char *INVALID_R = "Invalid radius of circle";
+  static const char *INVALID_COEFF = "Invalid coefficient of scale";
   const double PI = std::acos(-1.0);
   const double TWO = 2.0;
 
@@ -18,12 +18,12 @@ namespace stremetskiy
     }
   }
 
-  double Circle::getArea()
+  double Circle::getArea() const
   {
     return PI * r_ * r_;
   }
 
-  rectangle_t Circle::getFrameRect()
+  rectangle_t Circle::getFrameRect() const
   {
     return rectangle_t{TWO * r_, TWO * r_, pos_};
   }

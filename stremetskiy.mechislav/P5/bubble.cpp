@@ -1,6 +1,6 @@
+#include "bubble.hpp"
 #include <cmath>
 #include <stdexcept>
-#include "bubble.hpp"
 
 namespace stremetskiy
 {
@@ -18,12 +18,12 @@ namespace stremetskiy
     }
   }
 
-  double Bubble::getArea()
+  double Bubble::getArea() const
   {
     return PI * r_ * r_;
   }
 
-  rectangle_t Bubble::getFrameRect()
+  rectangle_t Bubble::getFrameRect() const
   {
     return rectangle_t{TWO * r_, TWO * r_, pos_};
   }

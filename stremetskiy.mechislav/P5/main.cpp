@@ -25,7 +25,7 @@ namespace stremetskiy
   const double ZERO = 0.0;
   const double TWO = 2.0;
 
-  void scaleShape(Shape *, const point_t &, double);
+  void scaleShape(Shape *, const point_t&, double);
   rectangle_t getCommonFrameRect(Shape *const[], size_t);
   void printShapesInfo(Shape *const[], size_t);
   void run();
@@ -105,7 +105,7 @@ namespace stremetskiy
     }
   }
 
-  void scaleShape(Shape *shape, const point_t &scale_p, double k)
+  void scaleShape(Shape *shape, const point_t& scaleP, double k)
   {
     if (k <= 0.0)
     {
@@ -114,8 +114,8 @@ namespace stremetskiy
     rectangle_t frame = shape->getFrameRect();
     point_t initial_center = frame.pos;
 
-    double new_x = scale_p.x + k * (initial_center.x - scale_p.x);
-    double new_y = scale_p.y + k * (initial_center.y - scale_p.y);
+    double new_x = scaleP.x + k * (initial_center.x - scaleP.x);
+    double new_y = scaleP.y + k * (initial_center.y - scaleP.y);
     shape->move({new_x, new_y});
 
     shape->scale(k);

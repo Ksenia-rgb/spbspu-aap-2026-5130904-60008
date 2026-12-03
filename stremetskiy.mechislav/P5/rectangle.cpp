@@ -1,11 +1,10 @@
-#include <stdexcept>
-
 #include "rectangle.hpp"
+#include <stdexcept>
 
 namespace stremetskiy
 {
-  static const char * INVALID_SIZE = "Invalid width or height of rectangle";
-  static const char * INVALID_COEFF = "Invalid coefficient for scale";
+  static const char *INVALID_SIZE = "Invalid width or height of rectangle";
+  static const char *INVALID_COEFF = "Invalid coefficient for scale";
 
   Rectangle::Rectangle(double w, double h, point_t p)
       : width_(w), height_(h), pos_(p)
@@ -16,12 +15,12 @@ namespace stremetskiy
     }
   }
 
-  double Rectangle::getArea()
+  double Rectangle::getArea() const
   {
     return width_ * height_;
   }
 
-  rectangle_t Rectangle::getFrameRect()
+  rectangle_t Rectangle::getFrameRect() const
   {
     return rectangle_t{width_, height_, pos_};
   }
