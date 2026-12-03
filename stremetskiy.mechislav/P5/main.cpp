@@ -20,7 +20,7 @@ namespace stremetskiy
   const point_t POINT2 = {5.0, 5.0};
   const point_t POINT3 = {-4.0, -4.0};
   const point_t POINT4 = {-2.0, -2.0};
-  const rectangle_t ZERORECT = {0.0, 0.0, {0.0, 0.0}};
+  const rectangle_t ZERORECTANGLE = {0.0, 0.0, {0.0, 0.0}};
 
   const double ZERO = 0.0;
   const double TWO = 2.0;
@@ -125,7 +125,7 @@ namespace stremetskiy
   {
     if (count == 0)
     {
-      return ZERORECT;
+      return ZERORECTANGLE;
     }
 
     rectangle_t first_frame = shapes[0]->getFrameRect();
