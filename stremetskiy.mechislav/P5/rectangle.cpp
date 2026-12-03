@@ -4,8 +4,8 @@
 
 namespace stremetskiy
 {
-  const char * INVALID_SIZE = "Invalid width or height of rectangle";
-  const char * INVALID_COEFF = "Invalid coefficient for scale";
+  static const char * INVALID_SIZE = "Invalid width or height of rectangle";
+  static const char * INVALID_COEFF = "Invalid coefficient for scale";
 
   Rectangle::Rectangle(double w, double h, point_t p)
       : width_(w), height_(h), pos_(p)

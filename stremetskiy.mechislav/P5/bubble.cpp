@@ -4,8 +4,8 @@
 
 namespace stremetskiy
 {
-  const char *INVALID_R = "Invalid radius of bubble";
-  const char *INVALID_COEFF = "Invalid coefficient of scale";
+  static const char *INVALID_R = "Invalid radius of bubble";
+  static const char *INVALID_COEFF = "Invalid coefficient of scale";
   const double PI = std::acos(-1.0);
   const double TWO = 2.0;
 
