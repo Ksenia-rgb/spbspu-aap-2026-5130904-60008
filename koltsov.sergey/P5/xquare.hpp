@@ -5,23 +5,24 @@
 
 namespace koltsov
 {
-    class Xquare : public Shape {
-    public:
-        Xquare(double side, point_t pos);
+  class Xquare: public Shape
+  {
+  public:
+    Xquare(double side, point_t pos);
 
-        double getArea() const override;
+    double getArea() const override;
 
-        rectangle_t getFrameRect() const override;
+    rectangle_t getFrameRect() const override;
 
-        void move(point_t position) override;
+    void move(point_t position) override;
 
-        void move(double dx, double dy) override;
+    void move(double dx, double dy) override;
 
-        void scale(double k, point_t mcentre) override;
+    void scale(double k, point_t mcentre) override;
 
-    private:
-        xquare_t data_;
-    };
+  private:
+    xquare_t data_;
+  };
 }
 
 #endif
