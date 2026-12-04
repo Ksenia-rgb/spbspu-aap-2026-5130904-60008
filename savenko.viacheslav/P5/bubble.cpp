@@ -25,8 +25,7 @@ namespace savenko {
 
   double Bubble::getArea() const
   {
-    constexpr double PI = 3.14;
-    return PI * radius_ * radius_;
+    return std::acos(-1.0) * radius_ * radius_;
   }
 
   rectangle_t Bubble::getFrameRect() const
