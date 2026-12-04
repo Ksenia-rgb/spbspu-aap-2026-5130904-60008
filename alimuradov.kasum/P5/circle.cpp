@@ -4,6 +4,7 @@
 
 namespace alimuradov
 {
+  constexpr double pi = 3.14159265358979323846;
   constexpr double two = 2.0;
 
   Circle::Circle(double radius):
@@ -25,7 +26,6 @@ namespace alimuradov
 
   double Circle::getArea() const
   {
-    const double pi = 3.14159265358979323846;
     return pi * data_.radius * data_.radius;
   }
 
