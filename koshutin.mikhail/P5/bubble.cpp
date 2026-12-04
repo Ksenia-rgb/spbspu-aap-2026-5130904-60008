@@ -79,8 +79,7 @@ namespace koshutin
     const double new_circle_x = bubble_centre_.x + (circle_centre_.x - bubble_centre_.x) * k;
     const double new_circle_y = bubble_centre_.y + (circle_centre_.y - bubble_centre_.y) * k;
     const double new_radius = radius_ * k;
-    if (new_radius <= 0.0 || !std::isfinite(new_radius)
-        || !std::isfinite(new_circle_x) || !std::isfinite(new_circle_y))
+    if (new_radius <= 0.0 || !std::isfinite(new_radius) || !std::isfinite(new_circle_x) || !std::isfinite(new_circle_y))
     {
       throw std::invalid_argument("Values out of range after scale");
     }
