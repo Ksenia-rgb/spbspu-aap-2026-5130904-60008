@@ -63,12 +63,19 @@ int main()
 
     koshutin::printTotalFrame(shapes, count);
 
+    std::string line;
+    if (!std::getline(std::cin, line))
+    {
+      throw std::invalid_argument("Invalid input");
+    }
+
+    std::istringstream iss(line);
     double x = 0.0;
     double y = 0.0;
     double k = 0.0;
 
-    if (!(std::cin >> x >> y >> k) || !std::isfinite(x) || !std::isfinite(y) || !std::isfinite(k)
-        || !((std::cin >> std::ws).eof()))
+    if (!(iss >> x >> y >> k) || !std::isfinite(x) || !std::isfinite(y) || !std::isfinite(k)
+        || !((iss >> std::ws).eof()))
     {
       throw std::invalid_argument("Invalid input");
     }

@@ -13,9 +13,14 @@ namespace koshutin
     {
       throw std::invalid_argument("Invalid radius of bubble");
     }
+    if (!std::isfinite(circle_centre_.x) || !std::isfinite(circle_centre_.y) || !std::isfinite(bubble_centre_.x) || !std::isfinite(bubble_centre_.y))
+    {
+      throw std::invalid_argument("Invalid centre coordinates of bubble");
+    }
     const double dx = bubble_centre_.x - circle_centre_.x;
     const double dy = bubble_centre_.y - circle_centre_.y;
-    if (dx * dx + dy * dy >= radius * radius || dx * dx + dy * dy <= 0.0)
+    const double dist = std::hypot(dx, dy);
+    if (!std::isfinite(dist) || dist <= radius_ || dist <= 0.0)
     {
       throw std::invalid_argument("Bubble centre must be inside circle");
     }
@@ -34,14 +39,31 @@ namespace koshutin
 
   void Bubble::move(double dx, double dy)
   {
-    circle_centre_.x += dx;
-    circle_centre_.y += dy;
-    bubble_centre_.x += dx;
-    bubble_centre_.y += dy;
+    if (!std::isfinite(dx) || !std::isfinite(dy))
+    {
+      throw std::invalid_argument("Invalid shift values");
+    }
+    const double new_circle_x = circle_centre_.x + dx;
+    const double new_circle_y = circle_centre_.y + dy;
+    const double new_bubble_x = bubble_centre_.x + dx;
+    const double new_bubble_y = bubble_centre_.y + dy;
+    if (!std::isfinite(new_circle_x) || !std::isfinite(new_circle_y)
+        || !std::isfinite(new_bubble_x) || !std::isfinite(new_bubble_y))
+    {
+      throw std::invalid_argument("Coordinates overflow after move");
+    }
+    circle_centre_.x = new_circle_x;
+    circle_centre_.y = new_circle_y;
+    bubble_centre_.x = new_bubble_x;
+    bubble_centre_.y = new_bubble_y;
   }
 
   void Bubble::move(point_t pos)
   {
+    if (!std::isfinite(pos.x) || !std::isfinite(pos.y))
+    {
+      throw std::invalid_argument("Invalid target position");
+    }
     move(pos.x - bubble_centre_.x, pos.y - bubble_centre_.y);
   }
 
@@ -51,8 +73,16 @@ namespace koshutin
     {
       throw std::invalid_argument("Invalid scale number");
     }
-    circle_centre_.x = bubble_centre_.x + (circle_centre_.x - bubble_centre_.x) * k;
-    circle_centre_.y = bubble_centre_.y + (circle_centre_.y - bubble_centre_.y) * k;
-    radius_ *= k;
+    const double new_circle_x = bubble_centre_.x + (circle_centre_.x - bubble_centre_.x) * k;
+    const double new_circle_y = bubble_centre_.y + (circle_centre_.y - bubble_centre_.y) * k;
+    const double new_radius = radius_ * k;
+    if (new_radius <= 0.0 || !std::isfinite(new_radius)
+        || !std::isfinite(new_circle_x) || !std::isfinite(new_circle_y))
+    {
+      throw std::invalid_argument("Values out of range after scale");
+    }
+    circle_centre_.x = new_circle_x;
+    circle_centre_.y = new_circle_y;
+    radius_ = new_radius;
   }
 }

@@ -12,6 +12,10 @@ namespace koshutin
     {
       throw std::invalid_argument("Invalid radius of circle");
     }
+    if (!std::isfinite(centre_.x) || !std::isfinite(centre_.y))
+    {
+      throw std::invalid_argument("Invalid centre coordinates of circle");
+    }
   }
 
   double Circle::getArea() const
@@ -28,13 +32,27 @@ namespace koshutin
 
   void Circle::move(double dx, double dy)
   {
-    centre_.x += dx;
-    centre_.y += dy;
+    if (!std::isfinite(dx) || !std::isfinite(dy))
+    {
+      throw std::invalid_argument("Invalid move numbers");
+    }
+    const double new_x = centre_.x + dx;
+    const double new_y = centre_.y + dy;
+    if (!std::isfinite(new_x) || !std::isfinite(new_y))
+    {
+      throw std::invalid_argument("Overflow of coordinates after movement");
+    }
+    centre_.x = new_x;
+    centre_.y = new_y;
   }
 
   void Circle::move(point_t pos)
   {
-    move(pos.x - centre_.x, pos.y - centre_.y);
+    if (!std::isfinite(pos.x) || !std::isfinite(pos.y))
+    {
+      throw std::invalid_argument("Invalid target pos");
+    }
+    centre_ = pos;
   }
 
   void Circle::scale(double k)
@@ -43,6 +61,11 @@ namespace koshutin
     {
       throw std::invalid_argument("Invalid scale number");
     }
-    radius_ *= k;
+    const double new_radius = radius_ * k;
+    if (new_radius <= 0.0 || !std::isfinite(new_radius))
+    {
+      throw std::invalid_argument("Radius is out of range after scalling");
+    }
+    radius_ = new_radius;
   }
 }
