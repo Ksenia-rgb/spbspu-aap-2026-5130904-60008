@@ -11,8 +11,7 @@ namespace grekova
   const std::string ERROR_XQUARE_COORDS = "invalid coordinates";
   const std::string ERROR_SCALE_FACTOR = "Invalid scale factor";
 
-  Xquare::Xquare(const point_t& center, double side):
-    center_(center), side_(side)
+  Xquare::Xquare(const point_t& center, double side): center_(center), side_(side)
   {
     if (!std::isfinite(center.x) || !std::isfinite(center.y))
     {

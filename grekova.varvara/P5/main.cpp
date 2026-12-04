@@ -29,7 +29,8 @@ namespace grekova
 
 int main()
 {
-  try {
+  try
+  {
     grekova::Rectangle rectangle(grekova::rectangle_center, grekova::rectangle_width, grekova::rectangle_height);
 
     grekova::Xquare xquare(grekova::xquare_center, grekova::xquare_side);
@@ -48,7 +49,8 @@ int main()
     std::cout << "\nEnter scaling point coordinates and factor:\n";
 
     if (!(std::cin >> x >> y >> factor) || !std::isfinite(x) || !std::isfinite(y) || !std::isfinite(factor) ||
-        factor <= 0.0 || !((std::cin >> std::ws).eof())) {
+        factor <= 0.0 || !((std::cin >> std::ws).eof()))
+    {
       throw std::invalid_argument(grekova::ERROR_INPUT);
     }
 
@@ -56,7 +58,9 @@ int main()
 
     std::cout << "After scaling:\n";
     grekova::printShapes(shapes, count);
-  } catch (const std::invalid_argument &exception) {
+  }
+  catch (const std::invalid_argument &exception)
+  {
     std::cerr << exception.what() << "\n";
     return EXIT_FAILURE;
   }
@@ -68,7 +72,8 @@ namespace grekova
   {
     double total_area = 0.0;
 
-    for (int i = 0; i < count; ++i) {
+    for (int i = 0; i < count; ++i)
+    {
       std::cout << "\tarea = " << shapes[i]->getArea() << "\n";
       total_area += shapes[i]->getArea();
       std::cout << "\tframe: ";
@@ -92,7 +97,8 @@ namespace grekova
 
   grekova::rectangle_t getTotalFrame(Shape *const *shapes, int count)
   {
-    if (count == 0) {
+    if (count == 0)
+    {
       throw std::invalid_argument(ERROR_AMOUNT);
     }
 
@@ -102,7 +108,8 @@ namespace grekova
     double min_y = frame.center.y - frame.height / TWO;
     double max_y = frame.center.y + frame.height / TWO;
 
-    for (int i = 1; i < count; ++i) {
+    for (int i = 1; i < count; ++i)
+    {
       frame = shapes[i]->getFrameRect();
 
       const double frame_min_x = frame.center.x - frame.width / TWO;
@@ -121,7 +128,8 @@ namespace grekova
 
   void scaleShapes(Shape **shapes, int count, point_t point, double factor)
   {
-    for (int i = 0; i < count; ++i) {
+    for (int i = 0; i < count; ++i)
+    {
       shapes[i]->scale(factor);
 
       const double new_x = point.x + factor * (shapes[i]->getFrameRect().center.x - point.x);
