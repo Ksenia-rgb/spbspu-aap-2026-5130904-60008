@@ -13,7 +13,9 @@ namespace koshutin
     {
       throw std::invalid_argument("Invalid radius of bubble");
     }
-    if (!std::isfinite(circle_centre_.x) || !std::isfinite(circle_centre_.y) || !std::isfinite(bubble_centre_.x) || !std::isfinite(bubble_centre_.y))
+    const bool valid_circle = std::isfinite(circle_centre_.x) && std::isfinite(circle_centre_.y);
+    const bool valid_bubble = std::isfinite(bubble_centre_.x) && std::isfinite(bubble_centre_.y);
+    if (!valid_circle || !valid_bubble)
     {
       throw std::invalid_argument("Invalid centre coordinates of bubble");
     }
@@ -47,8 +49,9 @@ namespace koshutin
     const double new_circle_y = circle_centre_.y + dy;
     const double new_bubble_x = bubble_centre_.x + dx;
     const double new_bubble_y = bubble_centre_.y + dy;
-    if (!std::isfinite(new_circle_x) || !std::isfinite(new_circle_y)
-        || !std::isfinite(new_bubble_x) || !std::isfinite(new_bubble_y))
+    const bool valid_circle = std::isfinite(new_circle_x) && std::isfinite(new_circle_y);
+    const bool valid_bubble = std::isfinite(new_bubble_x) && std::isfinite(new_bubble_y);
+    if (!valid_circle || !valid_bubble)
     {
       throw std::invalid_argument("Coordinates overflow after move");
     }
