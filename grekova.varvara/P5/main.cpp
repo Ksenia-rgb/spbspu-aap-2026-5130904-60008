@@ -37,7 +37,7 @@ int main()
 
     grekova::Shape *shapes[] = {&rectangle, &xquare};
 
-    int count = sizeof(shapes) / sizeof(shapes[0]);
+    const int count = sizeof(shapes) / sizeof(shapes[0]);
 
     std::cout << "Before scaling:\n";
     grekova::printShapes(shapes, count);
@@ -48,8 +48,8 @@ int main()
 
     std::cout << "\nEnter scaling point coordinates and factor:\n";
 
-    if (!(std::cin >> x >> y >> factor) || !std::isfinite(x) || !std::isfinite(y) ||
-        !std::isfinite(factor) || factor <= 0.0 || !((std::cin >> std::ws).eof()))
+    if (!(std::cin >> x >> y >> factor) || !std::isfinite(x) || !std::isfinite(y) || !std::isfinite(factor)
+        || !((std::cin >> std::ws).eof()))
     {
       throw std::invalid_argument(grekova::ERROR_INPUT);
     }
