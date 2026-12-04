@@ -1,8 +1,8 @@
-#include "rectangle.hpp"
-
 #include <cmath>
 #include <stdexcept>
 #include <string>
+
+#include "rectangle.hpp"
 
 namespace grekova
 {
