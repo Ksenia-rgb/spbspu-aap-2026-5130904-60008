@@ -10,37 +10,27 @@ namespace grekova
   const std::string ERROR_INVALID_COORDS = "invalid coordinates";
   const std::string ERROR_SCALE_FACTOR = "Invalid scale factor";
 
-  Rectangle::Rectangle(const point_t& center, double width, double height):
-    center_(center), width_(width), height_(height)
+  Rectangle::Rectangle(const point_t &center, double width, double height)
+      : center_(center), width_(width), height_(height)
   {
-    if (!std::isfinite(center.x) || !std::isfinite(center.y))
-    {
+    if (!std::isfinite(center.x) || !std::isfinite(center.y)) {
       throw std::invalid_argument(ERROR_INVALID_COORDS);
     }
-    if (!std::isfinite(width) || width <= 0.0)
-    {
+    if (!std::isfinite(width) || width <= 0.0) {
       throw std::invalid_argument(ERROR_INVALID_SIZE);
     }
-    if (!std::isfinite(height) || height <= 0.0)                                                                            
-    {
+    if (!std::isfinite(height) || height <= 0.0) {
       throw std::invalid_argument(ERROR_INVALID_SIZE);
     }
   }
 
-  double Rectangle::getArea() const
-  {
-    return width_ * height_;
-  }
+  double Rectangle::getArea() const { return width_ * height_; }
 
-  rectangle_t Rectangle::getFrameRect() const
-  {
-    return {width_, height_, center_};
-  }
+  rectangle_t Rectangle::getFrameRect() const { return {width_, height_, center_}; }
 
   void Rectangle::move(point_t point)
   {
-    if (!std::isfinite(point.x) || !std::isfinite(point.y))
-    {
+    if (!std::isfinite(point.x) || !std::isfinite(point.y)) {
       throw std::invalid_argument(ERROR_INVALID_COORDS);
     }
     center_ = point;
@@ -48,8 +38,7 @@ namespace grekova
 
   void Rectangle::move(double dx, double dy)
   {
-    if (!std::isfinite(dx) || std::isfinite(dy))
-    {
+    if (!std::isfinite(dx) || std::isfinite(dy)) {
       throw std::invalid_argument(ERROR_INVALID_COORDS);
     }
     center_.x += dx;
@@ -58,8 +47,7 @@ namespace grekova
 
   void Rectangle::scale(double factor)
   {
-    if (!std::isfinite(factor) || factor <= 0.0)
-    {
+    if (!std::isfinite(factor) || factor <= 0.0) {
       throw std::invalid_argument(ERROR_SCALE_FACTOR);
     }
     width_ *= factor;
