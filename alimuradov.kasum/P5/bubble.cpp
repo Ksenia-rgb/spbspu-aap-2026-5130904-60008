@@ -48,6 +48,10 @@ namespace alimuradov
 
   void Bubble::scale(double k)
   {
+    if (k <= 0.0)
+    {
+      throw std::invalid_argument("Bubble::scale: coefficient must be positive");
+    }
     data_.center.x = data_.pos.x + (data_.center.x - data_.pos.x) * k;
     data_.center.y = data_.pos.y + (data_.center.y - data_.pos.y) * k;
     data_.radius *= k;
