@@ -55,6 +55,6 @@ namespace koshutin
     circle_centre_.y = bubble_centre_.y + (circle_centre_.y - bubble_centre_.y) * k;
     radius_ *= k;
   }
-};
+}
 
 
