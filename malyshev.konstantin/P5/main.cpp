@@ -156,3 +156,4 @@ void malyshev::printTotalFrame(Shape **shapes, std::size_t count)
   std::cout << ", pos_y = " << (min_y + max_y) / two << "\n";
 }
 
+
