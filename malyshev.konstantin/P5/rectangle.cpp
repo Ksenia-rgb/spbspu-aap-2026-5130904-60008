@@ -47,8 +47,17 @@ namespace malyshev
     {
       throw std::invalid_argument("Scale must be positive and finite");
     }
-    data_.width *= k;
-    data_.height *= k;
+
+    const double new_width = data_.width * k;
+    const double new_height = data_.height * k;
+
+    if (!std::isfinite(new_width) || !std::isfinite(new_height))
+    {
+      throw std::invalid_argument("Resulting dimensions must be finite");
+    }
+
+    data_.width = new_width;
+    data_.height = new_height;
   }
 }
 

@@ -102,6 +102,11 @@ int main()
 
 void malyshev::scaleAllFromPoint(Shape **shapes, std::size_t count, point_t point, double k)
 {
+  if (k == 1.0)
+  {
+    return;
+  }
+
   for (std::size_t i = 0; i < count; ++i)
   {
     const point_t old_center = shapes[i]->getFrameRect().pos;
@@ -112,6 +117,7 @@ void malyshev::scaleAllFromPoint(Shape **shapes, std::size_t count, point_t poin
     shapes[i]->scale(k);
   }
 }
+
 
 void malyshev::printFrame(Shape &shape)
 {

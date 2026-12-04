@@ -50,7 +50,15 @@ namespace malyshev
     {
       throw std::invalid_argument("Scale must be positive and finite");
     }
-    side_ *= k;
+
+    const double new_side = side_ * k;
+
+    if (!std::isfinite(new_side))
+    {
+      throw std::invalid_argument("Resulting square side must be finite");
+    }
+
+    side_ = new_side;
   }
 }
 
