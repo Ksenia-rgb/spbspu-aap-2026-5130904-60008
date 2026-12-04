@@ -9,7 +9,6 @@ namespace alimuradov
   {
   public:
     Bubble(const point_t & center, double radius, const point_t & inner);
-    Bubble(double cx, double cy, double radius, double ix, double iy);
 
     double getArea() const override;
     rectangle_t getFrameRect() const override;
