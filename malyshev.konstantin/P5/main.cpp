@@ -118,7 +118,6 @@ void malyshev::scaleAllFromPoint(Shape **shapes, std::size_t count, point_t poin
   }
 }
 
-
 void malyshev::printFrame(Shape &shape)
 {
   const rectangle_t frame = shape.getFrameRect();
@@ -155,5 +154,4 @@ void malyshev::printTotalFrame(Shape **shapes, std::size_t count)
   std::cout << ", pos_x = " << (min_x + max_x) / two;
   std::cout << ", pos_y = " << (min_y + max_y) / two << "\n";
 }
-
 
