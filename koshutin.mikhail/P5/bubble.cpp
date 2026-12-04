@@ -22,7 +22,7 @@ namespace koshutin
     const double dx = bubble_centre_.x - circle_centre_.x;
     const double dy = bubble_centre_.y - circle_centre_.y;
     const double dist = std::hypot(dx, dy);
-    if (!std::isfinite(dist) || dist <= radius_ || dist <= 0.0)
+    if (!std::isfinite(dist) || dist >= radius_ || dist <= 0.0)
     {
       throw std::invalid_argument("Bubble centre must be inside circle");
     }
