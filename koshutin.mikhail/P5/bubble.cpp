@@ -56,6 +56,3 @@ namespace koshutin
     radius_ *= k;
   }
 }
-
-
-
