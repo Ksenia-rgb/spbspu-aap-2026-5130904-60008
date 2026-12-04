@@ -68,7 +68,7 @@ namespace grekova
   {
     double total_area = 0.0;
 
-    for (size_t i = 0; i < count; ++i) {
+    for (int i = 0; i < count; ++i) {
       std::cout << "\tarea = " << shapes[i]->getArea() << "\n";
       total_area += shapes[i]->getArea();
       std::cout << "\tframe: ";
@@ -102,7 +102,7 @@ namespace grekova
     double min_y = frame.center.y - frame.height / TWO;
     double max_y = frame.center.y + frame.height / TWO;
 
-    for (std::size_t i = 1; i < count; ++i) {
+    for (int i = 1; i < count; ++i) {
       frame = shapes[i]->getFrameRect();
 
       const double frame_min_x = frame.center.x - frame.width / TWO;
@@ -121,7 +121,7 @@ namespace grekova
 
   void scaleShapes(Shape **shapes, int count, point_t point, double factor)
   {
-    for (size_t i = 0; i < count; ++i) {
+    for (int i = 0; i < count; ++i) {
       shapes[i]->scale(factor);
 
       const double new_x = point.x + factor * (shapes[i]->getFrameRect().center.x - point.x);
