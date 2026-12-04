@@ -48,8 +48,8 @@ int main()
 
     std::cout << "\nEnter scaling point coordinates and factor:\n";
 
-    if (!(std::cin >> x >> y >> factor) || !std::isfinite(x) || !std::isfinite(y) || !std::isfinite(factor) ||
-        factor <= 0.0 || !((std::cin >> std::ws).eof()))
+    if (!(std::cin >> x >> y >> factor) || !std::isfinite(x) || !std::isfinite(y) ||
+        !std::isfinite(factor) || factor <= 0.0 || !((std::cin >> std::ws).eof()))
     {
       throw std::invalid_argument(grekova::ERROR_INPUT);
     }

@@ -11,7 +11,9 @@ namespace grekova
   const std::string ERROR_SCALE_FACTOR = "Invalid scale factor";
 
   Rectangle::Rectangle(const point_t &center, double width, double height):
-      center_(center), width_(width), height_(height)
+    center_(center),
+    width_(width),
+    height_(height)
   {
     if (!std::isfinite(center.x) || !std::isfinite(center.y))
     {
@@ -27,9 +29,15 @@ namespace grekova
     }
   }
 
-  double Rectangle::getArea() const { return width_ * height_; }
+  double Rectangle::getArea() const
+  {
+    return width_ * height_;
+  }
 
-  rectangle_t Rectangle::getFrameRect() const { return {width_, height_, center_}; }
+  rectangle_t Rectangle::getFrameRect() const
+  {
+    return {width_, height_, center_};
+  }
 
   void Rectangle::move(point_t point)
   {
@@ -42,7 +50,7 @@ namespace grekova
 
   void Rectangle::move(double dx, double dy)
   {
-    if (!std::isfinite(dx) || std::isfinite(dy))
+    if (!std::isfinite(dx) || !std::isfinite(dy))
     {
       throw std::invalid_argument(ERROR_INVALID_COORDS);
     }
