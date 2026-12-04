@@ -2,7 +2,9 @@
 #include <cstddef>
 #include <stdexcept>
 #include <cmath>
-#include <iomanip>
+#include <cstdlib>
+#include <string>
+#include <sstream>
 
 #include "base-types.hpp"
 #include "shape.hpp"
@@ -23,7 +25,6 @@ namespace koshutin
   const point_t bubble_circle_pos = {0.0, 0.0};
   const point_t bubble_pos = {1.0, 1.0};
 
-  void solve();
   void scaleFromPoint(Shape &, point_t, double);
   void printFrame(const Shape &);
   void printTotalFrame(const Shape *const *, std::size_t);
@@ -89,7 +90,7 @@ int main()
 
     for (const koshutin::Shape *const shape : shapes)
     {
-      std::cout << "\t" << ++i << " area = " << shape->getArea() << "\n";
+      std::cout << ++i << " area = " << shape->getArea() << "\n";
       total_area += shape->getArea();
     }
 
