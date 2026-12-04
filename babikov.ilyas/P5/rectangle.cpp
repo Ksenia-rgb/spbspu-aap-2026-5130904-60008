@@ -5,8 +5,7 @@
 
 namespace babikov
 {
-  Rectangle::Rectangle(double width, double height, const point_t& center):
-    data_(width, height, center)
+  Rectangle::Rectangle(double width, double height, const point_t& center)
   {
     if (!std::isfinite(width) || width <= 0.0)
     {
@@ -22,6 +21,8 @@ namespace babikov
     {
       throw std::invalid_argument("Invalid rectangle coordinates");
     }
+
+    data_ = {width, height, center};
   }
 
   double Rectangle::getArea() const

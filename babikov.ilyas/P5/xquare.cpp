@@ -5,8 +5,7 @@
 
 namespace babikov
 {
-  Xquare::Xquare(double side, const point_t& center):
-    data_(side, center)
+  Xquare::Xquare(double side, const point_t& center)
   {
     if (!std::isfinite(side) || side <= 0.0)
     {
@@ -17,6 +16,8 @@ namespace babikov
     {
       throw std::invalid_argument("Invalid xquare coordinates");
     }
+
+    data_ = {side, center};
   }
 
   double Xquare::getArea() const
