@@ -1,5 +1,7 @@
 #include <algorithm>
+#include <cctype>
 #include <cstddef>
+#include <cstdio>
 #include <exception>
 #include <iostream>
 
@@ -87,6 +89,11 @@ int main()
     kiriukhin::point_t center = {0, 0};
     double k = 0;
     if (!(std::cin >> center.x >> center.y >> k)) {
+      std::cerr << "Error: invalid input\n";
+      return 1;
+    }
+    const int next = std::cin.peek();
+    if (next != EOF && !std::isspace(static_cast< unsigned char >(next))) {
       std::cerr << "Error: invalid input\n";
       return 1;
     }
