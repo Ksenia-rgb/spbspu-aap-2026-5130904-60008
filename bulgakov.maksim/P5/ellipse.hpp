@@ -3,10 +3,8 @@
 
 #include "shape.hpp"
 
-namespace bulgakov
-{
-  class Ellipse : public Shape
-  {
+namespace bulgakov {
+  class Ellipse: public Shape {
   public:
     Ellipse(double radiusX, double radiusY, point_t center);
 
@@ -21,6 +19,3 @@ namespace bulgakov
     double radiusY_;
     point_t center_;
   };
-}
-
-#endif // ELLIPSE_HPP

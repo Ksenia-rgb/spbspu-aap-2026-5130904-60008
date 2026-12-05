@@ -1,6 +1,5 @@
 #include "shape.hpp"
 
-namespace bulgakov
-{
+namespace bulgakov {
   Shape::~Shape() = default;
 }

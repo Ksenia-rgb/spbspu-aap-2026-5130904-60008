@@ -2,23 +2,19 @@
 #include <cmath>
 #include <stdexcept>
 
-namespace bulgakov
-{
+namespace bulgakov {
   Ellipse::Ellipse(double radiusX, double radiusY, point_t center):
     radiusX_(radiusX),
     radiusY_(radiusY),
     center_(center)
   {
-    if (!std::isfinite(radiusX) || radiusX <= 0.0)
-    {
+    if (!std::isfinite(radiusX) || radiusX <= 0.0) {
       throw std::invalid_argument("Radius X must be positive and finite");
     }
-    if (!std::isfinite(radiusY) || radiusY <= 0.0)
-    {
+    if (!std::isfinite(radiusY) || radiusY <= 0.0) {
       throw std::invalid_argument("Radius Y must be positive and finite");
     }
-    if (!std::isfinite(center.x) || !std::isfinite(center.y))
-    {
+    if (!std::isfinite(center.x) || !std::isfinite(center.y)) {
       throw std::invalid_argument("Center coordinates must be finite");
     }
   }
@@ -36,8 +32,7 @@ namespace bulgakov
 
   void Ellipse::move(point_t position)
   {
-    if (!std::isfinite(position.x) || !std::isfinite(position.y))
-    {
+    if (!std::isfinite(position.x) || !std::isfinite(position.y)) {
       throw std::invalid_argument("Coordinates must be finite");
     }
     center_ = position;
@@ -50,11 +45,9 @@ namespace bulgakov
 
   void Ellipse::scale(double k)
   {
-    if (!std::isfinite(k) || k <= 0.0)
-    {
+    if (!std::isfinite(k) || k <= 0.0) {
       throw std::invalid_argument("Scale coefficient must be positive and finite");
     }
     radiusX_ *= k;
     radiusY_ *= k;
   }
-}

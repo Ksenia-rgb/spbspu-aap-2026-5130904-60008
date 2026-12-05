@@ -2,27 +2,22 @@
 #include <cmath>
 #include <stdexcept>
 
-namespace bulgakov
-{
+namespace bulgakov {
   Ring::Ring(double outerRadius, double innerRadius, point_t center):
     outerRadius_(outerRadius),
     innerRadius_(innerRadius),
     center_(center)
   {
-    if (!std::isfinite(outerRadius) || outerRadius <= 0.0)
-    {
+    if (!std::isfinite(outerRadius) || outerRadius <= 0.0) {
       throw std::invalid_argument("Outer radius must be positive and finite");
     }
-    if (!std::isfinite(innerRadius) || innerRadius <= 0.0)
-    {
+    if (!std::isfinite(innerRadius) || innerRadius <= 0.0) {
       throw std::invalid_argument("Inner radius must be positive and finite");
     }
-    if (innerRadius >= outerRadius)
-    {
+    if (innerRadius >= outerRadius) {
       throw std::invalid_argument("Inner radius must be strictly less than outer radius");
     }
-    if (!std::isfinite(center.x) || !std::isfinite(center.y))
-    {
+    if (!std::isfinite(center.x) || !std::isfinite(center.y)) {
       throw std::invalid_argument("Center coordinates must be finite");
     }
   }
@@ -40,8 +35,7 @@ namespace bulgakov
 
   void Ring::move(point_t position)
   {
-    if (!std::isfinite(position.x) || !std::isfinite(position.y))
-    {
+    if (!std::isfinite(position.x) || !std::isfinite(position.y)) {
       throw std::invalid_argument("Coordinates must be finite");
     }
     center_ = position;
@@ -54,11 +48,9 @@ namespace bulgakov
 
   void Ring::scale(double k)
   {
-    if (!std::isfinite(k) || k <= 0.0)
-    {
+    if (!std::isfinite(k) || k <= 0.0) {
       throw std::invalid_argument("Scale coefficient must be positive and finite");
     }
     outerRadius_ *= k;
     innerRadius_ *= k;
   }
-}

@@ -3,10 +3,8 @@
 
 #include "shape.hpp"
 
-namespace bulgakov
-{
-  class Ring : public Shape
-  {
+namespace bulgakov {
+  class Ring: public Shape {
   public:
     Ring(double outerRadius, double innerRadius, point_t center);
 
@@ -21,6 +19,3 @@ namespace bulgakov
     double innerRadius_;
     point_t center_;
   };
-}
-
-#endif // RING_HPP
