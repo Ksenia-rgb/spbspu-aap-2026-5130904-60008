@@ -10,6 +10,23 @@
 #include "xquare.hpp"
 namespace kilyan
 {
+  bool isFrameRepresentable(const rectangle_t& frame)
+  {
+    if (frame.width <= 0.0 || frame.height <= 0.0 || !std::isfinite(frame.width) || !std::isfinite(frame.height)
+        || !std::isfinite(frame.pos.x) || !std::isfinite(frame.pos.y))
+    {
+      return false;
+    }
+    const double left = frame.pos.x - frame.width / 2;
+    const double right = frame.pos.x + frame.width / 2;
+    const double bottom = frame.pos.y - frame.height / 2;
+    const double top = frame.pos.y + frame.height / 2;
+    if (!std::isfinite(left) || !std::isfinite(right) || !std::isfinite(bottom) || !std::isfinite(top))
+    {
+      return false;
+    }
+    return left < frame.pos.x && frame.pos.x < right && bottom < frame.pos.y && frame.pos.y < top;
+  }
   void scaleAroundPoint(Shape& shape, const point_t& origin, double k)
   {
     if (!std::isfinite(origin.x) || !std::isfinite(origin.y) || !std::isfinite(k) || k <= 0.0)
@@ -45,44 +62,53 @@ namespace kilyan
 
   rectangle_t getOverallFrame(const Shape* const* shapes, std::size_t count)
   {
-    rectangle_t frame = shapes[0]->getFrameRect();
-    double min_x = frame.pos.x - frame.width / 2;
-    double max_x = frame.pos.x + frame.width / 2;
-    double min_y = frame.pos.y - frame.height / 2;
-    double max_y = frame.pos.y + frame.height / 2;
+    const rectangle_t first = shapes[0]->getFrameRect();
+    const point_t ref = first.pos;
+    double min_dx = -first.width / 2;
+    double max_dx = first.width / 2;
+    double min_dy = -first.height / 2;
+    double max_dy = first.height / 2;
     for (std::size_t i = 1; i < count; ++i)
     {
-      frame = shapes[i]->getFrameRect();
-      if (min_x >= (frame.pos.x - frame.width / 2))
+      const rectangle_t frame = shapes[i]->getFrameRect();
+      const double rel_x = frame.pos.x - ref.x;
+      const double rel_y = frame.pos.y - ref.y;
+      if (!std::isfinite(rel_x) || !std::isfinite(rel_y))
       {
-        min_x = (frame.pos.x - frame.width / 2);
+        throw std::overflow_error("Overall frame overflow");
       }
-      if (max_x <= (frame.pos.x + frame.width / 2))
+      const double left = rel_x - frame.width / 2;
+      const double right = rel_x + frame.width / 2;
+      const double bottom = rel_y - frame.height / 2;
+      const double top = rel_y + frame.height / 2;
+      if (left < min_dx)
       {
-        max_x = (frame.pos.x + frame.width / 2);
+        min_dx = left;
       }
-      if (min_y >= (frame.pos.y - frame.height / 2))
+      if (right > max_dx)
       {
-        min_y = (frame.pos.y - frame.height / 2);
+        max_dx = right;
       }
-      if (max_y <= (frame.pos.y + frame.height / 2))
+      if (bottom < min_dy)
       {
-        max_y = (frame.pos.y + frame.height / 2);
+        min_dy = bottom;
+      }
+      if (top > max_dy)
+      {
+        max_dy = top;
       }
     }
-    const double width = max_x - min_x;
-    const double height = max_y - min_y;
-    const double pos_x = min_x + width / 2;
-    const double pos_y = min_y + height / 2;
-    if (!std::isfinite(max_x) || !std::isfinite(height) || !std::isfinite(max_y) || !std::isfinite(min_y))
+    const double width = max_dx - min_dx;
+    const double height = max_dy - min_dy;
+    const double pos_x = ref.x + min_dx + width / 2;
+    const double pos_y = ref.y + min_dy + height / 2;
+    const rectangle_t overall = {width, height, {pos_x, pos_y}};
+    if (!std::isfinite(min_dx) || !std::isfinite(max_dx) || !std::isfinite(min_dy) || !std::isfinite(max_dy)
+        || !isFrameRepresentable(overall))
     {
       throw std::overflow_error("Overall frame overflow");
     }
-    if (!std::isfinite(width) || !std::isfinite(min_x) || !std::isfinite(pos_x) || !std::isfinite(pos_y))
-    {
-      throw std::invalid_argument("Overall frame overflow");
-    }
-    return {width, height, {pos_x, pos_y}};
+    return overall;
   }
 
   void printFrame(const rectangle_t& frame)
@@ -97,8 +123,7 @@ namespace kilyan
     {
       const double area = shapes[i]->getArea();
       const rectangle_t frame = shapes[i]->getFrameRect();
-      if (!std::isfinite(area) || !std::isfinite(frame.width) || !std::isfinite(frame.height)
-          || !std::isfinite(frame.pos.x) || !std::isfinite(frame.pos.y))
+      if (!std::isfinite(area) || !isFrameRepresentable(frame))
       {
         throw std::overflow_error("Shape parameters overflow");
       }
