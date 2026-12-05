@@ -2,7 +2,6 @@
 #include <cstddef>
 #include <cstdlib>
 #include <iostream>
-#include <sstream>
 #include <stdexcept>
 #include <string>
 #include "base-types.hpp"
@@ -65,11 +64,13 @@ namespace tirkacheva
     double y = 0.0;
     double k = 0.0;
     std::cout << "Enter x y k: ";
-    std::string line;
-    std::getline(std::cin, line);
-    std::istringstream input(line);
-    if (!(input >> x >> y >> k) || !std::isfinite(x) || !std::isfinite(y) || !std::isfinite(k)
-        || !((input >> std::ws).eof()))
+    if (!(std::cin >> x >> y >> k) || !std::isfinite(x) || !std::isfinite(y) || !std::isfinite(k))
+    {
+      throw std::invalid_argument(inv_inp);
+    }
+    std::string rest;
+    std::getline(std::cin, rest);
+    if (rest.find_first_not_of(" \t\r") != std::string::npos)
     {
       throw std::invalid_argument(inv_inp);
     }
