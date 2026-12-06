@@ -6,6 +6,7 @@ namespace stremetskiy
 {
   const char* const INVALID_R = "Invalid radius of bubble";
   const char* const INVALID_K = "Invalid coefficient of scale";
+  const char* const INVALID_CENTER_POS = "Invalid position center of mass";
   const double PI = std::acos(-1.0);
   const double TWO = 2.0;
 
@@ -18,6 +19,12 @@ namespace stremetskiy
     {
       throw std::invalid_argument(INVALID_R);
     }
+
+    const double dist = std::hypot(pos_.x - center_.x, pos_.y - center_.y);
+    if (dist >= r_ || dist == 0.0)
+    {
+      throw std::invalid_argument(INVALID_CENTER_POS);
+    }
   }
 
   double Bubble::getArea() const
@@ -27,7 +34,7 @@ namespace stremetskiy
 
   rectangle_t Bubble::getFrameRect() const
   {
-    return rectangle_t{TWO * r_, TWO * r_, pos_};
+    return rectangle_t{TWO * r_, TWO * r_, center_};
   }
 
   void Bubble::move(double dx, double dy)

@@ -2,6 +2,7 @@
 #include <algorithm>
 #include <cmath>
 #include <iomanip>
+#include <cctype>
 
 #include "base-types.hpp"
 #include "shape.hpp"
@@ -69,6 +70,21 @@ namespace stremetskiy
         delete shapes[i];
       }
       throw std::invalid_argument("Invalid input format.");
+    }
+
+    int next_char = std::cin.peek();
+    while (next_char != EOF && next_char != '\n')
+    {
+      if (!std::isspace(next_char))
+      {
+        for (size_t i = 0; i < SHAPES_COUNT; ++i)
+        {
+          delete shapes[i];
+        }
+        throw std::invalid_argument("Invalid scale parameter token.");
+      }
+      std::cin.get();
+      next_char = std::cin.peek();
     }
 
     if (k <= ZERO)
