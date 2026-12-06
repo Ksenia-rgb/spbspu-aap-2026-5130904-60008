@@ -17,3 +17,6 @@ namespace bulgakov {
   private:
     rectangle_t data_;
   };
+}
+
+#endif

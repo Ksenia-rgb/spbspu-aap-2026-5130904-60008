@@ -99,41 +99,42 @@ namespace bulgakov {
     printFrame(getTotalFrame(shapes, count));
     std::cout << '\n';
   }
+}
 
-  int main()
-  {
-    try {
-      bulgakov::Rectangle rectangle(4.0, 2.0, bulgakov::point_t{2.0, 1.0});
-      bulgakov::Ring ring(5.0, 3.0, bulgakov::point_t{0.0, 0.0});
-      bulgakov::Ellipse ellipse(3.0, 2.0, bulgakov::point_t{-2.0, -1.0});
+int main()
+{
+  try {
+    bulgakov::Rectangle rectangle(4.0, 2.0, bulgakov::point_t{2.0, 1.0});
+    bulgakov::Ring ring(5.0, 3.0, bulgakov::point_t{0.0, 0.0});
+    bulgakov::Ellipse ellipse(3.0, 2.0, bulgakov::point_t{-2.0, -1.0});
 
-      bulgakov::Shape *shapes[] = {&rectangle, &ring, &ellipse};
-      const std::size_t count = sizeof(shapes) / sizeof(shapes[0]);
+    bulgakov::Shape *shapes[] = {&rectangle, &ring, &ellipse};
+    const std::size_t count = sizeof(shapes) / sizeof(shapes[0]);
 
-      std::cout << std::fixed << std::setprecision(2);
-      std::cout << "BEFORE\n";
-      bulgakov::printShapes(shapes, count);
+    std::cout << std::fixed << std::setprecision(2);
+    std::cout << "BEFORE\n";
+    bulgakov::printShapes(shapes, count);
 
-      bulgakov::point_t pivot{};
-      double k = 0.0;
-      if (!(std::cin >> pivot.x >> pivot.y >> k)) {
-        std::cerr << "ERROR: expected three numbers: x y k\n";
-        return 1;
-      }
-
-      char tail = '\0';
-      while (std::cin.get(tail) && tail != '\n') {
-        if (!std::isspace(static_cast< unsigned char >(tail))) {
-          throw std::invalid_argument("Unexpected characters after scale");
-        }
-      }
-
-      bulgakov::scaleAll(shapes, count, pivot, k);
-      std::cout << "AFTER\n";
-      bulgakov::printShapes(shapes, count);
-    } catch (const std::exception &error) {
-      std::cerr << "ERROR: " << error.what() << '\n';
+    bulgakov::point_t pivot{};
+    double k = 0.0;
+    if (!(std::cin >> pivot.x >> pivot.y >> k)) {
+      std::cerr << "ERROR: expected three numbers: x y k\n";
       return 1;
     }
-    return 0;
+
+    char tail = '\0';
+    while (std::cin.get(tail) && tail != '\n') {
+      if (!std::isspace(static_cast< unsigned char >(tail))) {
+        throw std::invalid_argument("Unexpected characters after scale");
+      }
+    }
+
+    bulgakov::scaleAll(shapes, count, pivot, k);
+    std::cout << "AFTER\n";
+    bulgakov::printShapes(shapes, count);
+  } catch (const std::exception &error) {
+    std::cerr << "ERROR: " << error.what() << '\n';
+    return 1;
   }
+  return 0;
+}

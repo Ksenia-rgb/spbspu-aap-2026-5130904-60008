@@ -4,9 +4,9 @@
 
 namespace bulgakov {
   Ring::Ring(double outerRadius, double innerRadius, point_t center):
-    outerRadius_(outerRadius),
-    innerRadius_(innerRadius),
-    center_(center)
+  outerRadius_(outerRadius),
+  innerRadius_(innerRadius),
+  center_(center)
   {
     if (!std::isfinite(outerRadius) || outerRadius <= 0.0) {
       throw std::invalid_argument("Outer radius must be positive and finite");
@@ -54,3 +54,4 @@ namespace bulgakov {
     outerRadius_ *= k;
     innerRadius_ *= k;
   }
+}

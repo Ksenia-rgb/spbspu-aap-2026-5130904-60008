@@ -4,9 +4,9 @@
 
 namespace bulgakov {
   Ellipse::Ellipse(double radiusX, double radiusY, point_t center):
-    radiusX_(radiusX),
-    radiusY_(radiusY),
-    center_(center)
+  radiusX_(radiusX),
+  radiusY_(radiusY),
+  center_(center)
   {
     if (!std::isfinite(radiusX) || radiusX <= 0.0) {
       throw std::invalid_argument("Radius X must be positive and finite");
@@ -51,3 +51,4 @@ namespace bulgakov {
     radiusX_ *= k;
     radiusY_ *= k;
   }
+}

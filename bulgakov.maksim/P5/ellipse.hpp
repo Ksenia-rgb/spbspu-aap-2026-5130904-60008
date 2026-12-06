@@ -19,3 +19,6 @@ namespace bulgakov {
     double radiusY_;
     point_t center_;
   };
+}
+
+#endif

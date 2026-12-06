@@ -4,7 +4,7 @@
 
 namespace bulgakov {
   Rectangle::Rectangle(double width, double height, point_t center):
-    data_{width, height, center}
+  data_{width, height, center}
   {
     if (!std::isfinite(width) || width <= 0.0) {
       throw std::invalid_argument("Width must be positive and finite");
@@ -48,3 +48,4 @@ namespace bulgakov {
     data_.width *= k;
     data_.height *= k;
   }
+}

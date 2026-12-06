@@ -12,3 +12,6 @@ namespace bulgakov {
     double height;
     point_t pos;
   };
+}
+
+#endif

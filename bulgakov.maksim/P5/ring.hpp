@@ -19,3 +19,6 @@ namespace bulgakov {
     double innerRadius_;
     point_t center_;
   };
+}
+
+#endif
