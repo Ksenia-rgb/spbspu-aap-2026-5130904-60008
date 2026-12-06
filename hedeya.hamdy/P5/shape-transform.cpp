@@ -9,10 +9,13 @@
 #include "base-types.hpp"
 #include "shape.hpp"
 
-namespace
+namespace hedeya
 {
-  constexpr double ORIGIN_X = 0.0;
-  constexpr double ORIGIN_Y = 0.0;
+  namespace
+  {
+    constexpr double ORIGIN_X = 0.0;
+    constexpr double ORIGIN_Y = 0.0;
+  }
 }
 
 void hedeya::scaleShape(Shape& shape, const point_t& center, double factor)

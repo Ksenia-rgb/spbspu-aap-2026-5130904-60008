@@ -10,10 +10,13 @@
 
 #include "base-types.hpp"
 
-namespace
+namespace hedeya
 {
-  constexpr double HALF = 0.5;
-  constexpr double VERTEX_COUNT = 3.0;
+  namespace
+  {
+    constexpr double HALF = 0.5;
+    constexpr double VERTEX_COUNT = 3.0;
+  }
 }
 
 hedeya::Triangle::Triangle(const point_t& first, const point_t& second, const point_t& third):

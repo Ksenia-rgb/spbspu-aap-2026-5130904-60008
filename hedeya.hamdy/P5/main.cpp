@@ -1,6 +1,7 @@
 #ifndef MAIN_CPP
 #define MAIN_CPP
 
+#include <cctype>
 #include <cmath>
 #include <cstddef>
 #include <cstdlib>
@@ -27,9 +28,22 @@ namespace hedeya
   constexpr hedeya::point_t TRIANGLE_THIRD{-3.0, 2.0};
   constexpr int OUTPUT_PRECISION = 2;
 
+  namespace
+  {
+    bool readNumber(double& value)
+    {
+      if (!(std::cin >> value))
+      {
+        return false;
+      }
+      const int next = std::cin.peek();
+      return next == std::istream::traits_type::eof() || std::isspace(static_cast< unsigned char >(next)) != 0;
+    }
+  }
+
   bool readScalingParameters(double& x, double& y, double& factor)
   {
-    if (!(std::cin >> x >> y >> factor))
+    if (!readNumber(x) || !readNumber(y) || !readNumber(factor))
     {
       return false;
     }

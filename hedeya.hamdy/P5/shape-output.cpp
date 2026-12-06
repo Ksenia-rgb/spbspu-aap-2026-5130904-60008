@@ -10,9 +10,12 @@
 #include "base-types.hpp"
 #include "shape.hpp"
 
-namespace
+namespace hedeya
 {
-  constexpr double HALF = 0.5;
+  namespace
+  {
+    constexpr double HALF = 0.5;
+  }
 }
 
 void hedeya::printFrameRect(std::ostream& out, const rectangle_t& frame)

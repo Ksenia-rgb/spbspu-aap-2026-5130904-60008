@@ -7,10 +7,13 @@
 
 #include "base-types.hpp"
 
-namespace
+namespace hedeya
 {
-  constexpr double PI = 3.14159265358979323846;
-  constexpr double FULL_CIRCLE = 2.0;
+  namespace
+  {
+    constexpr double PI = 3.14159265358979323846;
+    constexpr double FULL_CIRCLE = 2.0;
+  }
 }
 
 hedeya::Circle::Circle(const point_t& center, double radius):
