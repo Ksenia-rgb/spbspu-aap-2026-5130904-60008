@@ -18,7 +18,7 @@ namespace koltsov
 
     void move(double dx, double dy) override;
 
-    void scale(double k, point_t mcentre) override;
+    void scale(double k) override;
 
   private:
     xquare_t data_;

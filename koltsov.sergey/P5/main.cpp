@@ -178,7 +178,7 @@ void koltsov::scaleFigures(Shape* const figures[], std::size_t count, point_t po
     const point_t NEW_POSITION
         = {position.x + coefficient * (CENTER.x - position.x), position.y + coefficient * (CENTER.y - position.y)};
 
-    figures[index]->scale(coefficient, CENTER);
     figures[index]->move(NEW_POSITION);
+    figures[index]->scale(coefficient);
   }
 }

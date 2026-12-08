@@ -56,15 +56,12 @@ void koltsov::Rectangle::move(double dx, double dy)
   move(point_t{data_.pos.x + dx, data_.pos.y + dy});
 }
 
-void koltsov::Rectangle::scale(double k, point_t mcentre)
+void koltsov::Rectangle::scale(double k)
 {
   if (!std::isfinite(k) || k <= 0.0)
   {
     throw std::invalid_argument(INV_SCALE_FAC);
   }
-
-  data_.pos.x = mcentre.x + k * (data_.pos.x - mcentre.x);
-  data_.pos.y = mcentre.y + k * (data_.pos.y - mcentre.y);
 
   data_.width *= k;
   data_.height *= k;
