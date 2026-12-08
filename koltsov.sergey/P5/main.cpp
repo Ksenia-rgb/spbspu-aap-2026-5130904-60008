@@ -9,8 +9,7 @@
 #include "rectangle.hpp"
 #include "xquare.hpp"
 
-namespace koltsov
-{
+namespace koltsov {
   constexpr double HALF = 0.5;
 
   constexpr double RECTANGLE_WIDTH = 4.0;
@@ -35,8 +34,7 @@ namespace koltsov
   void scaleFigures(Shape* const figures[], std::size_t count, point_t position, double coefficient);
 }
 
-int main()
-{
+int main() {
   try
   {
     koltsov::Rectangle rectangle(
@@ -97,18 +95,18 @@ koltsov::rectangle_t koltsov::getTotalFrame(Shape* const figures[], std::size_t 
   const rectangle_t FIRST_FRAME = figures[0]->getFrameRect();
 
   double min_x = FIRST_FRAME.pos.x - FIRST_FRAME.width * HALF;
-  double max_x = FIRST_FRAME.pos.x + FIRST_FRAME.width * HALF;
-  double min_y = FIRST_FRAME.pos.y - FIRST_FRAME.height * HALF;
-  double max_y = FIRST_FRAME.pos.y + FIRST_FRAME.height * HALF;
+  double max_x = FIRST_FRAME.pos.x + FIRST_FRAME.width *  HALF;
+  double min_y = FIRST_FRAME.pos.y - FIRST_FRAME.height *  HALF;
+  double max_y = FIRST_FRAME.pos.y + FIRST_FRAME.height *  HALF;
 
   for (std::size_t index = 1; index < count; ++index)
   {
     const rectangle_t FRAME = figures[index]->getFrameRect();
 
-    const double LEFT = FRAME.pos.x - FRAME.width * HALF;
-    const double RIGHT = FRAME.pos.x + FRAME.width * HALF;
-    const double BOTTOM = FRAME.pos.y - FRAME.height * HALF;
-    const double TOP = FRAME.pos.y + FRAME.height * HALF;
+    const double LEFT = FRAME.pos.x - FRAME.width *  HALF;
+    const double RIGHT = FRAME.pos.x + FRAME.width *  HALF;
+    const double BOTTOM = FRAME.pos.y - FRAME.height *  HALF;
+    const double TOP = FRAME.pos.y + FRAME.height *  HALF;
 
     if (LEFT < min_x)
     {
@@ -131,7 +129,7 @@ koltsov::rectangle_t koltsov::getTotalFrame(Shape* const figures[], std::size_t 
     }
   }
 
-  return rectangle_t{max_x - min_x, max_y - min_y, {(min_x + max_x) * HALF, (min_y + max_y) * HALF}};
+  return rectangle_t{max_x - min_x, max_y - min_y, {(min_x + max_x) *  HALF, (min_y + max_y) *  HALF}};
 }
 
 void koltsov::printFrame(const rectangle_t& frame)

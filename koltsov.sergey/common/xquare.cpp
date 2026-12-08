@@ -54,3 +54,8 @@ void koltsov::Xquare::scale(double k)
 
   data_.side *= k;
 }
+
+koltsov::Shape* koltsov::Xquare::clone() const
+{
+  return new Xquare(*this);
+}
