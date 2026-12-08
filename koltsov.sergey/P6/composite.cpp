@@ -11,20 +11,26 @@ namespace
   constexpr double HALF = 0.5;
 }
 
-koltsov::Composite::Composite(): figures_(nullptr), size_(0)
+koltsov::Composite::Composite():
+  figures_(nullptr),
+  size_(0)
 {}
 
-koltsov::Composite::Composite(const Composite& other): figures_(nullptr), size_(other.size_)
+koltsov::Composite::Composite(const Composite& other):
+  figures_(nullptr),
+  size_(other.size_)
 {
-  std::unique_ptr<std::shared_ptr<Shape>[]> copy(new std::shared_ptr<Shape>[size_]);
+  std::unique_ptr< std::shared_ptr< Shape >[] > copy(new std::shared_ptr< Shape >[size_]);
   for (std::size_t index = 0; index < size_; ++index)
   {
-    copy[index] = std::shared_ptr<Shape>(other.figures_[index]->clone());
+    copy[index] = std::shared_ptr< Shape >(other.figures_[index]->clone());
   }
   figures_ = copy.release();
 }
 
-koltsov::Composite::Composite(Composite&& other) noexcept: figures_(other.figures_), size_(other.size_)
+koltsov::Composite::Composite(Composite&& other) noexcept:
+  figures_(other.figures_),
+  size_(other.size_)
 {
   other.figures_ = nullptr;
   other.size_ = 0;
@@ -64,13 +70,13 @@ void koltsov::Composite::insertFigure(std::size_t position, const Shape& figure)
   {
     throw std::out_of_range("Composite insertion position is out of range");
   }
-  if (size_ == std::numeric_limits<std::size_t>::max())
+  if (size_ == std::numeric_limits< std::size_t >::max())
   {
     throw std::length_error("Composite is too large");
   }
 
-  std::shared_ptr<Shape> new_figure(figure.clone());
-  std::unique_ptr<std::shared_ptr<Shape>[]> expanded(new std::shared_ptr<Shape>[size_ + 1]);
+  std::shared_ptr< Shape > new_figure(figure.clone());
+  std::unique_ptr< std::shared_ptr< Shape >[] > expanded(new std::shared_ptr< Shape >[size_ + 1]);
   for (std::size_t index = 0; index < position; ++index)
   {
     expanded[index] = figures_[index];
@@ -92,13 +98,13 @@ void koltsov::Composite::insertComposite(std::size_t position, const Composite& 
   {
     throw std::out_of_range("Composite insertion position is out of range");
   }
-  if (other.size_ > std::numeric_limits<std::size_t>::max() - size_)
+  if (other.size_ > std::numeric_limits< std::size_t >::max() - size_)
   {
     throw std::length_error("Composite is too large");
   }
 
   const std::size_t NEW_SIZE = size_ + other.size_;
-  std::unique_ptr<std::shared_ptr<Shape>[]> expanded(new std::shared_ptr<Shape>[NEW_SIZE]);
+  std::unique_ptr< std::shared_ptr< Shape >[] > expanded(new std::shared_ptr< Shape >[NEW_SIZE]);
   for (std::size_t index = 0; index < position; ++index)
   {
     expanded[index] = figures_[index];
@@ -311,8 +317,8 @@ void koltsov::Composite::eraseAt(std::size_t index) const
   }
 
   const std::size_t NEW_SIZE = size_ - 1;
-  std::unique_ptr<std::shared_ptr<Shape>[]> reduced(
-      NEW_SIZE == 0 ? nullptr : new std::shared_ptr<Shape>[NEW_SIZE]);
+  std::unique_ptr< std::shared_ptr< Shape >[] > reduced(
+      NEW_SIZE == 0 ? nullptr : new std::shared_ptr< Shape >[NEW_SIZE]);
   for (std::size_t source = 0, target = 0; source < size_; ++source)
   {
     if (source != index)
@@ -364,7 +370,7 @@ bool koltsov::Composite::empty() const
 
 std::size_t koltsov::Composite::merge()
 {
-  return static_cast<const Composite&>(*this).merge();
+  return static_cast< const Composite& >(*this).merge();
 }
 
 std::size_t koltsov::Composite::merge() const
@@ -393,7 +399,7 @@ std::size_t koltsov::Composite::merge() const
     return 0;
   }
 
-  std::unique_ptr<std::shared_ptr<Shape>[]> unique(new std::shared_ptr<Shape>[unique_size]);
+  std::unique_ptr< std::shared_ptr< Shape >[] > unique(new std::shared_ptr< Shape >[unique_size]);
   for (std::size_t index = 0, target = 0; index < size_; ++index)
   {
     bool seen = false;
@@ -593,8 +599,8 @@ void koltsov::Composite::scaleAll(double k)
   for (std::size_t index = 0; index < size_; ++index)
   {
     const point_t FIGURE_CENTER = figures_[index]->getFrameRect().pos;
-    const point_t NEW_CENTER = {CENTER.x + k * (FIGURE_CENTER.x - CENTER.x),
-                                CENTER.y + k * (FIGURE_CENTER.y - CENTER.y)};
+    const point_t NEW_CENTER
+        = {CENTER.x + k * (FIGURE_CENTER.x - CENTER.x), CENTER.y + k * (FIGURE_CENTER.y - CENTER.y)};
     figures_[index]->move(NEW_CENTER);
     figures_[index]->scale(k);
   }

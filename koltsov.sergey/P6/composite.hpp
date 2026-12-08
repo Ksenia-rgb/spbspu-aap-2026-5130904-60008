@@ -1,7 +1,7 @@
 #ifndef COMPOSITE_HPP
 #define COMPOSITE_HPP
 
-#include "shape.hpp"
+#include "../common/shape.hpp"
 
 #include <cstddef>
 #include <memory>
@@ -101,11 +101,11 @@ namespace koltsov
     void moveAll(double dx, double dy);
     void scaleAll(double k);
 
-    mutable std::shared_ptr<Shape>* figures_;
+    mutable std::shared_ptr< Shape >* figures_;
     mutable std::size_t size_;
   };
 
-  class PolyComposite final : public Shape, public Composite
+  class PolyComposite final: public Shape, public Composite
   {
   public:
     PolyComposite() = default;
