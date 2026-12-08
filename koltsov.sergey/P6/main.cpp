@@ -3,6 +3,8 @@
 #include "rectangle.hpp"
 #include "xquare.hpp"
 
+#include <cmath>
+#include <cstdlib>
 #include <iomanip>
 #include <iostream>
 
@@ -18,6 +20,16 @@ namespace
 
 int main()
 {
+  double x = 0.0;
+  double y = 0.0;
+  double coefficient = 0.0;
+  if (!(std::cin >> x >> y >> coefficient) || !std::isfinite(x) || !std::isfinite(y) || !std::isfinite(coefficient)
+      || coefficient <= 0.0 || !((std::cin >> std::ws).eof()))
+  {
+    std::cerr << "invalid scaling parameters\n";
+    return EXIT_FAILURE;
+  }
+
   koltsov::Rectangle rectangle(4.0, 2.0, {1.0, 1.0});
   koltsov::Xquare xquare(2.0, {5.0, 1.0});
 
@@ -43,5 +55,5 @@ int main()
   collection.append(static_cast<const koltsov::Composite&>(inner));
   const std::size_t REMOVED = collection.merge();
   std::cout << "Duplicate figures removed: " << REMOVED << '\n';
-  return 0;
+  return EXIT_SUCCESS;
 }
