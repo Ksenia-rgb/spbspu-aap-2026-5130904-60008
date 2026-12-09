@@ -15,6 +15,7 @@ namespace melnikov
     void move(double, double) override;
     void move(point_t) override;
     void scale(double) override;
+    Shape* clone() const override;
 
   private:
     xquare_t data_;
