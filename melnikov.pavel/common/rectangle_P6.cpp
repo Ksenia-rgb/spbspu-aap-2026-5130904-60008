@@ -2,8 +2,8 @@
 #include <stdexcept>
 #include <string>
 
-#include "base-types.hpp"
-#include "rectangle.hpp"
+#include "base-types_P6.hpp"
+#include "rectangle_P6.hpp"
 namespace melnikov
 {
   const std::string INV_WIDTH = "Invalid rectangle width";
