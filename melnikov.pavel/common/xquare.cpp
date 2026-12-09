@@ -2,8 +2,8 @@
 #include <stdexcept>
 #include <string>
 
-#include "base-types_P6.hpp"
-#include "xquare_P6.hpp"
+#include "base-types.hpp"
+#include "xquare.hpp"
 
 namespace melnikov
 {
