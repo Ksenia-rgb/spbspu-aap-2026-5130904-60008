@@ -1,5 +1,5 @@
-#ifndef GEOMETRY_BASE_TYPES_HPP
-#define GEOMETRY_BASE_TYPES_HPP
+#ifndef BASE_TYPES_HPP
+#define BASE_TYPES_HPP
 
 namespace teplikov
 {

@@ -3,10 +3,10 @@
 #include <cmath>
 #include <stdexcept>
 
-teplikov::Bubble::Bubble(const point_t& circleCenter, double radius, const point_t& pos):
-  circle_(circleCenter, radius),
+teplikov::Bubble::Bubble(const point_t& circle_center, double radius, const point_t& pos):
+  circle_(circle_center, radius),
   pos_(pos),
-  offset_{circleCenter.x - pos.x, circleCenter.y - pos.y}
+  offset_{circle_center.x - pos.x, circle_center.y - pos.y}
 {
   const double distance = std::hypot(offset_.x, offset_.y);
   if (!(distance < radius) || (distance == 0.0))
