@@ -1,0 +1,20 @@
+#ifndef GEOMETRY_BASE_TYPES_HPP
+#define GEOMETRY_BASE_TYPES_HPP
+
+namespace teplikov
+{
+  struct point_t
+  {
+    double x;
+    double y;
+  };
+
+  struct rectangle_t
+  {
+    double width;
+    double height;
+    point_t pos;
+  };
+}
+
+#endif
