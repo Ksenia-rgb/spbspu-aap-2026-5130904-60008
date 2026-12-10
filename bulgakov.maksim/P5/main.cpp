@@ -78,11 +78,7 @@ namespace bulgakov
       }
     }
 
-    return rectangle_t{
-      right - left,
-      top - bottom,
-      point_t{(left + right) / kTwo, (bottom + top) / kTwo}
-    };
+    return rectangle_t{right - left, top - bottom, point_t{(left + right) / kTwo, (bottom + top) / kTwo}};
   }
 
   void scaleAbout(Shape &shape, point_t pivot, double k)
@@ -91,10 +87,7 @@ namespace bulgakov
     requirePositive(k, "Scale must be positive and finite");
 
     const point_t before = shape.getFrameRect().pos;
-    const point_t target{
-      pivot.x + k * (before.x - pivot.x),
-      pivot.y + k * (before.y - pivot.y)
-    };
+    const point_t target{pivot.x + k * (before.x - pivot.x), pivot.y + k * (before.y - pivot.y)};
     requirePoint(target);
 
     shape.scale(k);
@@ -115,8 +108,7 @@ namespace bulgakov
 
   void printFrame(rectangle_t frame)
   {
-    std::cout << '(' << frame.width << ", " << frame.height << ", "
-    << frame.pos.x << ", " << frame.pos.y << ')';
+    std::cout << '(' << frame.width << ", " << frame.height << ", " << frame.pos.x << ", " << frame.pos.y << ')';
   }
 
   void printShapes(Shape *shapes[], std::size_t count)
