@@ -5,10 +5,10 @@
 
 namespace bulgakov
 {
-  class Diamond final : public Shape
+  class Diamond final: public Shape
   {
   public:
-    Diamond(double horizontalDiagonal, double verticalDiagonal, point_t center);
+    Diamond(double horizontal_diagonal, double vertical_diagonal, point_t center);
 
     double getArea() const override;
     rectangle_t getFrameRect() const override;
@@ -17,8 +17,8 @@ namespace bulgakov
     void scale(double k) override;
 
   private:
-    double horizontalDiagonal_;
-    double verticalDiagonal_;
+    double horizontal_diagonal_;
+    double vertical_diagonal_;
     point_t center_;
   };
 }

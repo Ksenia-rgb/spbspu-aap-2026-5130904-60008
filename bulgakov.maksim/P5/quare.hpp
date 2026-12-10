@@ -5,7 +5,7 @@
 
 namespace bulgakov
 {
-  class Quare final : public Shape
+  class Quare final: public Shape
   {
   public:
     Quare(double side, point_t center);

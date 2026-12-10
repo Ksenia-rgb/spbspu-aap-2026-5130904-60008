@@ -11,6 +11,16 @@
 #include "diamond.hpp"
 #include "quare.hpp"
 
+namespace
+{
+  constexpr double kTwo = 2.0;
+  constexpr double kDiamondHorizontal = 6.0;
+  constexpr double kDiamondVertical = 4.0;
+  constexpr double kDiamondCenterX = 2.0;
+  constexpr double kQuareSide = 3.0;
+  constexpr double kQuareCenterY = 0.5;
+}
+
 namespace bulgakov
 {
   void requirePositive(double value, const char *message)
@@ -37,18 +47,18 @@ namespace bulgakov
     }
 
     const rectangle_t first = shapes[0]->getFrameRect();
-    double left = first.pos.x - first.width / 2.0;
-    double right = first.pos.x + first.width / 2.0;
-    double bottom = first.pos.y - first.height / 2.0;
-    double top = first.pos.y + first.height / 2.0;
+    double left = first.pos.x - first.width / kTwo;
+    double right = first.pos.x + first.width / kTwo;
+    double bottom = first.pos.y - first.height / kTwo;
+    double top = first.pos.y + first.height / kTwo;
 
     for (std::size_t i = 1; i < count; ++i)
     {
       const rectangle_t frame = shapes[i]->getFrameRect();
-      const double currentLeft = frame.pos.x - frame.width / 2.0;
-      const double currentRight = frame.pos.x + frame.width / 2.0;
-      const double currentBottom = frame.pos.y - frame.height / 2.0;
-      const double currentTop = frame.pos.y + frame.height / 2.0;
+      const double currentLeft = frame.pos.x - frame.width / kTwo;
+      const double currentRight = frame.pos.x + frame.width / kTwo;
+      const double currentBottom = frame.pos.y - frame.height / kTwo;
+      const double currentTop = frame.pos.y + frame.height / kTwo;
 
       if (currentLeft < left)
       {
@@ -71,7 +81,7 @@ namespace bulgakov
     return rectangle_t{
       right - left,
       top - bottom,
-      point_t{(left + right) / 2.0, (bottom + top) / 2.0}
+      point_t{(left + right) / kTwo, (bottom + top) / kTwo}
     };
   }
 
@@ -111,18 +121,18 @@ namespace bulgakov
 
   void printShapes(Shape *shapes[], std::size_t count)
   {
-    double totalArea = 0.0;
+    double total_area = 0.0;
 
     for (std::size_t i = 0; i < count; ++i)
     {
       const double area = shapes[i]->getArea();
-      totalArea += area;
+      total_area += area;
       std::cout << i + 1 << ": area=" << area << " frame=";
       printFrame(shapes[i]->getFrameRect());
       std::cout << '\n';
     }
 
-    std::cout << "TOTAL area=" << totalArea << " frame=";
+    std::cout << "TOTAL area=" << total_area << " frame=";
     printFrame(getTotalFrame(shapes, count));
     std::cout << '\n';
   }
@@ -132,8 +142,8 @@ int main()
 {
   try
   {
-    bulgakov::Diamond diamond(6.0, 4.0, bulgakov::point_t{2.0, 1.0});
-    bulgakov::Quare quare(3.0, bulgakov::point_t{-1.0, 0.5});
+    bulgakov::Diamond diamond(kDiamondHorizontal, kDiamondVertical, bulgakov::point_t{kDiamondCenterX, 1.0});
+    bulgakov::Quare quare(kQuareSide, bulgakov::point_t{-1.0, kQuareCenterY});
 
     bulgakov::Shape *shapes[] = {&diamond, &quare};
     const std::size_t count = sizeof(shapes) / sizeof(shapes[0]);
@@ -153,7 +163,7 @@ int main()
     char tail = '\0';
     while (std::cin.get(tail) && tail != '\n')
     {
-      if (!std::isspace(static_cast<unsigned char>(tail)))
+      if (!std::isspace(static_cast< unsigned char >(tail)))
       {
         throw std::invalid_argument("Unexpected characters after scale");
       }
