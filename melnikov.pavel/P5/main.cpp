@@ -5,10 +5,10 @@
 #include <stdexcept>
 #include <string>
 
-#include "base-types.hpp"
-#include "rectangle.hpp"
-#include "shape.hpp"
-#include "xquare.hpp"
+#include "../common/base-types.hpp"
+#include "../common/rectangle.hpp"
+#include "../common/shape.hpp"
+#include "../common/xquare.hpp"
 
 namespace melnikov
 {

@@ -6,134 +6,6 @@
 namespace melnikov
 {
   const std::string IND_OUT_OF_RANGE = "Index out of range";
-  const std::string INV_WIDTH = "Invalid rectangle width";
-  const std::string INV_HEIGHT = "Invalid rectangle height";
-  const std::string INV_COORDS = "Invalid coordinates";
-  const std::string INV_SCALE_FAC = "Invalid scale factor";
-  const std::string INV_SIDE = "Invalid xquare side";
-
-  constexpr double TWO = 2.0;
-
-  Rectangles::Rectangles(double width, double height, point_t center):
-    data_{width, height, center}
-  {
-    if (!std::isfinite(width) || width <= 0.0)
-    {
-      throw std::invalid_argument(INV_WIDTH);
-    }
-    if (!std::isfinite(height) || height <= 0.0)
-    {
-      throw std::invalid_argument(INV_HEIGHT);
-    }
-    if (!std::isfinite(center.x) || !std::isfinite(center.y))
-    {
-      throw std::invalid_argument(INV_COORDS);
-    }
-  }
-
-  double Rectangles::getArea() const
-  {
-    return data_.height * data_.width;
-  }
-
-  rectangle_t Rectangles::getFrameRect() const
-  {
-    return data_;
-  }
-
-  void Rectangles::move(double dx, double dy)
-  {
-    if (!std::isfinite(dx) || !std::isfinite(dy))
-    {
-      throw std::invalid_argument(INV_COORDS);
-    }
-    data_.pos.x += dx;
-    data_.pos.y += dy;
-  }
-
-  void Rectangles::move(point_t center)
-  {
-    if (!std::isfinite(center.x) || !std::isfinite(center.y))
-    {
-      throw std::invalid_argument(INV_COORDS);
-    }
-    data_.pos = center;
-  }
-
-  void Rectangles::scale(double k)
-  {
-    if (!std::isfinite(k) || k <= 0.0)
-    {
-      throw std::invalid_argument(INV_SCALE_FAC);
-    }
-    data_.height *= k;
-    data_.width *= k;
-  }
-
-  Shapes *Rectangles::clone() const
-  {
-    return new Rectangles(*this);
-  }
-
-  Xquares::Xquares(double side, point_t center):
-    data_{side, center}
-  {
-    if (!std::isfinite(side) || side <= 0.0)
-    {
-      throw std::invalid_argument(INV_SIDE);
-    }
-
-    if (!std::isfinite(center.x) || !std::isfinite(center.y))
-    {
-      throw std::invalid_argument(INV_COORDS);
-    }
-  }
-
-  double Xquares::getArea() const
-  {
-    return data_.side * data_.side;
-  }
-
-  rectangle_t Xquares::getFrameRect() const
-  {
-    return rectangle_t{data_.side * std::sqrt(TWO), data_.side * std::sqrt(TWO), data_.pos};
-  }
-
-  void Xquares::move(double dx, double dy)
-  {
-    if (!std::isfinite(dx) || !std::isfinite(dy))
-    {
-      throw std::invalid_argument(INV_COORDS);
-    }
-
-    data_.pos.x += dx;
-    data_.pos.y += dy;
-  }
-
-  void Xquares::move(point_t center)
-  {
-    if (!std::isfinite(center.x) || !std::isfinite(center.y))
-    {
-      throw std::invalid_argument(INV_COORDS);
-    }
-
-    data_.pos = center;
-  }
-
-  void Xquares::scale(double k)
-  {
-    if (!std::isfinite(k) || k <= 0.0)
-    {
-      throw std::invalid_argument(INV_SCALE_FAC);
-    }
-
-    data_.side *= k;
-  }
-
-  Shapes *Xquares::clone() const
-  {
-    return new Xquares(*this);
-  }
 
   CompositeShape::CompositeShape() noexcept:
     data_(nullptr),
@@ -146,7 +18,7 @@ namespace melnikov
   }
 
   CompositeShape::CompositeShape(const CompositeShape &old_shapes):
-    data_(old_shapes.size_ == 0 ? nullptr : new Shapes *[old_shapes.size_]),
+    data_(old_shapes.size_ == 0 ? nullptr : new Shape *[old_shapes.size_]),
     size_(0)
   {
     try
@@ -177,7 +49,7 @@ namespace melnikov
     {
       CompositeShape new_shapes(old_shapes);
 
-      Shapes **const saved_data = data_;
+      Shape **const saved_data = data_;
       data_ = new_shapes.data_;
       new_shapes.data_ = saved_data;
 
@@ -201,28 +73,28 @@ namespace melnikov
     return *this;
   }
 
-  void CompositeShape::append(const Shapes &shape)
+  void CompositeShape::append(const Shape &shape)
   {
     add(size_, shape);
   }
 
-  void CompositeShape::preappend(const Shapes &shape)
+  void CompositeShape::preappend(const Shape &shape)
   {
     add(0, shape);
   }
 
-  void CompositeShape::add(std::size_t index, const Shapes &shape)
+  void CompositeShape::add(std::size_t index, const Shape &shape)
   {
     if (index > size_)
     {
       throw std::out_of_range(IND_OUT_OF_RANGE);
     }
 
-    Shapes **new_shapes = nullptr;
+    Shape **new_shapes = nullptr;
 
     try
     {
-      new_shapes = new Shapes *[size_ + 1];
+      new_shapes = new Shape *[size_ + 1];
 
       new_shapes[index] = shape.clone();
     }
@@ -247,7 +119,7 @@ namespace melnikov
     ++size_;
   }
 
-  Shapes &CompositeShape::at(std::size_t index)
+  Shape &CompositeShape::at(std::size_t index)
   {
     if (index >= size_)
     {
@@ -257,7 +129,7 @@ namespace melnikov
     return *data_[index];
   }
 
-  const Shapes &CompositeShape::at(std::size_t index) const
+  const Shape &CompositeShape::at(std::size_t index) const
   {
     if (index >= size_)
     {
@@ -267,17 +139,17 @@ namespace melnikov
     return *data_[index];
   }
 
-  Shapes &CompositeShape::get(std::size_t index) noexcept
+  Shape &CompositeShape::get(std::size_t index) noexcept
   {
     return *data_[index];
   }
 
-  const Shapes &CompositeShape::get(std::size_t index) const noexcept
+  const Shape &CompositeShape::get(std::size_t index) const noexcept
   {
     return *data_[index];
   }
 
-  Shapes &CompositeShape::first()
+  Shape &CompositeShape::first()
   {
     if (empty())
     {
@@ -287,7 +159,7 @@ namespace melnikov
     return *data_[0];
   }
 
-  const Shapes &CompositeShape::first() const
+  const Shape &CompositeShape::first() const
   {
     if (empty())
     {
@@ -297,7 +169,7 @@ namespace melnikov
     return *data_[0];
   }
 
-  Shapes &CompositeShape::last()
+  Shape &CompositeShape::last()
   {
     if (empty())
     {
@@ -307,7 +179,7 @@ namespace melnikov
     return *data_[size_ - 1];
   }
 
-  const Shapes &CompositeShape::last() const
+  const Shape &CompositeShape::last() const
   {
     if (empty())
     {

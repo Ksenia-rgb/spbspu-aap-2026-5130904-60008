@@ -1,23 +1,46 @@
-#include <cstdlib>
+
 #include <iostream>
+#include <iomanip>
+#include <cmath>
+#include <cstdlib>
 #include <stdexcept>
 #include <string>
-#include "../P5/base-types.hpp"
+#include <utility>
+#include <new>
+
+#include "../common/base-types.hpp"
+#include "../common/xquare.hpp"
+#include "../common/rectangle.hpp"
 #include "composite-shape.hpp"
 
 namespace melnikov
 {
-  constexpr double RECTANGLE_WIDTH = 4.0;
-  constexpr double RECTANGLE_HEIGHT = 2.0;
-  constexpr double XQUARE_SIDE = 3.2;
-  constexpr double TEN = 10.0;
+  const double RECTANGLE_WIDTH = 4.0;
+  const double RECTANGLE_HEIGHT = 2.0;
+  const double XQUARE_SIDE = 3.2;
+  const double TWO = 2.0;
 
-  const point_t XQUARE_POS = {0.0, 3.0};
   const point_t RECTANGLE_POS = {1.0, 1.0};
+  const point_t XQUARE_POS = {0.0, 3.0};
 
-  const std::string MEMORY_OVERFLOW = "Out of memory";
-  const std::string UNKNOWN_ERR = "Some error";
+  const std::string MEMORY_OVERFLOW = "Memory allocation error";
+  const std::string UNKNOWN_ERR = "Unknown error";
+  const std::string INVALID_INPUT = "Invalid input";
+  const std::string INVALID_SCALE_FACTOR = "Invalid scale factor";
 
+  const std::string INSERTION_TEST_ERR = "CompositeShape insertion test failed";
+  const std::string ACCESS_TEST_ERR = "CompositeShape access test failed";
+  const std::string COPY_CONSTRUCTOR_TEST_ERR = "CompositeShape copy constructor test failed";
+  const std::string COPY_ASSIGNMENT_TEST_ERR = "CompositeShape copy assignment test failed";
+  const std::string MOVE_CONSTRUCTOR_TEST_ERR = "CompositeShape move constructor test failed";
+  const std::string MOVE_ASSIGNMENT_TEST_ERR = "CompositeShape move assignment test failed";
+  const std::string REMOVAL_TEST_ERR = "CompositeShape removal test failed";
+  const std::string CLEAR_TEST_ERR = "CompositeShape clear test failed";
+
+  void scaleFromPoint(Shape &, point_t, double);
+  void printShape(const Shape &, std::size_t);
+  void printComposite(const CompositeShape &);
+  void checkCompositeShape();
   void solve();
 }
 
@@ -29,17 +52,22 @@ int main()
   }
   catch (const std::bad_alloc &)
   {
-    std::cerr << melnikov::MEMORY_OVERFLOW << "\n";
+    std::cerr << melnikov::MEMORY_OVERFLOW << '\n';
     return EXIT_FAILURE;
   }
   catch (const std::out_of_range &ex)
   {
-    std::cerr << ex.what() << "\n";
+    std::cerr << ex.what() << '\n';
+    return EXIT_FAILURE;
+  }
+  catch (const std::exception &ex)
+  {
+    std::cerr << ex.what() << '\n';
     return EXIT_FAILURE;
   }
   catch (...)
   {
-    std::cerr << melnikov::UNKNOWN_ERR << "\n";
+    std::cerr << melnikov::UNKNOWN_ERR << '\n';
     return EXIT_FAILURE;
   }
 
@@ -48,36 +76,210 @@ int main()
 
 namespace melnikov
 {
+  void scaleFromPoint(Shape &shape, point_t point, double factor)
+  {
+    const point_t center = shape.getFrameRect().pos;
+
+    shape.move(point.x - center.x, point.y - center.y);
+    shape.scale(factor);
+    shape.move(factor * (center.x - point.x), factor * (center.y - point.y));
+  }
+
+  void printShape(const Shape &shape, std::size_t index)
+  {
+    const rectangle_t frame = shape.getFrameRect();
+
+    std::cout << "Shape " << index << ":\n";
+    std::cout << "Area: " << shape.getArea() << '\n';
+    std::cout << "Frame rectangle:\n";
+    std::cout << "  Width: " << frame.width << '\n';
+    std::cout << "  Height: " << frame.height << '\n';
+    std::cout << "  Center: (" << frame.pos.x << ", " << frame.pos.y << ")\n";
+  }
+
+  void printComposite(const CompositeShape &shapes)
+  {
+    double totalArea = 0.0;
+
+    double left = 0.0;
+    double right = 0.0;
+    double top = 0.0;
+    double bottom = 0.0;
+
+    for (std::size_t i = 0; i < shapes.size(); ++i)
+    {
+      const Shape &shape = shapes.at(i);
+      const rectangle_t frame = shape.getFrameRect();
+
+      printShape(shape, i);
+      totalArea += shape.getArea();
+
+      const double shapeLeft = frame.pos.x - frame.width / TWO;
+      const double shapeRight = frame.pos.x + frame.width / TWO;
+      const double shapeTop = frame.pos.y + frame.height / TWO;
+      const double shapeBottom = frame.pos.y - frame.height / TWO;
+
+      if (i == 0)
+      {
+        left = shapeLeft;
+        right = shapeRight;
+        top = shapeTop;
+        bottom = shapeBottom;
+      }
+      else
+      {
+        if (shapeLeft < left)
+        {
+          left = shapeLeft;
+        }
+        if (shapeRight > right)
+        {
+          right = shapeRight;
+        }
+        if (shapeTop > top)
+        {
+          top = shapeTop;
+        }
+        if (shapeBottom < bottom)
+        {
+          bottom = shapeBottom;
+        }
+      }
+    }
+
+    std::cout << "Total area: " << totalArea << '\n';
+
+    if (!shapes.empty())
+    {
+      std::cout << "Overall frame rectangle:\n";
+      std::cout << "  Width: " << right - left << '\n';
+      std::cout << "  Height: " << top - bottom << '\n';
+      std::cout << "  Center: (" << (left + right) / TWO << ", " << (top + bottom) / TWO << ")\n";
+    }
+  }
+
+  void checkCompositeShape()
+  {
+    Rectangle rectangle(RECTANGLE_WIDTH, RECTANGLE_HEIGHT, RECTANGLE_POS);
+    Xquare xquare(XQUARE_SIDE, XQUARE_POS);
+
+    CompositeShape shapes;
+    shapes.append(rectangle);
+    shapes.preappend(xquare);
+    shapes.add(1, rectangle);
+
+    if (shapes.size() != 3 || shapes.empty())
+    {
+      throw std::logic_error(INSERTION_TEST_ERR);
+    }
+
+    if (&shapes.first() != &shapes.at(0) || &shapes.last() != &shapes.at(2) || &shapes.get(1) != &shapes.at(1))
+    {
+      throw std::logic_error(ACCESS_TEST_ERR);
+    }
+
+    CompositeShape copied(shapes);
+
+    if (copied.size() != shapes.size())
+    {
+      throw std::logic_error(COPY_CONSTRUCTOR_TEST_ERR);
+    }
+
+    for (std::size_t i = 0; i < shapes.size(); ++i)
+    {
+      if (&copied.at(i) == &shapes.at(i))
+      {
+        throw std::logic_error(COPY_CONSTRUCTOR_TEST_ERR);
+      }
+    }
+
+    CompositeShape assigned;
+    assigned = shapes;
+
+    if (assigned.size() != shapes.size())
+    {
+      throw std::logic_error(COPY_ASSIGNMENT_TEST_ERR);
+    }
+
+    for (std::size_t i = 0; i < shapes.size(); ++i)
+    {
+      if (&assigned.at(i) == &shapes.at(i))
+      {
+        throw std::logic_error(COPY_ASSIGNMENT_TEST_ERR);
+      }
+    }
+
+    CompositeShape moved(std::move(copied));
+
+    if (!copied.empty() || moved.size() != shapes.size())
+    {
+      throw std::logic_error(MOVE_CONSTRUCTOR_TEST_ERR);
+    }
+
+    CompositeShape moveAssigned;
+    moveAssigned = std::move(assigned);
+
+    if (!assigned.empty() || moveAssigned.size() != shapes.size())
+    {
+      throw std::logic_error(MOVE_ASSIGNMENT_TEST_ERR);
+    }
+
+    moved.remove(1);
+    moved.dropFirst();
+    moved.dropLast();
+
+    if (!moved.empty())
+    {
+      throw std::logic_error(REMOVAL_TEST_ERR);
+    }
+
+    moveAssigned.clear();
+
+    if (!moveAssigned.empty() || moveAssigned.size() != 0)
+    {
+      throw std::logic_error(CLEAR_TEST_ERR);
+    }
+  }
+
   void solve()
   {
-    const Rectangles rectangle(RECTANGLE_WIDTH, RECTANGLE_HEIGHT, RECTANGLE_POS);
-    const Xquares xquare(XQUARE_SIDE, XQUARE_POS);
+    checkCompositeShape();
 
-    CompositeShape composite;
+    Rectangle rectangle(RECTANGLE_WIDTH, RECTANGLE_HEIGHT, RECTANGLE_POS);
+    Xquare xquare(XQUARE_SIDE, XQUARE_POS);
 
-    composite.append(rectangle);
-    composite.preappend(xquare);
-    composite.add(1, rectangle);
+    CompositeShape shapes;
+    shapes.append(rectangle);
+    shapes.preappend(xquare);
+    shapes.add(1, rectangle);
 
-    std::cout << "Size: " << composite.size() << '\n';
-    std::cout << "First area: " << composite.first().getArea() << '\n';
-    std::cout << "Last area: " << composite.last().getArea() << '\n';
-    std::cout << "Element 1 area: " << composite.at(1).getArea() << '\n';
-    std::cout << "Element 0 area: " << composite.get(0).getArea() << '\n';
+    point_t point;
+    double factor = 0.0;
 
-    CompositeShape copied(composite);
-    CompositeShape assigned;
-    assigned = composite;
+    if (!(std::cin >> point.x >> point.y >> factor))
+    {
+      throw std::invalid_argument(INVALID_INPUT);
+    }
 
-    copied.at(0).move(TEN, TEN);
+    if (!std::isfinite(point.x) || !std::isfinite(point.y) || !std::isfinite(factor))
+    {
+      throw std::invalid_argument(INVALID_INPUT);
+    }
 
-    composite.remove(1);
-    composite.dropFirst();
-    composite.dropLast();
+    if (factor <= 0.0)
+    {
+      throw std::invalid_argument(INVALID_SCALE_FACTOR);
+    }
 
-    composite.clear();
+    std::cout << "Before scaling:\n";
+    printComposite(shapes);
 
-    std::cout << "Final size: " << composite.size() << '\n';
-    std::cout << "Is empty: " << composite.empty() << '\n';
+    for (std::size_t i = 0; i < shapes.size(); ++i)
+    {
+      scaleFromPoint(shapes.at(i), point, factor);
+    }
+
+    std::cout << "\nAfter scaling:\n";
+    printComposite(shapes);
   }
 }
