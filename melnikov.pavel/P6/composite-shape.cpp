@@ -6,8 +6,23 @@ namespace melnikov
 {
   const std::string IND_OUT_OF_RANGE = "Index out of range";
 
-  CompositeShape::CompositeShape() noexcept:
+  class Rectangle: public Shape
+  {
+    Shape *clone() const override
+    {
+      return new Rectangle(*this);
+    }
+  };
 
+  class Xquare: public Shape
+  {
+    Shape *clone() const override
+    {
+      return new Xquare(*this);
+    }
+  };
+
+  CompositeShape::CompositeShape() noexcept:
     data_(nullptr),
     size_(0)
   {}
@@ -17,8 +32,8 @@ namespace melnikov
     clear();
   }
 
-  CompositeShape::CompositeShape(const CompositeShape& old_shapes):
-    data_(old_shapes.size_ == 0 ? nullptr : new Shape*[old_shapes.size_]),
+  CompositeShape::CompositeShape(const CompositeShape &old_shapes):
+    data_(old_shapes.size_ == 0 ? nullptr : new Shape *[old_shapes.size_]),
     size_(0)
   {
     try
@@ -35,7 +50,7 @@ namespace melnikov
     }
   }
 
-  CompositeShape::CompositeShape(CompositeShape&& old_shapes) noexcept:
+  CompositeShape::CompositeShape(CompositeShape &&old_shapes) noexcept:
     data_(old_shapes.data_),
     size_(old_shapes.size_)
   {
@@ -43,13 +58,13 @@ namespace melnikov
     old_shapes.size_ = 0;
   }
 
-  CompositeShape& CompositeShape::operator=(const CompositeShape& old_shapes)
+  CompositeShape &CompositeShape::operator=(const CompositeShape &old_shapes)
   {
     if (this != &old_shapes)
     {
       CompositeShape new_shapes(old_shapes);
 
-      Shape** const saved_data = data_;
+      Shape **const saved_data = data_;
       data_ = new_shapes.data_;
       new_shapes.data_ = saved_data;
 
@@ -60,7 +75,7 @@ namespace melnikov
     return *this;
   }
 
-  CompositeShape& CompositeShape::operator=(CompositeShape&& old_shapes) noexcept
+  CompositeShape &CompositeShape::operator=(CompositeShape &&old_shapes) noexcept
   {
     if (this != &old_shapes)
     {
@@ -73,28 +88,28 @@ namespace melnikov
     return *this;
   }
 
-  void CompositeShape::append(const Shape& shape)
+  void CompositeShape::append(const Shape &shape)
   {
     add(size_, shape);
   }
 
-  void CompositeShape::preappend(const Shape& shape)
+  void CompositeShape::preappend(const Shape &shape)
   {
     add(0, shape);
   }
 
-  void CompositeShape::add(std::size_t index, const Shape& shape)
+  void CompositeShape::add(std::size_t index, const Shape &shape)
   {
     if (index > size_)
     {
       throw std::out_of_range(IND_OUT_OF_RANGE);
     }
 
-    Shape** new_shapes = nullptr;
+    Shape **new_shapes = nullptr;
 
     try
     {
-      new_shapes = new Shape*[size_ + 1];
+      new_shapes = new Shape *[size_ + 1];
 
       new_shapes[index] = shape.clone();
     }
@@ -119,7 +134,7 @@ namespace melnikov
     ++size_;
   }
 
-  Shape& CompositeShape::at(std::size_t index)
+  Shape &CompositeShape::at(std::size_t index)
   {
     if (index >= size_)
     {
@@ -129,7 +144,7 @@ namespace melnikov
     return *data_[index];
   }
 
-  const Shape& CompositeShape::at(std::size_t index) const
+  const Shape &CompositeShape::at(std::size_t index) const
   {
     if (index >= size_)
     {
@@ -139,17 +154,17 @@ namespace melnikov
     return *data_[index];
   }
 
-  Shape& CompositeShape::get(std::size_t index) noexcept
+  Shape &CompositeShape::get(std::size_t index) noexcept
   {
     return *data_[index];
   }
 
-  const Shape& CompositeShape::get(std::size_t index) const noexcept
+  const Shape &CompositeShape::get(std::size_t index) const noexcept
   {
     return *data_[index];
   }
 
-  Shape& CompositeShape::first()
+  Shape &CompositeShape::first()
   {
     if (empty())
     {
@@ -159,7 +174,7 @@ namespace melnikov
     return *data_[0];
   }
 
-  const Shape& CompositeShape::first() const
+  const Shape &CompositeShape::first() const
   {
     if (empty())
     {
@@ -169,7 +184,7 @@ namespace melnikov
     return *data_[0];
   }
 
-  Shape& CompositeShape::last()
+  Shape &CompositeShape::last()
   {
     if (empty())
     {
@@ -179,7 +194,7 @@ namespace melnikov
     return *data_[size_ - 1];
   }
 
-  const Shape& CompositeShape::last() const
+  const Shape &CompositeShape::last() const
   {
     if (empty())
     {

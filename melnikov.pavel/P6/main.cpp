@@ -2,9 +2,9 @@
 #include <iostream>
 #include <stdexcept>
 #include <string>
-#include "../common/base-types.hpp"
-#include "../common/rectangle.hpp"
-#include "../common/xquare.hpp"
+#include "../P5/base-types.hpp"
+#include "../P5/rectangle.hpp"
+#include "../P5/xquare.hpp"
 #include "composite-shape.hpp"
 
 namespace melnikov
