@@ -99,7 +99,7 @@ namespace melnikov
 
   void printComposite(const CompositeShape &shapes)
   {
-    double totalArea = 0.0;
+    double total_area = 0.0;
 
     double left = 0.0;
     double right = 0.0;
@@ -112,7 +112,7 @@ namespace melnikov
       const rectangle_t frame = shape.getFrameRect();
 
       printShape(shape, i);
-      totalArea += shape.getArea();
+      total_area += shape.getArea();
 
       const double shapeLeft = frame.pos.x - frame.width / TWO;
       const double shapeRight = frame.pos.x + frame.width / TWO;
@@ -147,7 +147,7 @@ namespace melnikov
       }
     }
 
-    std::cout << "Total area: " << totalArea << '\n';
+    std::cout << "Total area: " << total_area << '\n';
 
     if (!shapes.empty())
     {
@@ -160,8 +160,8 @@ namespace melnikov
 
   void checkCompositeShape()
   {
-    Rectangle rectangle(RECTANGLE_WIDTH, RECTANGLE_HEIGHT, RECTANGLE_POS);
-    Xquare xquare(XQUARE_SIDE, XQUARE_POS);
+    const Rectangle rectangle(RECTANGLE_WIDTH, RECTANGLE_HEIGHT, RECTANGLE_POS);
+    const Xquare xquare(XQUARE_SIDE, XQUARE_POS);
 
     CompositeShape shapes;
     shapes.append(rectangle);
@@ -216,10 +216,10 @@ namespace melnikov
       throw std::logic_error(MOVE_CONSTRUCTOR_TEST_ERR);
     }
 
-    CompositeShape moveAssigned;
-    moveAssigned = std::move(assigned);
+    CompositeShape move_assigned;
+    move_assigned = std::move(assigned);
 
-    if (!assigned.empty() || moveAssigned.size() != shapes.size())
+    if (!assigned.empty() || move_assigned.size() != shapes.size())
     {
       throw std::logic_error(MOVE_ASSIGNMENT_TEST_ERR);
     }
@@ -233,9 +233,9 @@ namespace melnikov
       throw std::logic_error(REMOVAL_TEST_ERR);
     }
 
-    moveAssigned.clear();
+    move_assigned.clear();
 
-    if (!moveAssigned.empty() || moveAssigned.size() != 0)
+    if (!move_assigned.empty() || move_assigned.size() != 0)
     {
       throw std::logic_error(CLEAR_TEST_ERR);
     }
@@ -245,13 +245,16 @@ namespace melnikov
   {
     checkCompositeShape();
 
-    Rectangle rectangle(RECTANGLE_WIDTH, RECTANGLE_HEIGHT, RECTANGLE_POS);
-    Xquare xquare(XQUARE_SIDE, XQUARE_POS);
+    const Rectangle rectangle(RECTANGLE_WIDTH, RECTANGLE_HEIGHT, RECTANGLE_POS);
+    const Xquare xquare(XQUARE_SIDE, XQUARE_POS);
 
     CompositeShape shapes;
     shapes.append(rectangle);
     shapes.preappend(xquare);
     shapes.add(1, rectangle);
+
+    std::cout << "Before scaling:\n";
+    printComposite(shapes);
 
     point_t point;
     double factor = 0.0;
@@ -271,9 +274,6 @@ namespace melnikov
       throw std::invalid_argument(INVALID_SCALE_FACTOR);
     }
 
-    std::cout << "Before scaling:\n";
-    printComposite(shapes);
-
     for (std::size_t i = 0; i < shapes.size(); ++i)
     {
       scaleFromPoint(shapes.at(i), point, factor);
@@ -282,4 +282,5 @@ namespace melnikov
     std::cout << "\nAfter scaling:\n";
     printComposite(shapes);
   }
+
 }
