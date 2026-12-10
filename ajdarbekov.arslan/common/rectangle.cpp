@@ -1,15 +1,16 @@
+#include <string>
 #include <stdexcept>
 #include <cmath>
 
 #include "rectangle.hpp"
 
+const std::string INVALID_WIDTH = "Invalid width of rectangle";
+const std::string INVALID_HEIGHT = "Invalid height of rectangle";
+const std::string INVALID_COORDINATES = "Invalid coordinates of rectangle";
+const std::string INVALID_PARAMETER = "Invalid parameter of scale";
+
 namespace ajdarbekov
 {
-  const char* const INVALID_WIDTH = "Invalid width of rectangle";
-  const char* const INVALID_HEIGHT = "Invalid height of rectangle";
-  const char* const INVALID_COORDINATES = "Invalid coordinates of rectangle";
-  const char* const INVALID_PARAMETER = "Invalid parameter of scale";
-
   Rectangle::Rectangle(double width, double height, point_t center):
     data_{width, height, center}
   {
@@ -67,5 +68,10 @@ namespace ajdarbekov
 
     data_.height *= k;
     data_.width *= k;
+  }
+
+  Shape* Rectangle::clone() const
+  {
+    return new Rectangle(*this);
   }
 }

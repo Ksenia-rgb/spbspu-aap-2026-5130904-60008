@@ -14,6 +14,7 @@ namespace ajdarbekov
     virtual void move(point_t) = 0;
     virtual void scale(double) = 0;
     virtual ~Shape() = default;
+    virtual Shape* clone() const = 0;
   };
 }
 
