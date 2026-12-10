@@ -3,8 +3,6 @@
 #include <stdexcept>
 #include <string>
 #include "../P5/base-types.hpp"
-#include "../P5/rectangle.hpp"
-#include "../P5/xquare.hpp"
 #include "composite-shape.hpp"
 
 namespace melnikov
@@ -52,8 +50,8 @@ namespace melnikov
 {
   void solve()
   {
-    const Rectangle rectangle(RECTANGLE_WIDTH, RECTANGLE_HEIGHT, RECTANGLE_POS);
-    const Xquare xquare(XQUARE_SIDE, XQUARE_POS);
+    const Rectangles rectangle(RECTANGLE_WIDTH, RECTANGLE_HEIGHT, RECTANGLE_POS);
+    const Xquares xquare(XQUARE_SIDE, XQUARE_POS);
 
     CompositeShape composite;
 
