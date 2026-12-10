@@ -1,12 +1,14 @@
-#ifndef ELLIPSE_HPP
-#define ELLIPSE_HPP
+#ifndef QUARE_HPP
+#define QUARE_HPP
 
 #include "shape.hpp"
 
-namespace bulgakov {
-  class Ellipse: public Shape {
+namespace bulgakov
+{
+  class Quare final : public Shape
+  {
   public:
-    Ellipse(double radiusX, double radiusY, point_t center);
+    Quare(double side, point_t center);
 
     double getArea() const override;
     rectangle_t getFrameRect() const override;
@@ -15,8 +17,7 @@ namespace bulgakov {
     void scale(double k) override;
 
   private:
-    double radiusX_;
-    double radiusY_;
+    double side_;
     point_t center_;
   };
 }

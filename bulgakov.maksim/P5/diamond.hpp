@@ -1,12 +1,14 @@
-#ifndef RECTANGLE_HPP
-#define RECTANGLE_HPP
+#ifndef DIAMOND_HPP
+#define DIAMOND_HPP
 
 #include "shape.hpp"
 
-namespace bulgakov {
-  class Rectangle: public Shape {
+namespace bulgakov
+{
+  class Diamond final : public Shape
+  {
   public:
-    Rectangle(double width, double height, point_t center);
+    Diamond(double horizontalDiagonal, double verticalDiagonal, point_t center);
 
     double getArea() const override;
     rectangle_t getFrameRect() const override;
@@ -15,7 +17,9 @@ namespace bulgakov {
     void scale(double k) override;
 
   private:
-    rectangle_t data_;
+    double horizontalDiagonal_;
+    double verticalDiagonal_;
+    point_t center_;
   };
 }
 
