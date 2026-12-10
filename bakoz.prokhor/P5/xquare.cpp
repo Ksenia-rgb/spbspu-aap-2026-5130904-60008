@@ -23,8 +23,8 @@ double bakoz::Xquare::getArea() const
 
 bakoz::rectangle_t bakoz::Xquare::getFrameRect() const
 {
-  constexpr double sqrt_two = 1.41421;
-  const double diagonal = side_ * sqrt_two;
+  constexpr double two = 2.0;
+  const double diagonal = side_ * std::sqrt(two);
   return rectangle_t{diagonal, diagonal, center_};
 }
 
