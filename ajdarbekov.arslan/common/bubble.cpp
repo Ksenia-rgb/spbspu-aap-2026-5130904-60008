@@ -73,4 +73,9 @@ namespace ajdarbekov
     data_.center_of_circle.y = data_.pos.y + (data_.center_of_circle.y - data_.pos.y) * k;
     data_.radius *= k;
   }
+
+  Shape* Bubble::clone() const
+  {
+    return new Bubble(*this);
+  }
 }

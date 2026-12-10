@@ -4,9 +4,9 @@
 #include <cmath>
 #include <iomanip>
 
-#include "rectangle.hpp"
-#include "circle.hpp"
-#include "bubble.hpp"
+#include "../common/rectangle.hpp"
+#include "../common/circle.hpp"
+#include "../common/bubble.hpp"
 
 namespace ajdarbekov
 {
