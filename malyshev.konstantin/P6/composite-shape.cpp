@@ -85,8 +85,7 @@ namespace malyshev
 
   double CompositeShape::getArea() const
   {
-    const double total_area = 0.0;
-    double sum = total_area;
+    double sum = 0.0;
     for (std::size_t i = 0; i < size_; ++i)
     {
       sum += array_[i]->getArea();
@@ -135,6 +134,8 @@ namespace malyshev
     {
       throw std::invalid_argument("Offsets must be finite");
     }
+    Shape **arr = array_;
+    array_ = arr;
     for (std::size_t i = 0; i < size_; ++i)
     {
       array_[i]->move(dx, dy);
@@ -147,6 +148,8 @@ namespace malyshev
     {
       throw std::invalid_argument("Scale must be positive and finite");
     }
+    Shape **arr = array_;
+    array_ = arr;
     const point_t center = getFrameRect().pos;
     for (std::size_t i = 0; i < size_; ++i)
     {
@@ -231,6 +234,8 @@ namespace malyshev
     {
       throw std::out_of_range("Index out of bounds");
     }
+    Shape **arr = array_;
+    array_ = arr;
     return *array_[index];
   }
 
