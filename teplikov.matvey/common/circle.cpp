@@ -56,3 +56,8 @@ void teplikov::Circle::scale(double factor)
   }
   radius_ = radius;
 }
+
+std::unique_ptr< teplikov::Shape > teplikov::Circle::clone() const
+{
+  return std::unique_ptr< Shape >(new Circle(*this));
+}
