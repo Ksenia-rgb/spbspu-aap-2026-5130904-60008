@@ -55,3 +55,8 @@ void teplikov::Rectangle::scale(double factor)
   rect_.width = width;
   rect_.height = height;
 }
+
+std::unique_ptr< teplikov::Shape > teplikov::Rectangle::clone() const
+{
+  return std::unique_ptr< Shape >(new Rectangle(*this));
+}
