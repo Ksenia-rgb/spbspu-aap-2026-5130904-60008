@@ -100,7 +100,7 @@ int main()
     }
     malyshev::printTotalFrame(composite);
 
-    composite.clear();
+    composite.remove(0);
   }
   catch (const std::invalid_argument &ex)
   {
