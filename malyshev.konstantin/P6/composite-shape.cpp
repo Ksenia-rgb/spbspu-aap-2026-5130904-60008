@@ -49,7 +49,7 @@ namespace malyshev
     if (this != &other)
     {
       CompositeShape temp(other);
-      
+
       Shape **swap_array = array_;
       array_ = temp.array_;
       temp.array_ = swap_array;
