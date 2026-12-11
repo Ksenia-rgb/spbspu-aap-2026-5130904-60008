@@ -12,8 +12,8 @@ namespace malyshev
     size_(0)
   {}
 
-  CompositeShape::CompositeShape(const CompositeShape &other):
-    array_(other.size_ == 0 ? nullptr : new Shape *[other.size_]),
+  CompositeShape::CompositeShape(const CompositeShape& other):
+    array_(other.size_ == 0 ? nullptr : new Shape*[other.size_]),
     size_(0)
   {
     try
@@ -30,7 +30,7 @@ namespace malyshev
     }
   }
 
-  CompositeShape::CompositeShape(CompositeShape &&other) noexcept:
+  CompositeShape::CompositeShape(CompositeShape&& other) noexcept:
     array_(other.array_),
     size_(other.size_)
   {
@@ -43,13 +43,13 @@ namespace malyshev
     clear();
   }
 
-  CompositeShape &CompositeShape::operator=(const CompositeShape &other)
+  CompositeShape& CompositeShape::operator=(const CompositeShape& other)
   {
     if (this != &other)
     {
       CompositeShape temp(other);
 
-      Shape **const swap_array = array_;
+      Shape** const swap_array = array_;
       array_ = temp.array_;
       temp.array_ = swap_array;
 
@@ -60,7 +60,7 @@ namespace malyshev
     return *this;
   }
 
-  CompositeShape &CompositeShape::operator=(CompositeShape &&other) noexcept
+  CompositeShape& CompositeShape::operator=(CompositeShape&& other) noexcept
   {
     if (this != &other)
     {
@@ -103,7 +103,7 @@ namespace malyshev
       min_x = std::min(min_x, r.pos.x - r.width / divisor_two);
       max_x = std::max(max_x, r.pos.x + r.width / divisor_two);
       min_y = std::min(min_y, r.pos.y - r.height / divisor_two);
-      max_y = std::max(max_y, r.height / divisor_two + r.pos.y);
+      max_y = std::max(max_y, r.pos.y + r.height / divisor_two);
     }
 
     return {max_x - min_x, max_y - min_y, {(min_x + max_x) / divisor_two, (min_y + max_y) / divisor_two}};
@@ -146,22 +146,22 @@ namespace malyshev
     }
   }
 
-  Shape *CompositeShape::clone() const
+  Shape* CompositeShape::clone() const
   {
     return new CompositeShape(*this);
   }
 
-  void CompositeShape::preappend(const Shape *shape)
+  void CompositeShape::preappend(const Shape* shape)
   {
     add(0, shape);
   }
 
-  void CompositeShape::append(const Shape *shape)
+  void CompositeShape::append(const Shape* shape)
   {
     add(size_, shape);
   }
 
-  void CompositeShape::add(std::size_t index, const Shape *shape)
+  void CompositeShape::add(std::size_t index, const Shape* shape)
   {
     if (!shape)
     {
@@ -172,10 +172,10 @@ namespace malyshev
       throw std::out_of_range("Index out of bounds");
     }
 
-    Shape **new_array = nullptr;
+    Shape** new_array = nullptr;
     try
     {
-      new_array = new Shape *[size_ + 1];
+      new_array = new Shape*[size_ + 1];
       new_array[index] = shape->clone();
     }
     catch (...)
@@ -198,7 +198,7 @@ namespace malyshev
     ++size_;
   }
 
-  Shape &CompositeShape::last()
+  Shape& CompositeShape::last()
   {
     if (empty())
     {
@@ -207,7 +207,7 @@ namespace malyshev
     return at(size_ - 1);
   }
 
-  const Shape &CompositeShape::last() const
+  const Shape& CompositeShape::last() const
   {
     if (empty())
     {
@@ -216,7 +216,7 @@ namespace malyshev
     return at(size_ - 1);
   }
 
-  Shape &CompositeShape::first()
+  Shape& CompositeShape::first()
   {
     if (empty())
     {
@@ -225,7 +225,7 @@ namespace malyshev
     return at(0);
   }
 
-  const Shape &CompositeShape::first() const
+  const Shape& CompositeShape::first() const
   {
     if (empty())
     {
@@ -234,7 +234,7 @@ namespace malyshev
     return at(0);
   }
 
-  Shape &CompositeShape::at(std::size_t index)
+  Shape& CompositeShape::at(std::size_t index)
   {
     if (index >= size_)
     {
@@ -243,7 +243,7 @@ namespace malyshev
     return *array_[index];
   }
 
-  const Shape &CompositeShape::at(std::size_t index) const
+  const Shape& CompositeShape::at(std::size_t index) const
   {
     if (index >= size_)
     {
@@ -252,12 +252,12 @@ namespace malyshev
     return *array_[index];
   }
 
-  Shape &CompositeShape::get(std::size_t index)
+  Shape& CompositeShape::get(std::size_t index)
   {
     return *array_[index];
   }
 
-  const Shape &CompositeShape::get(std::size_t index) const
+  const Shape& CompositeShape::get(std::size_t index) const
   {
     return *array_[index];
   }
@@ -270,11 +270,11 @@ namespace malyshev
     }
 
     delete array_[index];
-    Shape **new_array = nullptr;
+    Shape** new_array = nullptr;
 
     if (size_ > 1)
     {
-      new_array = new Shape *[size_ - 1];
+      new_array = new Shape*[size_ - 1];
       for (std::size_t i = 0; i < index; ++i)
       {
         new_array[i] = array_[i];
@@ -315,7 +315,7 @@ namespace malyshev
       delete array_[i];
     }
     delete[] array_;
-    array_ = nullptr;
+    array = nullptr;
     size_ = 0;
   }
 

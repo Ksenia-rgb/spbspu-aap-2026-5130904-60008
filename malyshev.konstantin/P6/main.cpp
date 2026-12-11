@@ -5,9 +5,9 @@
 #include <iostream>
 #include <stdexcept>
 #include <string>
-#include <base-types.hpp>
-#include <rectangle.hpp>
-#include <xquare.hpp>
+#include "../common/base-types.hpp"
+#include "../common/rectangle.hpp"
+#include "../common/xquare.hpp"
 #include "composite-shape.hpp"
 
 namespace malyshev
@@ -22,8 +22,8 @@ namespace malyshev
   constexpr double xquare_x = 4.0;
   constexpr double xquare_y = 3.0;
 
-  void printFrame(const Shape &shape);
-  void printTotalFrame(const CompositeShape &composite);
+  void printFrame(const Shape& shape);
+  void printTotalFrame(const CompositeShape& composite);
 }
 
 int main()
@@ -73,15 +73,10 @@ int main()
 
     if (k != 1.0)
     {
-      for (std::size_t i = 0; i < composite.size(); ++i)
-      {
-        const malyshev::point_t old_center = composite.at(i).getFrameRect().pos;
-        const double new_x = x + k * (old_center.x - x);
-        const double new_y = y + k * (old_center.y - y);
-
-        composite.at(i).move({new_x, new_y});
-        composite.at(i).scale(k);
-      }
+      const malyshev::point_t old_center = composite.getFrameRect().pos;
+      composite.move({x, y});
+      composite.scale(k);
+      composite.move(k * (old_center.x - x), k * (old_center.y - y));
     }
 
     std::cout << "After scaling:\n";
@@ -102,7 +97,7 @@ int main()
 
     composite.remove(0);
   }
-  catch (const std::invalid_argument &ex)
+  catch (const std::invalid_argument& ex)
   {
     std::cerr << ex.what() << "\n";
     return EXIT_FAILURE;
@@ -111,18 +106,18 @@ int main()
   return EXIT_SUCCESS;
 }
 
-void malyshev::printFrame(const Shape &shape)
+void malyshev::printFrame(const Shape& shape)
 {
-  const rectangle_t frame = shape.getFrameRect();
+  const malyshev::rectangle_t frame = shape.getFrameRect();
   std::cout << "width = " << frame.width;
   std::cout << ", height = " << frame.height;
   std::cout << ", pos_x = " << frame.pos.x;
   std::cout << ", pos_y = " << frame.pos.y << ".\n";
 }
 
-void malyshev::printTotalFrame(const CompositeShape &composite)
+void malyshev::printTotalFrame(const malyshev::CompositeShape& composite)
 {
-  const rectangle_t frame = composite.getFrameRect();
+  const malyshev::rectangle_t frame = composite.getFrameRect();
   std::cout << "\tTotal frame: width = " << frame.width;
   std::cout << ", height = " << frame.height;
   std::cout << ", pos_x = " << frame.pos.x;
