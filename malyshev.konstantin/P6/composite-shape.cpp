@@ -48,10 +48,19 @@ namespace malyshev
   {
     if (this != &other)
     {
-      const CompositeShape temp(other);
-      std::swap(array_, temp.array_);
-      std::swap(size_, temp.size_);
-      std::swap(capacity_, temp.capacity_);
+      CompositeShape temp(other);
+      
+      Shape **swap_array = array_;
+      array_ = temp.array_;
+      temp.array_ = swap_array;
+
+      const std::size_t swap_size = size_;
+      size_ = temp.size_;
+      temp.size_ = swap_size;
+
+      const std::size_t swap_capacity = capacity_;
+      capacity_ = temp.capacity_;
+      temp.capacity_ = swap_capacity;
     }
     return *this;
   }
@@ -119,7 +128,7 @@ namespace malyshev
     move(position.x - center.x, position.y - center.y);
   }
 
-  void CompositeShape::move(double dx, double dy)
+  void CompositeShape::move(double dx, double dy) // NOLINT(readability-make-member-function-const)
   {
     if (!std::isfinite(dx) || !std::isfinite(dy))
     {
@@ -131,7 +140,7 @@ namespace malyshev
     }
   }
 
-  void CompositeShape::scale(double k)
+  void CompositeShape::scale(double k) // NOLINT(readability-make-member-function-const)
   {
     if (!std::isfinite(k) || k <= 0.0)
     {
@@ -215,7 +224,7 @@ namespace malyshev
     return at(0);
   }
 
-  Shape &CompositeShape::at(std::size_t index)
+  Shape &CompositeShape::at(std::size_t index) // NOLINT(readability-make-member-function-const)
   {
     if (index >= size_)
     {
