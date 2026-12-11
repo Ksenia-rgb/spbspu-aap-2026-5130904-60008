@@ -1,20 +1,18 @@
+#include <cctype>
 #include <cmath>
 #include <cstddef>
 #include <cstdlib>
-#include <cctype>
 #include <iostream>
 #include <stdexcept>
 #include <string>
-#include <common/base-types.hpp>
-#include <common/rectangle.hpp>
-#include <common/xquare.hpp>
+#include <base-types.hpp>
+#include <rectangle.hpp>
+#include <xquare.hpp>
 #include "composite-shape.hpp"
 
 namespace malyshev
 {
   const std::string inv_inp = "Invalid input";
-  constexpr double two = 2.0;
-
   constexpr double rect_w = 2.5;
   constexpr double rect_h = 1.0;
   constexpr double rect_x = 1.0;

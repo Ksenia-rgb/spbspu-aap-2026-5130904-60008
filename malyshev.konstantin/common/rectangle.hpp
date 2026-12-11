@@ -1,7 +1,7 @@
 #ifndef RECTANGLE_HPP
 #define RECTANGLE_HPP
 
-#include <common/shape.hpp>
+#include <shape.hpp>
 
 namespace malyshev
 {

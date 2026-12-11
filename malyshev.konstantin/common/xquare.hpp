@@ -1,7 +1,7 @@
 #ifndef XQUARE_HPP
 #define XQUARE_HPP
 
-#include <common/shape.hpp>
+#include <shape.hpp>
 
 namespace malyshev
 {

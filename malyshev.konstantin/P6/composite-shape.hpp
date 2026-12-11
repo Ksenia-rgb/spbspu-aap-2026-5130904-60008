@@ -1,12 +1,12 @@
 #ifndef COMPOSITE_SHAPE_HPP
 #define COMPOSITE_SHAPE_HPP
 
-#include <common/shape.hpp>
+#include <shape.hpp>
 #include <cstddef>
 
 namespace malyshev
 {
-  class CompositeShape : public Shape
+  class CompositeShape: public Shape
   {
   public:
     CompositeShape() noexcept;
