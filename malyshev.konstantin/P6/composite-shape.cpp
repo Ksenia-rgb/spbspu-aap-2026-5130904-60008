@@ -1,15 +1,22 @@
 #include "composite-shape.hpp"
-#include <stdexcept>
-#include <cmath>
 #include <algorithm>
+#include <cmath>
+#include <stdexcept>
 
 namespace malyshev
 {
-  CompositeShape::CompositeShape() noexcept :
-    array_(nullptr), size_(0), capacity_(0) {}
+  constexpr double divisor_two = 2.0;
 
-  CompositeShape::CompositeShape(const CompositeShape &other) :
-    array_(nullptr), size_(other.size_), capacity_(other.capacity_)
+  CompositeShape::CompositeShape() noexcept:
+    array_(nullptr),
+    size_(0),
+    capacity_(0)
+  {}
+
+  CompositeShape::CompositeShape(const CompositeShape &other):
+    array_(nullptr),
+    size_(other.size_),
+    capacity_(other.capacity_)
   {
     if (capacity_ > 0)
     {
@@ -21,8 +28,10 @@ namespace malyshev
     }
   }
 
-  CompositeShape::CompositeShape(CompositeShape &&other) noexcept :
-    array_(other.array_), size_(other.size_), capacity_(other.capacity_)
+  CompositeShape::CompositeShape(CompositeShape &&other) noexcept:
+    array_(other.array_),
+    size_(other.size_),
+    capacity_(other.capacity_)
   {
     other.array_ = nullptr;
     other.size_ = 0;
@@ -39,7 +48,7 @@ namespace malyshev
   {
     if (this != &other)
     {
-      CompositeShape temp(other);
+      const CompositeShape temp(other);
       std::swap(array_, temp.array_);
       std::swap(size_, temp.size_);
       std::swap(capacity_, temp.capacity_);
@@ -82,22 +91,22 @@ namespace malyshev
       return {0.0, 0.0, {0.0, 0.0}};
     }
 
-    rectangle_t first_rect = array_[0]->getFrameRect();
-    double min_x = first_rect.pos.x - first_rect.width / 2.0;
-    double max_x = first_rect.pos.x + first_rect.width / 2.0;
-    double min_y = first_rect.pos.y - first_rect.height / 2.0;
-    double max_y = first_rect.pos.y + first_rect.height / 2.0;
+    const rectangle_t first_rect = array_[0]->getFrameRect();
+    double min_x = first_rect.pos.x - first_rect.width / divisor_two;
+    double max_x = first_rect.pos.x + first_rect.width / divisor_two;
+    double min_y = first_rect.pos.y - first_rect.height / divisor_two;
+    double max_y = first_rect.pos.y + first_rect.height / divisor_two;
 
     for (std::size_t i = 1; i < size_; ++i)
     {
-      rectangle_t r = array_[i]->getFrameRect();
-      min_x = std::min(min_x, r.pos.x - r.width / 2.0);
-      max_x = std::max(max_x, r.pos.x + r.width / 2.0);
-      min_y = std::min(min_y, r.pos.y - r.height / 2.0);
-      max_y = std::max(max_y, r.pos.y + r.height / 2.0);
+      const rectangle_t r = array_[i]->getFrameRect();
+      min_x = std::min(min_x, r.pos.x - r.width / divisor_two);
+      max_x = std::max(max_x, r.pos.x + r.width / divisor_two);
+      min_y = std::min(min_y, r.pos.y - r.height / divisor_two);
+      max_y = std::max(max_y, r.pos.y + r.height / divisor_two);
     }
 
-    return {max_x - min_x, max_y - min_y, {(min_x + max_x) / 2.0, (min_y + max_y) / 2.0}};
+    return {max_x - min_x, max_y - min_y, {(min_x + max_x) / divisor_two, (min_y + max_y) / divisor_two}};
   }
 
   void CompositeShape::move(point_t position)
@@ -106,7 +115,7 @@ namespace malyshev
     {
       throw std::invalid_argument("Coordinates must be finite");
     }
-    point_t center = getFrameRect().pos;
+    const point_t center = getFrameRect().pos;
     move(position.x - center.x, position.y - center.y);
   }
 
@@ -128,10 +137,10 @@ namespace malyshev
     {
       throw std::invalid_argument("Scale must be positive and finite");
     }
-    point_t center = getFrameRect().pos;
+    const point_t center = getFrameRect().pos;
     for (std::size_t i = 0; i < size_; ++i)
     {
-      point_t shape_center = array_[i]->getFrameRect().pos;
+      const point_t shape_center = array_[i]->getFrameRect().pos;
       array_[i]->move((shape_center.x - center.x) * (k - 1.0), (shape_center.y - center.y) * (k - 1.0));
       array_[i]->scale(k);
     }
@@ -146,7 +155,9 @@ namespace malyshev
   {
     if (size_ >= capacity_)
     {
-      reserve(capacity_ == 0 ? 4 : capacity_ * 2);
+      constexpr std::size_t initial_cap = 4;
+      constexpr std::size_t cap_multiplier = 2;
+      reserve(capacity_ == 0 ? initial_cap : capacity_ * cap_multiplier);
     }
   }
 
@@ -184,10 +195,25 @@ namespace malyshev
     size_++;
   }
 
-  Shape &CompositeShape::last() { return at(size_ - 1); }
-  const Shape &CompositeShape::last() const { return at(size_ - 1); }
-  Shape &CompositeShape::first() { return at(0); }
-  const Shape &CompositeShape::first() const { return at(0); }
+  Shape &CompositeShape::last()
+  {
+    return at(size_ - 1);
+  }
+
+  const Shape &CompositeShape::last() const
+  {
+    return at(size_ - 1);
+  }
+
+  Shape &CompositeShape::first()
+  {
+    return at(0);
+  }
+
+  const Shape &CompositeShape::first() const
+  {
+    return at(0);
+  }
 
   Shape &CompositeShape::at(std::size_t index)
   {
@@ -207,8 +233,15 @@ namespace malyshev
     return *array_[index];
   }
 
-  Shape &CompositeShape::get(std::size_t index) { return *array_[index]; }
-  const Shape &CompositeShape::get(std::size_t index) const { return *array_[index]; }
+  Shape &CompositeShape::get(std::size_t index)
+  {
+    return *array_[index];
+  }
+
+  const Shape &CompositeShape::get(std::size_t index) const
+  {
+    return *array_[index];
+  }
 
   void CompositeShape::remove(std::size_t index)
   {
@@ -249,8 +282,15 @@ namespace malyshev
     size_ = 0;
   }
 
-  std::size_t CompositeShape::size() const noexcept { return size_; }
-  bool CompositeShape::empty() const noexcept { return size_ == 0; }
+  std::size_t CompositeShape::size() const noexcept
+  {
+    return size_;
+  }
+
+  bool CompositeShape::empty() const noexcept
+  {
+    return size_ == 0;
+  }
 
   void CompositeShape::reserve(std::size_t new_capacity)
   {
@@ -291,5 +331,9 @@ namespace malyshev
     capacity_ = size_;
   }
 
-  std::size_t CompositeShape::capacity() const noexcept { return capacity_; }
+  std::size_t CompositeShape::capacity() const noexcept
+  {
+    return capacity_;
+  }
 }
+
