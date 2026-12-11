@@ -3,9 +3,9 @@
 #include <iostream>
 #include <stdexcept>
 
-#include <bubble.hpp>
-#include <circle.hpp>
-#include <rectangle.hpp>
+#include "../common/bubble.hpp"
+#include "../common/circle.hpp"
+#include "../common/rectangle.hpp"
 
 #include "composite-shape.hpp"
 
@@ -22,9 +22,9 @@ int main()
     const double two = 2.0;
     const double three = 3.0;
     const double four = 4.0;
-    teplikov::Rectangle rectangle({four, two, {1.0, two}});
-    teplikov::Circle circle({-two, 1.0}, two);
-    teplikov::Bubble bubble({four, -1.0}, three, {three, -1.0});
+    const teplikov::Rectangle rectangle({four, two, {1.0, two}});
+    const teplikov::Circle circle({-two, 1.0}, two);
+    const teplikov::Bubble bubble({four, -1.0}, three, {three, -1.0});
 
     teplikov::CompositeShape inner;
     inner.append(circle);

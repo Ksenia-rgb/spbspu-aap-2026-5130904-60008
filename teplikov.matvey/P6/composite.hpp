@@ -6,7 +6,7 @@
 #include <utility>
 #include <vector>
 
-#include <shape.hpp>
+#include "../common/shape.hpp"
 
 namespace teplikov
 {
@@ -87,7 +87,6 @@ namespace teplikov
     const Shape& first() const;
     Shape& last();
     const Shape& last() const;
-    // Removal throws std::out_of_range for an invalid index or an empty composite.
     void remove(std::size_t);
     void dropFirst();
     void dropLast();
