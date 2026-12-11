@@ -1,12 +1,13 @@
-#ifndef BUBBLE_HPP
-#define BUBBLE_HPP
+#ifndef RECTANGLE_HPP
+#define RECTANGLE_HPP
 
-#include "shape.hpp"
+#include <shape.hpp>
 
 namespace kiriukhin {
-  class Bubble: public Shape {
+  class Rectangle: public Shape {
   public:
-    Bubble(point_t pos, point_t circle, double radius);
+    Rectangle(point_t pos, double width, double height);
+    std::unique_ptr< Shape > clone() const override;
     double getArea() const override;
     rectangle_t getFrameRect() const override;
     void move(point_t p) override;
@@ -15,8 +16,8 @@ namespace kiriukhin {
 
   private:
     point_t pos_;
-    point_t circle_;
-    double radius_;
+    double width_;
+    double height_;
   };
 }
 
