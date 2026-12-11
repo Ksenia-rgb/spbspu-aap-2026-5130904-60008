@@ -1,13 +1,13 @@
-#include <cctype>
+#include <ctype.h>
 #include <cmath>
 #include <cstddef>
 #include <cstdlib>
 #include <iostream>
 #include <stdexcept>
 #include <string>
-#include <base-types.hpp>
-#include <rectangle.hpp>
-#include <xquare.hpp>
+#include "base-types.hpp"
+#include "rectangle.hpp"
+#include "xquare.hpp"
 #include "composite-shape.hpp"
 
 namespace malyshev
@@ -84,21 +84,24 @@ int main()
       }
     }
 
+    // Создаем константную ссылку, так как объект composite далее не изменяется
+    const malyshev::CompositeShape &const_composite = composite;
+
     std::cout << "After scaling:\n";
     double total_area_after = 0.0;
-    for (std::size_t i = 0; i < composite.size(); ++i)
+    for (std::size_t i = 0; i < const_composite.size(); ++i)
     {
-      std::cout << "\t" << i + 1 << " area = " << composite.at(i).getArea() << ".\n";
-      total_area_after += composite.at(i).getArea();
+      std::cout << "\t" << i + 1 << " area = " << const_composite.at(i).getArea() << ".\n";
+      total_area_after += const_composite.at(i).getArea();
     }
     std::cout << "\tTotal area = " << total_area_after << ".\n\n";
 
-    for (std::size_t i = 0; i < composite.size(); ++i)
+    for (std::size_t i = 0; i < const_composite.size(); ++i)
     {
       std::cout << "\t" << i + 1 << " frame: ";
-      malyshev::printFrame(composite.at(i));
+      malyshev::printFrame(const_composite.at(i));
     }
-    malyshev::printTotalFrame(composite);
+    malyshev::printTotalFrame(const_composite);
   }
   catch (const std::invalid_argument &ex)
   {
