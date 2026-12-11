@@ -5,6 +5,15 @@
 #include <stdexcept>
 
 namespace {
+  constexpr kiriukhin::point_t rectPos{2.0, 3.0};
+  constexpr double rectWidth = 4.0;
+  constexpr double rectHeight = 6.0;
+  constexpr kiriukhin::point_t circlePos{-3.0, 1.0};
+  constexpr double circleRadius = 2.5;
+  constexpr kiriukhin::point_t bubblePos{5.0, -2.0};
+  constexpr kiriukhin::point_t bubbleCircle{5.5, -1.5};
+  constexpr double bubbleRadius = 3.0;
+
   void printFrame(const kiriukhin::rectangle_t frame)
   {
     std::cout << "center (" << frame.pos.x << ", " << frame.pos.y << "), ";
@@ -13,6 +22,12 @@ namespace {
 }
 
 namespace kiriukhin {
+  DemoShapes::DemoShapes():
+    rectangle(rectPos, rectWidth, rectHeight),
+    circle(circlePos, circleRadius),
+    bubble(bubblePos, bubbleCircle, bubbleRadius)
+  {}
+
   ScaleInput readScale()
   {
     std::cout << "Enter x, y of the scaling point and the scaling factor:\n";

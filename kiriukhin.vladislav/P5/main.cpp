@@ -28,7 +28,7 @@ int main()
     const std::size_t count = sizeof(shapes) / sizeof(shapes[0]);
     printInfo(shapes, count);
     const kiriukhin::ScaleInput input = kiriukhin::readScale();
-    for (kiriukhin::Shape * shape : shapes) {
+    for (kiriukhin::Shape * const shape : shapes) {
       kiriukhin::scaleAbout(*shape, input.center, input.factor);
     }
     printInfo(shapes, count);
