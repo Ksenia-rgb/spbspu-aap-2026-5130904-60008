@@ -14,7 +14,7 @@ namespace malyshev
     void move(point_t position) override;
     void move(double dx, double dy) override;
     void scale(double k) override;
-    Shape *clone() const override;
+    Shape* clone() const override;
 
   private:
     double side_;

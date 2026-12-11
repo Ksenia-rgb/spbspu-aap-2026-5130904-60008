@@ -60,7 +60,7 @@ namespace malyshev
     data_.height = new_height;
   }
 
-  Shape *Rectangle::clone() const
+  Shape* Rectangle::clone() const
   {
     return new Rectangle(*this);
   }

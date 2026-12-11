@@ -61,7 +61,7 @@ namespace malyshev
     side_ = new_side;
   }
 
-  Shape *Xquare::clone() const
+  Shape* Xquare::clone() const
   {
     return new Xquare(*this);
   }

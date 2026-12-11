@@ -315,7 +315,7 @@ namespace malyshev
       delete array_[i];
     }
     delete[] array_;
-    array = nullptr;
+    array_ = nullptr;
     size_ = 0;
   }
 
