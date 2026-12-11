@@ -1,7 +1,7 @@
 #ifndef SHAPE_HPP
 #define SHAPE_HPP
 
-#include "base-types.hpp"
+#include <common/base-types.hpp>
 
 namespace malyshev
 {
@@ -14,6 +14,7 @@ namespace malyshev
     virtual void move(point_t position) = 0;
     virtual void move(double dx, double dy) = 0;
     virtual void scale(double k) = 0;
+    virtual Shape *clone() const = 0;
   };
 }
 

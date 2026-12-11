@@ -1,4 +1,4 @@
-#include "rectangle.hpp"
+#include <common/rectangle.hpp>
 #include <cmath>
 #include <stdexcept>
 
@@ -58,6 +58,11 @@ namespace malyshev
 
     data_.width = new_width;
     data_.height = new_height;
+  }
+
+  Shape *Rectangle::clone() const
+  {
+    return new Rectangle(*this);
   }
 }
 

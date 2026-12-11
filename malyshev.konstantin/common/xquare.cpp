@@ -1,4 +1,4 @@
-#include "xquare.hpp"
+#include <common/xquare.hpp>
 #include <cmath>
 #include <stdexcept>
 
@@ -59,6 +59,11 @@ namespace malyshev
     }
 
     side_ = new_side;
+  }
+
+  Shape *Xquare::clone() const
+  {
+    return new Xquare(*this);
   }
 }
 
