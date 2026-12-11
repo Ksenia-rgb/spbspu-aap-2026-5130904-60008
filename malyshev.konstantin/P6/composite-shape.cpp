@@ -85,12 +85,13 @@ namespace malyshev
 
   double CompositeShape::getArea() const
   {
-    double total_area = 0.0;
+    const double total_area = 0.0;
+    double sum = total_area;
     for (std::size_t i = 0; i < size_; ++i)
     {
-      total_area += array_[i]->getArea();
+      sum += array_[i]->getArea();
     }
-    return total_area;
+    return sum;
   }
 
   rectangle_t CompositeShape::getFrameRect() const
@@ -128,7 +129,7 @@ namespace malyshev
     move(position.x - center.x, position.y - center.y);
   }
 
-  void CompositeShape::move(double dx, double dy) // NOLINT(readability-make-member-function-const)
+  void CompositeShape::move(double dx, double dy)
   {
     if (!std::isfinite(dx) || !std::isfinite(dy))
     {
@@ -140,7 +141,7 @@ namespace malyshev
     }
   }
 
-  void CompositeShape::scale(double k) // NOLINT(readability-make-member-function-const)
+  void CompositeShape::scale(double k)
   {
     if (!std::isfinite(k) || k <= 0.0)
     {
@@ -224,7 +225,7 @@ namespace malyshev
     return at(0);
   }
 
-  Shape &CompositeShape::at(std::size_t index) // NOLINT(readability-make-member-function-const)
+  Shape &CompositeShape::at(std::size_t index)
   {
     if (index >= size_)
     {
