@@ -85,11 +85,12 @@ namespace malyshev
 
   double CompositeShape::getArea() const
   {
-    double total_sum = 0.0;
+    double sum = 0.0;
     for (std::size_t i = 0; i < size_; ++i)
     {
-      total_sum += array_[i]->getArea();
+      sum += array_[i]->getArea();
     }
+    const double total_sum = sum;
     return total_sum;
   }
 
@@ -112,7 +113,7 @@ namespace malyshev
       min_x = std::min(min_x, r.pos.x - r.width / divisor_two);
       max_x = std::max(max_x, r.pos.x + r.width / divisor_two);
       min_y = std::min(min_y, r.pos.y - r.height / divisor_two);
-      max_y = std::max(max_y, r.pos.y + r.height / divisor_two);
+      max_y = std::max(max_y, r.height / divisor_two + r.pos.y);
     }
 
     return {max_x - min_x, max_y - min_y, {(min_x + max_x) / divisor_two, (min_y + max_y) / divisor_two}};

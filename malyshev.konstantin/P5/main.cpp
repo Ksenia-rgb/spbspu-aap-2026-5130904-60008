@@ -24,9 +24,9 @@ namespace malyshev
   constexpr double xquare_x = 4.0;
   constexpr double xquare_y = 3.0;
 
-  void scaleAllFromPoint(Shape * const *shapes, std::size_t count, point_t point, double k);
+  void scaleAllFromPoint(Shape *const *shapes, std::size_t count, point_t point, double k);
   void printFrame(const Shape &shape);
-  void printTotalFrame(Shape * const *shapes, std::size_t count);
+  void printTotalFrame(Shape *const *shapes, std::size_t count);
 }
 
 int main()
@@ -36,7 +36,7 @@ int main()
     malyshev::Rectangle rectangle(malyshev::rect_w, malyshev::rect_h, {malyshev::rect_x, malyshev::rect_y});
     malyshev::Xquare xquare(malyshev::xquare_s, {malyshev::xquare_x, malyshev::xquare_y});
 
-    malyshev::Shape * const shapes[] = {&rectangle, &xquare};
+    malyshev::Shape *const shapes[] = {&rectangle, &xquare};
     const std::size_t count = sizeof(shapes) / sizeof(shapes[0]);
 
     std::cout << "Before scaling:\n";
@@ -100,7 +100,7 @@ int main()
   return EXIT_SUCCESS;
 }
 
-void malyshev::scaleAllFromPoint(Shape * const *shapes, std::size_t count, point_t point, const double k)
+void malyshev::scaleAllFromPoint(Shape *const *shapes, std::size_t count, point_t point, const double k)
 {
   if (k == 1.0)
   {
@@ -127,7 +127,7 @@ void malyshev::printFrame(const Shape &shape)
   std::cout << ", pos_y = " << frame.pos.y << ".\n";
 }
 
-void malyshev::printTotalFrame(Shape * const *shapes, std::size_t count)
+void malyshev::printTotalFrame(Shape *const *shapes, std::size_t count)
 {
   rectangle_t frame = shapes[0]->getFrameRect();
   double min_x = frame.pos.x - frame.width / two;
