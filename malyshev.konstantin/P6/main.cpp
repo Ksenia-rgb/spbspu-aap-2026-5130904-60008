@@ -33,11 +33,9 @@ int main()
     malyshev::Rectangle rectangle(malyshev::rect_w, malyshev::rect_h, {malyshev::rect_x, malyshev::rect_y});
     malyshev::Xquare xquare(malyshev::xquare_s, {malyshev::xquare_x, malyshev::xquare_y});
 
-    malyshev::CompositeShape base_composite;
-    base_composite.append(&rectangle);
-    base_composite.append(&xquare);
-
-    const malyshev::CompositeShape composite = base_composite;
+    malyshev::CompositeShape composite;
+    composite.append(&rectangle);
+    composite.append(&xquare);
 
     std::cout << "Before scaling:\n";
 
@@ -101,6 +99,8 @@ int main()
       malyshev::printFrame(composite.at(i));
     }
     malyshev::printTotalFrame(composite);
+
+    composite.clear();
   }
   catch (const std::invalid_argument &ex)
   {
