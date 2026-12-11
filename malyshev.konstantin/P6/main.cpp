@@ -5,9 +5,9 @@
 #include <iostream>
 #include <stdexcept>
 #include <string>
-#include "base-types.hpp"
-#include "rectangle.hpp"
-#include "xquare.hpp"
+#include <base-types.hpp>
+#include <rectangle.hpp>
+#include <xquare.hpp>
 #include "composite-shape.hpp"
 
 namespace malyshev
