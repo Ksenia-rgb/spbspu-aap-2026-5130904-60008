@@ -313,7 +313,7 @@ namespace malyshev
       new_array[i] = array_[i];
     }
     delete[] array_;
-    array = new_array;
+    array_ = new_array;
     capacity_ = new_capacity;
   }
 
