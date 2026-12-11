@@ -35,7 +35,7 @@ namespace malyshev
   {
     other.array_ = nullptr;
     other.size_ = 0;
-    other.capacity_ = 0;
+    other.capacity = 0;
   }
 
   CompositeShape::~CompositeShape()
