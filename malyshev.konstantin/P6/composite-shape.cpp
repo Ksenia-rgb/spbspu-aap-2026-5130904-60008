@@ -85,12 +85,13 @@ namespace malyshev
 
   double CompositeShape::getArea() const
   {
-    double sum = 0.0;
+    const double sum = 0.0;
+    double total_sum = sum;
     for (std::size_t i = 0; i < size_; ++i)
     {
-      sum += array_[i]->getArea();
+      total_sum += array_[i]->getArea();
     }
-    return sum;
+    return total_sum;
   }
 
   rectangle_t CompositeShape::getFrameRect() const
@@ -134,9 +135,10 @@ namespace malyshev
     {
       throw std::invalid_argument("Offsets must be finite");
     }
+    Shape * const * arr = array_;
     for (std::size_t i = 0; i < size_; ++i)
     {
-      array_[i]->move(dx, dy);
+      arr[i]->move(dx, dy);
     }
   }
 
@@ -146,12 +148,13 @@ namespace malyshev
     {
       throw std::invalid_argument("Scale must be positive and finite");
     }
+    Shape * const * arr = array_;
     const point_t center = getFrameRect().pos;
     for (std::size_t i = 0; i < size_; ++i)
     {
-      const point_t shape_center = array_[i]->getFrameRect().pos;
-      array_[i]->move((shape_center.x - center.x) * (k - 1.0), (shape_center.y - center.y) * (k - 1.0));
-      array_[i]->scale(k);
+      const point_t shape_center = arr[i]->getFrameRect().pos;
+      arr[i]->move((shape_center.x - center.x) * (k - 1.0), (shape_center.y - center.y) * (k - 1.0));
+      arr[i]->scale(k);
     }
   }
 
@@ -230,7 +233,8 @@ namespace malyshev
     {
       throw std::out_of_range("Index out of bounds");
     }
-    return *array_[index];
+    Shape * const * arr = array_;
+    return *arr[index];
   }
 
   const Shape &CompositeShape::at(std::size_t index) const
