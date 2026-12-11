@@ -313,8 +313,8 @@ namespace malyshev
       new_array[i] = array_[i];
     }
     delete[] array_;
-    array_ = new_array;
-    capacity = new_capacity;
+    array = new_array;
+    capacity_ = new_capacity;
   }
 
   void CompositeShape::shrink()
