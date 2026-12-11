@@ -6,7 +6,7 @@
 
 namespace malyshev
 {
-  class CompositeShape : public Shape
+  class CompositeShape: public Shape
   {
   public:
     CompositeShape() noexcept;
