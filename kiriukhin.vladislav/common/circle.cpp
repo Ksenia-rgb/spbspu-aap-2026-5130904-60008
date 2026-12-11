@@ -1,4 +1,4 @@
-#include "circle.hpp"
+#include <circle.hpp>
 
 #include <stdexcept>
 
@@ -10,6 +10,11 @@ namespace kiriukhin {
     if (radius_ <= 0) {
       throw std::invalid_argument("Circle radius must be positive");
     }
+  }
+
+  std::unique_ptr< Shape > Circle::clone() const
+  {
+    return std::make_unique< Circle >(*this);
   }
 
   double Circle::getArea() const
