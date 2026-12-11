@@ -128,32 +128,30 @@ namespace malyshev
     move(position.x - center.x, position.y - center.y);
   }
 
-  void CompositeShape::move(double dx, double dy)
+  void CompositeShape::move(const double dx, const double dy)
   {
     if (!std::isfinite(dx) || !std::isfinite(dy))
     {
       throw std::invalid_argument("Offsets must be finite");
     }
-    Shape * const * arr = array_;
     for (std::size_t i = 0; i < size_; ++i)
     {
-      arr[i]->move(dx, dy);
+      array_[i]->move(dx, dy);
     }
   }
 
-  void CompositeShape::scale(double k)
+  void CompositeShape::scale(const double k)
   {
     if (!std::isfinite(k) || k <= 0.0)
     {
       throw std::invalid_argument("Scale must be positive and finite");
     }
-    Shape * const * arr = array_;
     const point_t center = getFrameRect().pos;
     for (std::size_t i = 0; i < size_; ++i)
     {
-      const point_t shape_center = arr[i]->getFrameRect().pos;
-      arr[i]->move((shape_center.x - center.x) * (k - 1.0), (shape_center.y - center.y) * (k - 1.0));
-      arr[i]->scale(k);
+      const point_t shape_center = array_[i]->getFrameRect().pos;
+      array_[i]->move((shape_center.x - center.x) * (k - 1.0), (shape_center.y - center.y) * (k - 1.0));
+      array_[i]->scale(k);
     }
   }
 
@@ -232,8 +230,7 @@ namespace malyshev
     {
       throw std::out_of_range("Index out of bounds");
     }
-    Shape * const * arr = array_;
-    return *arr[index];
+    return *array_[index];
   }
 
   const Shape &CompositeShape::at(std::size_t index) const
@@ -317,7 +314,7 @@ namespace malyshev
     }
     delete[] array_;
     array_ = new_array;
-    capacity_ = new_capacity;
+    capacity = new_capacity;
   }
 
   void CompositeShape::shrink()

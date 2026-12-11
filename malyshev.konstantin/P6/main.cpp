@@ -84,7 +84,6 @@ int main()
       }
     }
 
-    // Создаем константную ссылку, так как объект composite далее не изменяется
     const malyshev::CompositeShape &const_composite = composite;
 
     std::cout << "After scaling:\n";

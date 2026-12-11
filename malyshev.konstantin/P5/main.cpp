@@ -1,14 +1,14 @@
+#include <ctype.h>
 #include <cmath>
 #include <cstddef>
 #include <cstdlib>
-#include <cctype>
 #include <iostream>
 #include <stdexcept>
 #include <string>
-#include <base-types.hpp>
-#include <rectangle.hpp>
-#include <shape.hpp>
-#include <xquare.hpp>
+#include "base-types.hpp"
+#include "rectangle.hpp"
+#include "shape.hpp"
+#include "xquare.hpp"
 
 namespace malyshev
 {
@@ -154,4 +154,5 @@ void malyshev::printTotalFrame(Shape **shapes, std::size_t count)
   std::cout << ", pos_x = " << (min_x + max_x) / two;
   std::cout << ", pos_y = " << (min_y + max_y) / two << "\n";
 }
+
 
