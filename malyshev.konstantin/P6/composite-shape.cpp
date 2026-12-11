@@ -9,39 +9,38 @@ namespace malyshev
 
   CompositeShape::CompositeShape() noexcept:
     array_(nullptr),
-    size_(0),
-    capacity_(0)
+    size_(0)
   {}
 
   CompositeShape::CompositeShape(const CompositeShape &other):
-    array_(nullptr),
-    size_(other.size_),
-    capacity_(other.capacity_)
+    array_(other.size_ == 0 ? nullptr : new Shape *[other.size_]),
+    size_(0)
   {
-    if (capacity_ > 0)
+    try
     {
-      array_ = new Shape *[capacity_];
-      for (std::size_t i = 0; i < size_; ++i)
+      for (; size_ < other.size_; ++size_)
       {
-        array_[i] = other.array_[i]->clone();
+        array_[size_] = other.array_[size_]->clone();
       }
+    }
+    catch (...)
+    {
+      clear();
+      throw;
     }
   }
 
   CompositeShape::CompositeShape(CompositeShape &&other) noexcept:
     array_(other.array_),
-    size_(other.size_),
-    capacity_(other.capacity_)
+    size_(other.size_)
   {
     other.array_ = nullptr;
     other.size_ = 0;
-    other.capacity = 0;
   }
 
   CompositeShape::~CompositeShape()
   {
     clear();
-    delete[] array_;
   }
 
   CompositeShape &CompositeShape::operator=(const CompositeShape &other)
@@ -50,17 +49,13 @@ namespace malyshev
     {
       CompositeShape temp(other);
 
-      Shape **swap_array = array_;
+      Shape **const swap_array = array_;
       array_ = temp.array_;
       temp.array_ = swap_array;
 
       const std::size_t swap_size = size_;
       size_ = temp.size_;
       temp.size_ = swap_size;
-
-      const std::size_t swap_capacity = capacity_;
-      capacity_ = temp.capacity_;
-      temp.capacity_ = swap_capacity;
     }
     return *this;
   }
@@ -70,15 +65,10 @@ namespace malyshev
     if (this != &other)
     {
       clear();
-      delete[] array_;
-
       array_ = other.array_;
       size_ = other.size_;
-      capacity_ = other.capacity_;
-
       other.array_ = nullptr;
       other.size_ = 0;
-      other.capacity_ = 0;
     }
     return *this;
   }
@@ -161,16 +151,6 @@ namespace malyshev
     return new CompositeShape(*this);
   }
 
-  void CompositeShape::ensureCapacity()
-  {
-    if (size_ >= capacity_)
-    {
-      constexpr std::size_t initial_cap = 4;
-      constexpr std::size_t cap_multiplier = 2;
-      reserve(capacity_ == 0 ? initial_cap : capacity_ * cap_multiplier);
-    }
-  }
-
   void CompositeShape::preappend(const Shape *shape)
   {
     add(0, shape);
@@ -178,12 +158,7 @@ namespace malyshev
 
   void CompositeShape::append(const Shape *shape)
   {
-    if (!shape)
-    {
-      throw std::invalid_argument("Shape pointer cannot be null");
-    }
-    ensureCapacity();
-    array_[size_++] = shape->clone();
+    add(size_, shape);
   }
 
   void CompositeShape::add(std::size_t index, const Shape *shape)
@@ -196,32 +171,66 @@ namespace malyshev
     {
       throw std::out_of_range("Index out of bounds");
     }
-    ensureCapacity();
-    for (std::size_t i = size_; i > index; --i)
+
+    Shape **new_array = nullptr;
+    try
     {
-      array_[i] = array_[i - 1];
+      new_array = new Shape *[size_ + 1];
+      new_array[index] = shape->clone();
     }
-    array_[index] = shape->clone();
-    size_++;
+    catch (...)
+    {
+      delete[] new_array;
+      throw;
+    }
+
+    for (std::size_t i = 0; i < index; ++i)
+    {
+      new_array[i] = array_[i];
+    }
+    for (std::size_t i = index; i < size_; ++i)
+    {
+      new_array[i + 1] = array_[i];
+    }
+
+    delete[] array_;
+    array_ = new_array;
+    ++size_;
   }
 
   Shape &CompositeShape::last()
   {
+    if (empty())
+    {
+      throw std::out_of_range("Container is empty");
+    }
     return at(size_ - 1);
   }
 
   const Shape &CompositeShape::last() const
   {
+    if (empty())
+    {
+      throw std::out_of_range("Container is empty");
+    }
     return at(size_ - 1);
   }
 
   Shape &CompositeShape::first()
   {
+    if (empty())
+    {
+      throw std::out_of_range("Container is empty");
+    }
     return at(0);
   }
 
   const Shape &CompositeShape::first() const
   {
+    if (empty())
+    {
+      throw std::out_of_range("Container is empty");
+    }
     return at(0);
   }
 
@@ -259,28 +268,44 @@ namespace malyshev
     {
       throw std::out_of_range("Index out of bounds for removal");
     }
+
     delete array_[index];
-    for (std::size_t i = index; i < size_ - 1; ++i)
+    Shape **new_array = nullptr;
+
+    if (size_ > 1)
     {
-      array_[i] = array_[i + 1];
+      new_array = new Shape *[size_ - 1];
+      for (std::size_t i = 0; i < index; ++i)
+      {
+        new_array[i] = array_[i];
+      }
+      for (std::size_t i = index + 1; i < size_; ++i)
+      {
+        new_array[i - 1] = array_[i];
+      }
     }
-    size_--;
+
+    delete[] array_;
+    array_ = new_array;
+    --size_;
   }
 
   void CompositeShape::dropFirst()
   {
-    if (!empty())
+    if (empty())
     {
-      remove(0);
+      throw std::out_of_range("Container is empty");
     }
+    remove(0);
   }
 
   void CompositeShape::dropLast()
   {
-    if (!empty())
+    if (empty())
     {
-      remove(size_ - 1);
+      throw std::out_of_range("Container is empty");
     }
+    remove(size_ - 1);
   }
 
   void CompositeShape::clear() noexcept
@@ -289,6 +314,8 @@ namespace malyshev
     {
       delete array_[i];
     }
+    delete[] array_;
+    array_ = nullptr;
     size_ = 0;
   }
 
@@ -300,50 +327,6 @@ namespace malyshev
   bool CompositeShape::empty() const noexcept
   {
     return size_ == 0;
-  }
-
-  void CompositeShape::reserve(std::size_t new_capacity)
-  {
-    if (new_capacity <= capacity_)
-    {
-      return;
-    }
-    Shape **new_array = new Shape *[new_capacity];
-    for (std::size_t i = 0; i < size_; ++i)
-    {
-      new_array[i] = array_[i];
-    }
-    delete[] array_;
-    array_ = new_array;
-    capacity_ = new_capacity;
-  }
-
-  void CompositeShape::shrink()
-  {
-    if (size_ == capacity_)
-    {
-      return;
-    }
-    if (size_ == 0)
-    {
-      delete[] array_;
-      array_ = nullptr;
-      capacity_ = 0;
-      return;
-    }
-    Shape **new_array = new Shape *[size_];
-    for (std::size_t i = 0; i < size_; ++i)
-    {
-      new_array[i] = array_[i];
-    }
-    delete[] array_;
-    array_ = new_array;
-    capacity_ = size_;
-  }
-
-  std::size_t CompositeShape::capacity() const noexcept
-  {
-    return capacity_;
   }
 }
 
