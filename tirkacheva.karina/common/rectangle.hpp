@@ -15,6 +15,7 @@ namespace tirkacheva
     void move(double, double) override;
     void move(point_t) override;
     void scale(double) override;
+    Rectangle* clone() const override;
 
   private:
     rectangle_t data_;
