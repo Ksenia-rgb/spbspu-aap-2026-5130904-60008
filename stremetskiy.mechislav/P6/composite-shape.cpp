@@ -4,18 +4,18 @@
 
 namespace stremetskiy
 {
-  const char *const EMPTY_ERR = "Composite shape is  empty";
-  const char *const INDEX_ERR = "Index out of bounds";
-  const char *const NULLPTR_ERR = "Shape pointer cannot be null";
-  const char *const SCALE_ERR = "Scale coefficient must be positive";
+  static const char *emptyerr = "Composite shape is empty";
+  static const char *indexerr = "Index out of bounds";
+  static const char *nullptrerr = "Shape pointer cannot be null";
+  static const char *scaleerr = "Scale coefficient must be positive";
 
-  CompositeShape::CompositeShape() :
+  CompositeShape::CompositeShape():
     size_(0),
     shapes_(nullptr)
   {
   }
 
-  CompositeShape::CompositeShape(const CompositeShape &other) :
+  CompositeShape::CompositeShape(const CompositeShape &other):
     size_(other.size_),
     shapes_(other.size_ > 0 ? new Shape *[other.size_] : nullptr)
   {
@@ -38,7 +38,7 @@ namespace stremetskiy
     }
   }
 
-  CompositeShape::CompositeShape(CompositeShape &&other) noexcept :
+  CompositeShape::CompositeShape(CompositeShape &&other) noexcept:
     size_(other.size_),
     shapes_(other.shapes_)
   {
@@ -55,27 +55,27 @@ namespace stremetskiy
   {
     if (this != &other)
     {
-      Shape **newShapes = other.size_ > 0 ? new Shape *[other.size_] : nullptr;
+      Shape **new_shapes = other.size_ > 0 ? new Shape *[other.size_] : nullptr;
       size_t i = 0;
       try
       {
         for (i = 0; i < other.size_; ++i)
         {
-          newShapes[i] = other.shapes_[i]->clone();
+          new_shapes[i] = other.shapes_[i]->clone();
         }
       }
       catch (...)
       {
         for (size_t j = 0; j < i; ++j)
         {
-          delete newShapes[j];
+          delete new_shapes[j];
         }
-        delete[] newShapes;
+        delete[] new_shapes;
         throw;
       }
       clear();
       size_ = other.size_;
-      shapes_ = newShapes;
+      shapes_ = new_shapes;
     }
     return *this;
   }
@@ -107,36 +107,36 @@ namespace stremetskiy
   {
     if (!shape)
     {
-      throw std::invalid_argument(NULLPTR_ERR);
+      throw std::invalid_argument(nullptrerr);
     }
     if (index > size_)
     {
-      throw std::out_of_range(INDEX_ERR);
+      throw std::out_of_range(indexerr);
     }
 
-    Shape **newShapes = new Shape *[size_ + 1];
+    Shape **new_shapes = new Shape *[size_ + 1];
     for (size_t i = 0; i < index; ++i)
     {
-      newShapes[i] = shapes_[i];
+      new_shapes[i] = shapes_[i];
     }
 
     try
     {
-      newShapes[index] = shape->clone();
+      new_shapes[index] = shape->clone();
     }
     catch (...)
     {
-      delete[] newShapes;
+      delete[] new_shapes;
       throw;
     }
 
     for (size_t i = index; i < size_; ++i)
     {
-      newShapes[i + 1] = shapes_[i];
+      new_shapes[i + 1] = shapes_[i];
     }
 
     delete[] shapes_;
-    shapes_ = newShapes;
+    shapes_ = new_shapes;
     ++size_;
   }
 
@@ -144,7 +144,7 @@ namespace stremetskiy
   {
     if (empty())
     {
-      throw std::logic_error(EMPTY_ERR);
+      throw std::logic_error(emptyerr);
     }
     return *shapes_[0];
   }
@@ -153,7 +153,7 @@ namespace stremetskiy
   {
     if (empty())
     {
-      throw std::logic_error(EMPTY_ERR);
+      throw std::logic_error(emptyerr);
     }
     return *shapes_[0];
   }
@@ -162,7 +162,7 @@ namespace stremetskiy
   {
     if (empty())
     {
-      throw std::logic_error(EMPTY_ERR);
+      throw std::logic_error(emptyerr);
     }
     return *shapes_[size_ - 1];
   }
@@ -171,7 +171,7 @@ namespace stremetskiy
   {
     if (empty())
     {
-      throw std::logic_error(EMPTY_ERR);
+      throw std::logic_error(emptyerr);
     }
     return *shapes_[size_ - 1];
   }
@@ -180,7 +180,7 @@ namespace stremetskiy
   {
     if (index >= size_)
     {
-      throw std::out_of_range(EMPTY_ERR);
+      throw std::out_of_range(indexerr);
     }
     return *shapes_[index];
   }
@@ -189,7 +189,7 @@ namespace stremetskiy
   {
     if (index >= size_)
     {
-      throw std::out_of_range(EMPTY_ERR);
+      throw std::out_of_range(indexerr);
     }
     return *shapes_[index];
   }
@@ -208,7 +208,7 @@ namespace stremetskiy
   {
     if (index >= size_)
     {
-      throw std::out_of_range(INDEX_ERR);
+      throw std::out_of_range(indexerr);
     }
 
     delete shapes_[index];
@@ -220,18 +220,18 @@ namespace stremetskiy
       return;
     }
 
-    Shape **newShapes = new Shape *[size_ - 1];
+    Shape **new_shapes = new Shape *[size_ - 1];
     for (size_t i = 0; i < index; ++i)
     {
-      newShapes[i] = shapes_[i];
+      new_shapes[i] = shapes_[i];
     }
     for (size_t i = index + 1; i < size_; ++i)
     {
-      newShapes[i - 1] = shapes_[i];
+      new_shapes[i - 1] = shapes_[i];
     }
 
     delete[] shapes_;
-    shapes_ = newShapes;
+    shapes_ = new_shapes;
     --size_;
   }
 
@@ -274,12 +274,12 @@ namespace stremetskiy
 
   double CompositeShape::getArea() const
   {
-    double totalArea = 0.0;
+    double total_area = 0.0;
     for (size_t i = 0; i < size_; ++i)
     {
-      totalArea += shapes_[i]->getArea();
+      total_area += shapes_[i]->getArea();
     }
-    return totalArea;
+    return total_area;
   }
 
   rectangle_t CompositeShape::getFrameRect() const
@@ -289,26 +289,26 @@ namespace stremetskiy
       return {0.0, 0.0, {0.0, 0.0}};
     }
 
-    rectangle_t firstFrame = shapes_[0]->getFrameRect();
-    double minX = firstFrame.pos.x - firstFrame.width / 2.0;
-    double maxX = firstFrame.pos.x + firstFrame.width / 2.0;
-    double minY = firstFrame.pos.y - firstFrame.height / 2.0;
-    double maxY = firstFrame.pos.y + firstFrame.height / 2.0;
+    rectangle_t first_frame = shapes_[0]->getFrameRect();
+    double min_x = first_frame.pos.x - first_frame.width / 2.0;
+    double max_x = first_frame.pos.x + first_frame.width / 2.0;
+    double min_y = first_frame.pos.y - first_frame.height / 2.0;
+    double max_y = first_frame.pos.y + first_frame.height / 2.0;
 
     for (size_t i = 1; i < size_; ++i)
     {
       rectangle_t frame = shapes_[i]->getFrameRect();
-      minX = std::min(minX, frame.pos.x - frame.width / 2.0);
-      maxX = std::max(maxX, frame.pos.x + frame.width / 2.0);
-      minY = std::min(minY, frame.pos.y - frame.height / 2.0);
-      maxY = std::max(maxY, frame.pos.y + frame.height / 2.0);
+      min_x = std::min(min_x, frame.pos.x - frame.width / 2.0);
+      max_x = std::max(max_x, frame.pos.x + frame.width / 2.0);
+      min_y = std::min(min_y, frame.pos.y - frame.height / 2.0);
+      max_y = std::max(max_y, frame.pos.y + frame.height / 2.0);
     }
 
-    const double comWidth = maxX - minX;
-    const double comHeight = maxY - minY;
-    const point_t comCenter = {minX + comWidth / 2.0, minY + comHeight / 2.0};
+    const double com_width = max_x - min_x;
+    const double com_height = max_y - min_y;
+    const point_t com_center = {min_x + com_width / 2.0, min_y + com_height / 2.0};
 
-    return {comWidth, comHeight, comCenter};
+    return {com_width, com_height, com_center};
   }
 
   void CompositeShape::move(double dx, double dy)
@@ -331,18 +331,18 @@ namespace stremetskiy
   {
     if (k <= 0.0)
     {
-      throw std::invalid_argument(SCALE_ERR);
+      throw std::invalid_argument(scaleerr);
     }
     const rectangle_t frame = getFrameRect();
-    const point_t baseCenter = frame.pos;
+    const point_t base_center = frame.pos;
 
     for (size_t i = 0; i < size_; ++i)
     {
-      const rectangle_t innerFrame = shapes_[i]->getFrameRect();
-      const point_t innerCenter = innerFrame.pos;
+      const rectangle_t inner_frame = shapes_[i]->getFrameRect();
+      const point_t inner_center = inner_frame.pos;
 
-      double dx = innerCenter.x - baseCenter.x;
-      double dy = innerCenter.y - baseCenter.y;
+      double dx = inner_center.x - base_center.x;
+      double dy = inner_center.y - base_center.y;
 
       shapes_[i]->move(dx * (k - 1.0), dy * (k - 1.0));
       shapes_[i]->scale(k);
