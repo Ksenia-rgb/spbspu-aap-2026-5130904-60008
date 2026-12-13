@@ -62,4 +62,9 @@ namespace grekova
     }
     side_ *= factor;
   }
+
+  Shape* Xquare::clone() const
+  {
+    return new Xquare(*this);
+  }
 }

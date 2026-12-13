@@ -16,6 +16,8 @@ namespace grekova
     void move(point_t position) override;
     void scale(double factor) override;
 
+    Shape* clone() const override;
+
   private:
     point_t center_;
     double width_;
