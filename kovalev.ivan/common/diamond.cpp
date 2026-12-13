@@ -60,5 +60,5 @@ void kovalev::Diamond::scale(double k)
 
 kovalev::Shape* kovalev::Diamond::clone() const
 {
-  return new Rectangle(*this);
+  return new Diamond(*this);
 }
