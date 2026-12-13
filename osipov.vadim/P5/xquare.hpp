@@ -20,3 +20,5 @@ namespace shapes
   point_t pos_;
  };
 }
+
+#endif
