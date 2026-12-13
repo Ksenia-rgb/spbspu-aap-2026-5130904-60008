@@ -38,7 +38,7 @@ int main()
   outer.append(grekova::Rectangle({extra_rectangle_x, rectangle_height}, 1.0, extra_rectangle_height));
 
   grekova::PolyComposite collection;
-  collection.append(static_cast<const grekova::Shape &>(outer));
+  collection.append(static_cast< const grekova::Shape & >(outer));
   collection.append(grekova::Rectangle({0.0, 0.0}, grekova::TWO, grekova::TWO));
 
   grekova::Shape *const figures[] = {&rectangle, &xquare, &inner, &outer, &collection};
