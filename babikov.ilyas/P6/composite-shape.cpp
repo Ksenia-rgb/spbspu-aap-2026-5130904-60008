@@ -357,7 +357,7 @@ namespace babikov
     return add(std::move(other), 0);
   }
 
-    std::size_t CompositeShape::mergeAt(Shape* shape, std::size_t index)
+  std::size_t CompositeShape::mergeAt(Shape* shape, std::size_t index)
   {
     if (!shape)
     {

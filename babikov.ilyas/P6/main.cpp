@@ -82,8 +82,8 @@ namespace babikov
     }
 
     const int next_char = std::cin.peek();
-    const bool valid_delim = next_char == std::char_traits<char>::eof()
-        || std::isspace(static_cast<unsigned char>(next_char));
+    const bool valid_delim = next_char == std::char_traits<char>::eof() ||
+        std::isspace(static_cast<unsigned char>(next_char));
 
     const bool valid_nums = std::isfinite(x) && std::isfinite(y);
     const bool valid_coef = std::isfinite(coefficient) && coefficient > 0.0;
