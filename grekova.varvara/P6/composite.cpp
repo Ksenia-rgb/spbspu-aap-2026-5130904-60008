@@ -12,9 +12,8 @@ namespace grekova
 {
   Composite::Composite() = default;
 
-  Composite::Composite(const Composite &other) :
-        figures_(other.size_ ? std::make_unique< pointer[] >(other.size_) : nullptr),
-        size_(other.size_),
+  Composite::Composite(const Composite &other)
+      : figures_(other.size_ ? std::make_unique<pointer[]>(other.size_) : nullptr), size_(other.size_),
         capacity_(other.size_)
   {
     for (std::size_t i = 0; i < size_; ++i)
@@ -51,7 +50,7 @@ namespace grekova
       new_cap *= TWO;
     }
 
-    auto new_data = std::make_unique< pointer[] >(new_cap);
+    auto new_data = std::make_unique<pointer[]>(new_cap);
     for (std::size_t i = 0; i < size_; ++i)
     {
       new_data[i] = std::move(figures_[i]);
@@ -91,7 +90,7 @@ namespace grekova
     {
       throw std::out_of_range("Composite insertion position is out of range");
     }
-    if (other.size_ > std::numeric_limits< std::size_t >::max() - size_)
+    if (other.size_ > std::numeric_limits<std::size_t>::max() - size_)
     {
       throw std::length_error("Composite is too large");
     }
@@ -121,31 +120,13 @@ namespace grekova
     }
   }
 
-  void Composite::preappend(const Shape &figure)
-  {
-    insertFigure(0, figure);
-  }
-  void Composite::append(const Shape &figure)
-  {
-    insertFigure(size_, figure);
-  }
-  void Composite::add(std::size_t position, const Shape &figure)
-  {
-    insertFigure(position, figure);
-  }
+  void Composite::preappend(const Shape &figure) { insertFigure(0, figure); }
+  void Composite::append(const Shape &figure) { insertFigure(size_, figure); }
+  void Composite::add(std::size_t position, const Shape &figure) { insertFigure(position, figure); }
 
-  void Composite::preappend(Composite other)
-  {
-    insertComposite(0, other);
-  }
-  void Composite::append(Composite other)
-  {
-    insertComposite(size_, other);
-  }
-  void Composite::add(std::size_t position, Composite other)
-  {
-    insertComposite(position, other);
-  }
+  void Composite::preappend(Composite other) { insertComposite(0, other); }
+  void Composite::append(Composite other) { insertComposite(size_, other); }
+  void Composite::add(std::size_t position, Composite other) { insertComposite(position, other); }
 
   Composite Composite::preappend(Composite other) const
   {
@@ -222,14 +203,8 @@ namespace grekova
     return *figures_[index];
   }
 
-  Shape &Composite::get(std::size_t index)
-  {
-    return at(index);
-  }
-  const Shape &Composite::get(std::size_t index) const
-  {
-    return at(index);
-  }
+  Shape &Composite::get(std::size_t index) { return at(index); }
+  const Shape &Composite::get(std::size_t index) const { return at(index); }
 
   void Composite::eraseAt(std::size_t index) const
   {
@@ -246,14 +221,8 @@ namespace grekova
     --size_;
   }
 
-  void Composite::remove(std::size_t index)
-  {
-    eraseAt(index);
-  }
-  void Composite::dropFirst()
-  {
-    eraseAt(0);
-  }
+  void Composite::remove(std::size_t index) { eraseAt(index); }
+  void Composite::dropFirst() { eraseAt(0); }
 
   void Composite::dropLast()
   {
@@ -273,19 +242,10 @@ namespace grekova
     size_ = 0;
   }
 
-  std::size_t Composite::size() const
-  {
-    return size_;
-  }
-  bool Composite::empty() const
-  {
-    return size_ == 0;
-  }
+  std::size_t Composite::size() const { return size_; }
+  bool Composite::empty() const { return size_ == 0; }
 
-  std::size_t Composite::merge()
-  {
-    return static_cast< const Composite & >(*this).merge();
-  }
+  std::size_t Composite::merge() { return static_cast<const Composite &>(*this).merge(); }
 
   std::size_t Composite::merge() const
   {
@@ -318,7 +278,7 @@ namespace grekova
       return 0;
     }
 
-    auto unique_arr = std::make_unique< pointer[] >(unique_size);
+    auto unique_arr = std::make_unique<pointer[]>(unique_size);
     std::size_t target = 0;
     for (std::size_t i = 0; i < size_; ++i)
     {
@@ -357,32 +317,14 @@ namespace grekova
     return temp.merge();
   }
 
-  std::size_t Composite::merge(Composite other)
-  {
-    return mergeWith(size_, other);
-  }
-  std::size_t Composite::merge(const Composite &other)
-  {
-    return mergeWith(size_, other);
-  }
+  std::size_t Composite::merge(Composite other) { return mergeWith(size_, other); }
+  std::size_t Composite::merge(const Composite &other) { return mergeWith(size_, other); }
 
-  std::size_t Composite::premerge(Composite other)
-  {
-    return mergeWith(0, other);
-  }
-  std::size_t Composite::premerge(const Composite &other)
-  {
-    return mergeWith(0, other);
-  }
+  std::size_t Composite::premerge(Composite other) { return mergeWith(0, other); }
+  std::size_t Composite::premerge(const Composite &other) { return mergeWith(0, other); }
 
-  std::size_t Composite::mergeAt(std::size_t position, Composite other)
-  {
-    return mergeWith(position, other);
-  }
-  std::size_t Composite::mergeAt(std::size_t position, const Composite &other)
-  {
-    return mergeWith(position, other);
-  }
+  std::size_t Composite::mergeAt(std::size_t position, Composite other) { return mergeWith(position, other); }
+  std::size_t Composite::mergeAt(std::size_t position, const Composite &other) { return mergeWith(position, other); }
 
   rectangle_t Composite::frameRect() const
   {
@@ -442,23 +384,15 @@ namespace grekova
     for (std::size_t i = 0; i < size_; ++i)
     {
       const point_t FIGURE_CENTER = figures_[i]->getFrameRect().center;
-      const point_t NEW_CENTER = {
-          CENTER.x + factor * (FIGURE_CENTER.x - CENTER.x), 
-          CENTER.y + factor * (FIGURE_CENTER.y - CENTER.y)
-      };
+      const point_t NEW_CENTER = {CENTER.x + factor * (FIGURE_CENTER.x - CENTER.x),
+                                  CENTER.y + factor * (FIGURE_CENTER.y - CENTER.y)};
       figures_[i]->move(NEW_CENTER);
       figures_[i]->scale(factor);
     }
   }
 
-  double PolyComposite::getArea() const
-  {
-    return area();
-  }
-  rectangle_t PolyComposite::getFrameRect() const
-  {
-    return frameRect();
-  }
+  double PolyComposite::getArea() const { return area(); }
+  rectangle_t PolyComposite::getFrameRect() const { return frameRect(); }
 
   void PolyComposite::move(point_t position)
   {
@@ -470,17 +404,8 @@ namespace grekova
     moveAll(position.x - FRAME.center.x, position.y - FRAME.center.y);
   }
 
-  void PolyComposite::move(double dx, double dy)
-  {
-    moveAll(dx, dy);
-  }
-  void PolyComposite::scale(double factor)
-  {
-    scaleAll(factor);
-  }
+  void PolyComposite::move(double dx, double dy) { moveAll(dx, dy); }
+  void PolyComposite::scale(double factor) { scaleAll(factor); }
 
-  Shape *PolyComposite::clone() const
-  {
-    return new PolyComposite(*this);
-  }
+  Shape *PolyComposite::clone() const { return new PolyComposite(*this); }
 }
