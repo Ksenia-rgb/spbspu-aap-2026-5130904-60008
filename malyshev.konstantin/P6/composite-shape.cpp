@@ -269,7 +269,6 @@ namespace malyshev
       throw std::out_of_range("Index out of bounds for removal");
     }
 
-    delete array_[index];
     Shape** new_array = nullptr;
 
     if (size_ > 1)
@@ -285,6 +284,7 @@ namespace malyshev
       }
     }
 
+    delete array_[index];
     delete[] array_;
     array_ = new_array;
     --size_;

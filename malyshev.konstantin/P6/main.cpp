@@ -13,25 +13,52 @@
 namespace malyshev
 {
   const std::string inv_inp = "Invalid input";
-  constexpr double rect_w = 2.5;
-  constexpr double rect_h = 1.0;
-  constexpr double rect_x = 1.0;
-  constexpr double rect_y = 1.0;
 
-  constexpr double xquare_s = 1.1;
-  constexpr double xquare_x = 4.0;
-  constexpr double xquare_y = 3.0;
+  constexpr double demo_w = 2.5;
+  constexpr double demo_h = 1.0;
+  constexpr double demo_x = 1.0;
+  constexpr double demo_y = 1.0;
 
-  void printFrame(const Shape& shape);
-  void printTotalFrame(const CompositeShape& composite);
+  constexpr double demo_s = 1.1;
+  constexpr double demo_qx = 4.0;
+  constexpr double demo_qy = 3.0;
+
+  void printShapeDetails(const Shape& shape)
+  {
+    const malyshev::rectangle_t frame = shape.getFrameRect();
+    std::cout << "width = " << frame.width;
+    std::cout << ", height = " << frame.height;
+    std::cout << ", pos_x = " << frame.pos.x;
+    std::cout << ", pos_y = " << frame.pos.y << ".\n";
+  }
+
+  void printCompositeDetails(const CompositeShape& composite)
+  {
+    const malyshev::rectangle_t frame = composite.getFrameRect();
+    std::cout << "\tTotal frame: width = " << frame.width;
+    std::cout << ", height = " << frame.height;
+    std::cout << ", pos_x = " << frame.pos.x;
+    std::cout << ", pos_y = " << frame.pos.y << "\n";
+  }
+
+  void scaleComposite(CompositeShape& composite, const point_t& center, double k)
+  {
+    if (k != 1.0)
+    {
+      const point_t old_center = composite.getFrameRect().pos;
+      composite.move(center);
+      composite.scale(k);
+      composite.move(k * (old_center.x - center.x), k * (old_center.y - center.y));
+    }
+  }
 }
 
 int main()
 {
   try
   {
-    malyshev::Rectangle rectangle(malyshev::rect_w, malyshev::rect_h, {malyshev::rect_x, malyshev::rect_y});
-    malyshev::Xquare xquare(malyshev::xquare_s, {malyshev::xquare_x, malyshev::xquare_y});
+    malyshev::Rectangle rectangle(malyshev::demo_w, malyshev::demo_h, {malyshev::demo_x, malyshev::demo_y});
+    malyshev::Xquare xquare(malyshev::demo_s, {malyshev::demo_qx, malyshev::demo_qy});
 
     malyshev::CompositeShape composite;
     composite.append(&rectangle);
@@ -49,9 +76,9 @@ int main()
     for (std::size_t i = 0; i < composite.size(); ++i)
     {
       std::cout << "\t" << i + 1 << " frame: ";
-      malyshev::printFrame(composite.at(i));
+      malyshev::printShapeDetails(composite.at(i));
     }
-    malyshev::printTotalFrame(composite);
+    malyshev::printCompositeDetails(composite);
 
     double x = 0.0;
     double y = 0.0;
@@ -71,13 +98,7 @@ int main()
       }
     }
 
-    if (k != 1.0)
-    {
-      const malyshev::point_t old_center = composite.getFrameRect().pos;
-      composite.move({x, y});
-      composite.scale(k);
-      composite.move(k * (old_center.x - x), k * (old_center.y - y));
-    }
+    malyshev::scaleComposite(composite, {x, y}, k);
 
     std::cout << "After scaling:\n";
     double total_area_after = 0.0;
@@ -91,9 +112,9 @@ int main()
     for (std::size_t i = 0; i < composite.size(); ++i)
     {
       std::cout << "\t" << i + 1 << " frame: ";
-      malyshev::printFrame(composite.at(i));
+      malyshev::printShapeDetails(composite.at(i));
     }
-    malyshev::printTotalFrame(composite);
+    malyshev::printCompositeDetails(composite);
 
     composite.remove(0);
   }
@@ -104,23 +125,5 @@ int main()
   }
 
   return EXIT_SUCCESS;
-}
-
-void malyshev::printFrame(const Shape& shape)
-{
-  const malyshev::rectangle_t frame = shape.getFrameRect();
-  std::cout << "width = " << frame.width;
-  std::cout << ", height = " << frame.height;
-  std::cout << ", pos_x = " << frame.pos.x;
-  std::cout << ", pos_y = " << frame.pos.y << ".\n";
-}
-
-void malyshev::printTotalFrame(const malyshev::CompositeShape& composite)
-{
-  const malyshev::rectangle_t frame = composite.getFrameRect();
-  std::cout << "\tTotal frame: width = " << frame.width;
-  std::cout << ", height = " << frame.height;
-  std::cout << ", pos_x = " << frame.pos.x;
-  std::cout << ", pos_y = " << frame.pos.y << "\n";
 }
 
