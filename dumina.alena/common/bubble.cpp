@@ -82,5 +82,9 @@ namespace dumina
     circle_center_.y = pos_.y + (circle_center_.y - pos_.y) * factor;
     radius_ *= factor;
   }
+  Shape* Bubble::clone() const
+  {
+    return new Bubble(*this);
+  }
 
 }
