@@ -100,14 +100,16 @@ namespace babikov
     nested.append(Xquare(NESTED_XQ_SIDE, NESTED_XQ_POS));
 
     PolymorphicCompositeShape outer;
-    outer.append(static_cast<const Shape&>(nested));
+    const Shape& nested_shape = nested;
+    outer.append(nested_shape);
 
     CompositeShape extra_batch;
     Shape* const shared_rect = new Rectangle(1.0, 1.0, SHARED_RECT_POS);
     extra_batch.append(shared_rect);
     extra_batch.merge(shared_rect);
 
-    shapes.append(static_cast<const Shape&>(outer));
+    const Shape& outer_shape = outer;
+    shapes.append(outer_shape);
     shapes.merge(std::move(extra_batch));
   }
 
