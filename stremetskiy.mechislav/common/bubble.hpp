@@ -5,7 +5,7 @@
 
 namespace stremetskiy
 {
-  class Bubble : public Shape
+  class Bubble: public Shape
   {
   public:
     Bubble(double, point_t, point_t);

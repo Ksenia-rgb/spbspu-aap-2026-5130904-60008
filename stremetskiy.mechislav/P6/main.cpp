@@ -66,15 +66,15 @@ namespace stremetskiy
       throw std::invalid_argument("Invalid input format.");
     }
 
-    int nextChar = std::cin.peek();
-    while (nextChar != EOF && nextChar != '\n')
+    int next_char = std::cin.peek();
+    while (next_char != EOF && next_char != '\n')
     {
-      if (!std::isspace(nextChar))
+      if (!std::isspace(next_char))
       {
         throw std::invalid_argument("Invalid scale parameter token.");
       }
       std::cin.get();
-      nextChar = std::cin.peek();
+      next_char = std::cin.peek();
     }
 
     if (k <= 0.0)
@@ -82,7 +82,6 @@ namespace stremetskiy
       throw std::invalid_argument("Scale coefficient must be strictly greater than zero .");
     }
 
-    // Изотропное масштабирование всей структуры относительно заданной точки
     const rectangle_t oldFrame = container.getFrameRect();
     const double dx = scale_point.x + k * (oldFrame.pos.x - scale_point.x) - oldFrame.pos.x;
     const double dy = scale_point.y + k * (oldFrame.pos.y - scale_point.y) - oldFrame.pos.y;

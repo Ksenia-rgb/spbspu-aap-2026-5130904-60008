@@ -9,11 +9,12 @@ namespace stremetskiy
   static const char *nullptrerr = "Shape pointer cannot be null";
   static const char *scaleerr = "Scale coefficient must be positive ";
 
+  const double TWO = 2.0;
+
   CompositeShape::CompositeShape():
     size_(0),
     shapes_(nullptr)
-  {
-  }
+  {}
 
   CompositeShape::CompositeShape(const CompositeShape &other):
     size_(other.size_),
@@ -289,24 +290,24 @@ namespace stremetskiy
       return {0.0, 0.0, {0.0, 0.0}};
     }
 
-    rectangle_t first_frame = shapes_[0]->getFrameRect();
-    double min_x = first_frame.pos.x - first_frame.width / 2.0;
-    double max_x = first_frame.pos.x + first_frame.width / 2.0;
-    double min_y = first_frame.pos.y - first_frame.height / 2.0;
-    double max_y = first_frame.pos.y + first_frame.height / 2.0;
+    const rectangle_t first_frame = shapes_[0]->getFrameRect();
+    double min_x = first_frame.pos.x - first_frame.width / TWO;
+    double max_x = first_frame.pos.x + first_frame.width / TWO;
+    double min_y = first_frame.pos.y - first_frame.height / TWO;
+    double max_y = first_frame.pos.y + first_frame.height / TWO;
 
     for (size_t i = 1; i < size_; ++i)
     {
-      rectangle_t frame = shapes_[i]->getFrameRect();
-      min_x = std::min(min_x, frame.pos.x - frame.width / 2.0);
-      max_x = std::max(max_x, frame.pos.x + frame.width / 2.0);
-      min_y = std::min(min_y, frame.pos.y - frame.height / 2.0);
-      max_y = std::max(max_y, frame.pos.y + frame.height / 2.0);
+      const rectangle_t frame = shapes_[i]->getFrameRect();
+      min_x = std::min(min_x, frame.pos.x - frame.width / TWO);
+      max_x = std::max(max_x, frame.pos.x + frame.width / TWO);
+      min_y = std::min(min_y, frame.pos.y - frame.height / TWO);
+      max_y = std::max(max_y, frame.pos.y + frame.height / TWO);
     }
 
     const double com_width = max_x - min_x;
     const double com_height = max_y - min_y;
-    const point_t com_center = {min_x + com_width / 2.0, min_y + com_height / 2.0};
+    const point_t com_center = {min_x + com_width / TWO, min_y + com_height / TWO};
 
     return {com_width, com_height, com_center};
   }
@@ -341,8 +342,8 @@ namespace stremetskiy
       const rectangle_t inner_frame = shapes_[i]->getFrameRect();
       const point_t inner_center = inner_frame.pos;
 
-      double dx = inner_center.x - base_center.x;
-      double dy = inner_center.y - base_center.y;
+      const double dx = inner_center.x - base_center.x;
+      const double dy = inner_center.y - base_center.y;
 
       shapes_[i]->move(dx * (k - 1.0), dy * (k - 1.0));
       shapes_[i]->scale(k);
