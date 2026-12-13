@@ -1,6 +1,6 @@
-#include "rectangle.hpp"
-#include "circle.hpp"
-#include "bubble.hpp"
+#include "../common/rectangle.hpp"
+#include "../common/circle.hpp"
+#include "../common/bubble.hpp"
 
 #include <algorithm>
 #include <cctype>

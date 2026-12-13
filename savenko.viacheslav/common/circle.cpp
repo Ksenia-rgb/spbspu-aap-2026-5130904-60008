@@ -15,6 +15,11 @@ namespace savenko {
     }
   }
 
+  Shape * Circle::clone() const
+  {
+    return new Circle(*this);
+  }
+
   double Circle::getArea() const
   {
     return std::acos(-1.0) * radius_ * radius_;

@@ -17,6 +17,11 @@ namespace savenko {
     }
   }
 
+  Shape * Rectangle::clone() const
+  {
+    return new Rectangle(*this);
+  }
+
   double Rectangle::getArea() const
   {
     return data_.width * data_.height;
