@@ -12,7 +12,7 @@ namespace grekova
 {
   Composite::Composite() = default;
 
-  Composite::Composite(const Composite &other): 
+  Composite::Composite(const Composite &other):
         figures_(other.size_ ? std::make_unique< pointer[] >(other.size_) : nullptr),
         size_(other.size_),
         capacity_(other.size_)
