@@ -45,7 +45,7 @@ int main()
 
   grekova::Composite collection;
   collection.append(static_cast<const grekova::Shape &>(outer));
-  collection.append(grekova::Rectangle({0.0, 0.0}, 2.0, 2.0)); // Добавляем еще одну фигуру для наглядности
+  collection.append(grekova::Rectangle({0.0, 0.0}, 2.0, 2.0));
 
   grekova::Shape *const figures[] = {&rectangle, &xquare, &inner, &outer, &collection};
   constexpr std::size_t figure_count = sizeof(figures) / sizeof(figures[0]);
