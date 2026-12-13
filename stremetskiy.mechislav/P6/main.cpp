@@ -79,7 +79,7 @@ namespace stremetskiy
 
     if (k <= 0.0)
     {
-      throw std::invalid_argument("Scale coefficient must be strictly greater than zero.");
+      throw std::invalid_argument("Scale coefficient must be strictly greater than zero .");
     }
 
     // Изотропное масштабирование всей структуры относительно заданной точки

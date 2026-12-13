@@ -4,7 +4,7 @@
 
 namespace stremetskiy
 {
-  const char *const EMPTY_ERR = "Composite shape is empty";
+  const char *const EMPTY_ERR = "Composite shape is  empty";
   const char *const INDEX_ERR = "Index out of bounds";
   const char *const NULLPTR_ERR = "Shape pointer cannot be null";
   const char *const SCALE_ERR = "Scale coefficient must be positive";
