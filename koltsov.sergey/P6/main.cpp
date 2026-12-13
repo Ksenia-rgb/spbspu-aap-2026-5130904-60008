@@ -1,68 +1,118 @@
 #include "composite.hpp"
 
-#include "../common/rectangle.hpp"
-#include "../common/xquare.hpp"
+#include <rectangle.hpp>
+#include <xquare.hpp>
 
 #include <cmath>
+#include <cstddef>
 #include <cstdlib>
 #include <iomanip>
 #include <iostream>
+#include <stdexcept>
 
-namespace
+namespace koltsov
 {
   constexpr double RECTANGLE_WIDTH = 4.0;
   constexpr double RECTANGLE_HEIGHT = 2.0;
+  constexpr point_t RECTANGLE_POSITION = {1.0, 1.0};
   constexpr double XQUARE_SIDE = 2.0;
-  constexpr double XQUARE_X = 5.0;
+  constexpr point_t XQUARE_POSITION = {5.0, 1.0};
+  constexpr double EXTRA_RECTANGLE_WIDTH = 1.0;
   constexpr double EXTRA_RECTANGLE_HEIGHT = 3.0;
-  constexpr double EXTRA_RECTANGLE_X = 8.0;
+  constexpr point_t EXTRA_RECTANGLE_POSITION = {8.0, 2.0};
+  constexpr int DECIMAL_PRECISION = 2;
+  constexpr const char* INVALID_INPUT = "invalid scaling parameters";
 
-  void printFigure(const koltsov::Shape& figure, std::size_t number)
-  {
-    const koltsov::rectangle_t FRAME = figure.getFrameRect();
-    std::cout << "Figure " << number << ": area=" << figure.getArea() << ", frame=" << FRAME.width << 'x'
-              << FRAME.height << " at (" << FRAME.pos.x << ", " << FRAME.pos.y << ")\n";
-  }
+  PolyComposite makeFigures();
+  void printFrame(const rectangle_t& frame);
+  void printFigures(const PolyComposite& figures);
+  void scaleFigures(Shape& figures, point_t position, double coefficient);
 }
 
 int main()
 {
-  double scaling_parameters[3] = {0.0, 0.0, 0.0};
-  const bool VALID_INPUT = (std::cin >> scaling_parameters[0] >> scaling_parameters[1] >> scaling_parameters[2])
-      && std::isfinite(scaling_parameters[0]) && std::isfinite(scaling_parameters[1])
-      && std::isfinite(scaling_parameters[2]) && scaling_parameters[2] > 0.0 && ((std::cin >> std::ws).eof());
-
-  koltsov::Rectangle rectangle(RECTANGLE_WIDTH, RECTANGLE_HEIGHT, {1.0, 1.0});
-  koltsov::Xquare xquare(XQUARE_SIDE, {XQUARE_X, 1.0});
-
-  koltsov::PolyComposite inner;
-  inner.append(rectangle);
-  inner.append(xquare);
-
-  koltsov::PolyComposite outer;
-  outer.append(static_cast< const koltsov::Shape& >(inner));
-  outer.append(koltsov::Rectangle(1.0, EXTRA_RECTANGLE_HEIGHT, {EXTRA_RECTANGLE_X, RECTANGLE_HEIGHT}));
-
-  koltsov::Shape* const FIGURES[] = {&rectangle, &xquare, &inner, &outer};
-  constexpr std::size_t FIGURE_COUNT = sizeof(FIGURES) / sizeof(FIGURES[0]);
-
-  std::cout << std::fixed << std::setprecision(2);
-  for (std::size_t index = 0; index < FIGURE_COUNT; ++index)
+  try
   {
-    printFigure(*FIGURES[index], index + 1);
+    koltsov::point_t position = {0.0, 0.0};
+    double coefficient = 0.0;
+    if (!(std::cin >> position.x >> position.y >> coefficient) || !std::isfinite(position.x)
+        || !std::isfinite(position.y) || !std::isfinite(coefficient) || coefficient <= 0.0
+        || !((std::cin >> std::ws).eof()))
+    {
+      throw std::invalid_argument(koltsov::INVALID_INPUT);
+    }
+
+    koltsov::PolyComposite figures = koltsov::makeFigures();
+    std::cout << std::fixed << std::setprecision(koltsov::DECIMAL_PRECISION);
+    std::cout << "Before scaling:\n";
+    koltsov::printFigures(figures);
+
+    koltsov::scaleFigures(figures, position, coefficient);
+
+    std::cout << "\nAfter scaling:\n";
+    koltsov::printFigures(figures);
+
+    koltsov::Composite duplicates;
+    duplicates.append(static_cast< const koltsov::Composite& >(figures));
+    const std::size_t REMOVED = figures.merge(duplicates);
+    std::cout << "Duplicate figures removed: " << REMOVED << '\n';
   }
-
-  koltsov::Composite collection;
-  collection.append(static_cast< const koltsov::Composite& >(inner));
-  collection.append(static_cast< const koltsov::Composite& >(inner));
-  const std::size_t REMOVED = collection.merge();
-  std::cout << "Duplicate figures removed: " << REMOVED << '\n';
-
-  if (!VALID_INPUT)
+  catch (const std::exception& exception)
   {
-    std::cerr << "invalid scaling parameters\n";
+    std::cerr << exception.what() << '\n';
     return EXIT_FAILURE;
   }
-
   return EXIT_SUCCESS;
+}
+
+namespace koltsov
+{
+  PolyComposite makeFigures()
+  {
+    const Rectangle RECTANGLE(RECTANGLE_WIDTH, RECTANGLE_HEIGHT, RECTANGLE_POSITION);
+    const Xquare XQUARE(XQUARE_SIDE, XQUARE_POSITION);
+
+    PolyComposite inner;
+    inner.append(RECTANGLE);
+    inner.append(XQUARE);
+
+    PolyComposite outer;
+    outer.append(static_cast< const Shape& >(inner));
+    outer.append(Rectangle(EXTRA_RECTANGLE_WIDTH, EXTRA_RECTANGLE_HEIGHT, EXTRA_RECTANGLE_POSITION));
+
+    PolyComposite figures;
+    figures.append(RECTANGLE);
+    figures.append(XQUARE);
+    figures.append(static_cast< const Shape& >(outer));
+    return figures;
+  }
+
+  void printFrame(const rectangle_t& frame)
+  {
+    std::cout << frame.width << 'x' << frame.height << " at (" << frame.pos.x << ", " << frame.pos.y << ")\n";
+  }
+
+  void printFigures(const PolyComposite& figures)
+  {
+    for (std::size_t index = 0; index < figures.size(); ++index)
+    {
+      const Shape& figure = figures.get(index);
+      std::cout << "Figure " << index + 1 << ": area=" << figure.getArea() << ", frame=";
+      printFrame(figure.getFrameRect());
+    }
+    std::cout << "Total area: " << figures.getArea() << '\n';
+    std::cout << "Total frame rectangle: ";
+    printFrame(figures.getFrameRect());
+  }
+
+  void scaleFigures(Shape& figures, point_t position, double coefficient)
+  {
+    const point_t CENTER = figures.getFrameRect().pos;
+    const point_t NEW_CENTER = {
+      position.x + coefficient * (CENTER.x - position.x),
+      position.y + coefficient * (CENTER.y - position.y),
+    };
+    figures.move(NEW_CENTER);
+    figures.scale(coefficient);
+  }
 }

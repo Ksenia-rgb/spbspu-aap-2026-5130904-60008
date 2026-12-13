@@ -1,14 +1,52 @@
 #include "composite.hpp"
 
+#include <algorithm>
 #include <cmath>
 #include <limits>
 #include <memory>
 #include <stdexcept>
+#include <unordered_set>
 #include <utility>
 
-namespace
+namespace koltsov
 {
-  constexpr double HALF = 0.5;
+  namespace
+  {
+    constexpr double HALF = 0.5;
+
+    bool hasAddress(const std::shared_ptr< Shape >* figures, std::size_t count, const Shape* address)
+    {
+      for (std::size_t index = 0; index < count; ++index)
+      {
+        if (figures[index].get() == address)
+        {
+          return true;
+        }
+      }
+      return false;
+    }
+
+    template< class Operation >
+    void transformFigures(Composite& composite, std::unordered_set< const Shape* >& visited, const Operation& transform)
+    {
+      for (std::size_t index = 0; index < composite.size(); ++index)
+      {
+        Shape& figure = composite.get(index);
+        if (!visited.insert(&figure).second)
+        {
+          continue;
+        }
+        if (auto* nested = dynamic_cast< PolyComposite* >(&figure))
+        {
+          transformFigures(*nested, visited, transform);
+        }
+        else
+        {
+          transform(figure);
+        }
+      }
+    }
+  }
 }
 
 koltsov::Composite::Composite():
@@ -66,10 +104,7 @@ koltsov::Composite& koltsov::Composite::operator=(Composite&& other) noexcept
 
 void koltsov::Composite::insertFigure(std::size_t position, const Shape& figure)
 {
-  if (position > size_)
-  {
-    throw std::out_of_range("Composite insertion position is out of range");
-  }
+  checkPosition(position);
   if (size_ == std::numeric_limits< std::size_t >::max())
   {
     throw std::length_error("Composite is too large");
@@ -92,12 +127,9 @@ void koltsov::Composite::insertFigure(std::size_t position, const Shape& figure)
   ++size_;
 }
 
-void koltsov::Composite::insertComposite(std::size_t position, const Composite& other) const
+void koltsov::Composite::insertComposite(std::size_t position, const Composite& other)
 {
-  if (position > size_)
-  {
-    throw std::out_of_range("Composite insertion position is out of range");
-  }
+  checkPosition(position);
   if (other.size_ > std::numeric_limits< std::size_t >::max() - size_)
   {
     throw std::length_error("Composite is too large");
@@ -123,7 +155,7 @@ void koltsov::Composite::insertComposite(std::size_t position, const Composite& 
   size_ = NEW_SIZE;
 }
 
-void koltsov::Composite::insertMovedComposite(std::size_t position, Composite& other) const
+void koltsov::Composite::insertMovedComposite(std::size_t position, Composite& other)
 {
   insertComposite(position, other);
   if (this != &other)
@@ -309,7 +341,7 @@ const koltsov::Shape& koltsov::Composite::get(std::size_t index) const
   return at(index);
 }
 
-void koltsov::Composite::eraseAt(std::size_t index) const
+void koltsov::Composite::eraseAt(std::size_t index)
 {
   if (index >= size_)
   {
@@ -370,159 +402,240 @@ bool koltsov::Composite::empty() const
 
 std::size_t koltsov::Composite::merge()
 {
-  return static_cast< const Composite& >(*this).merge();
+  return mergeFigures(size_, nullptr, 0);
 }
 
 std::size_t koltsov::Composite::merge() const
 {
-  std::size_t unique_size = 0;
+  return countDuplicates(nullptr, 0);
+}
+
+void koltsov::Composite::checkPosition(std::size_t position) const
+{
+  if (position > size_)
+  {
+    throw std::out_of_range("Composite insertion position is out of range");
+  }
+}
+
+std::size_t koltsov::Composite::countDuplicates(const std::shared_ptr< Shape >* figures, std::size_t count) const
+{
+  std::size_t removed = 0;
   for (std::size_t index = 0; index < size_; ++index)
   {
-    bool seen = false;
-    for (std::size_t previous = 0; previous < index; ++previous)
+    if (hasAddress(figures_, index, figures_[index].get()))
     {
-      if (figures_[previous].get() == figures_[index].get())
-      {
-        seen = true;
-        break;
-      }
+      ++removed;
     }
-    if (!seen)
+  }
+  for (std::size_t index = 0; index < count; ++index)
+  {
+    const Shape* address = figures[index].get();
+    if (hasAddress(figures_, size_, address) || hasAddress(figures, index, address))
     {
-      ++unique_size;
+      ++removed;
+    }
+  }
+  return removed;
+}
+
+std::size_t koltsov::Composite::mergeFigures(
+    std::size_t position, const std::shared_ptr< Shape >* figures, std::size_t count)
+{
+  checkPosition(position);
+  if (count > std::numeric_limits< std::size_t >::max() - size_)
+  {
+    throw std::length_error("Composite is too large");
+  }
+  const std::size_t REMOVED = countDuplicates(figures, count);
+  if (REMOVED == 0 && count == 0)
+  {
+    return REMOVED;
+  }
+
+  const std::size_t NEW_SIZE = size_ + count - REMOVED;
+  std::unique_ptr< std::shared_ptr< Shape >[] > merged(new std::shared_ptr< Shape >[NEW_SIZE]);
+  std::size_t target = 0;
+  std::size_t insertion = 0;
+  for (std::size_t index = 0; index < size_; ++index)
+  {
+    if (!hasAddress(merged.get(), target, figures_[index].get()))
+    {
+      merged[target++] = figures_[index];
+      if (index < position)
+      {
+        ++insertion;
+      }
     }
   }
 
-  const std::size_t REMOVED = size_ - unique_size;
-  if (REMOVED == 0)
+  const std::size_t EXISTING_COUNT = target;
+  for (std::size_t index = 0; index < count; ++index)
   {
-    return 0;
-  }
-
-  std::unique_ptr< std::shared_ptr< Shape >[] > unique(new std::shared_ptr< Shape >[unique_size]);
-  for (std::size_t index = 0, target = 0; index < size_; ++index)
-  {
-    bool seen = false;
-    for (std::size_t previous = 0; previous < index; ++previous)
+    if (!hasAddress(merged.get(), target, figures[index].get()))
     {
-      if (figures_[previous].get() == figures_[index].get())
-      {
-        seen = true;
-        break;
-      }
-    }
-    if (!seen)
-    {
-      unique[target++] = figures_[index];
+      merged[target++] = figures[index];
     }
   }
+  std::rotate(merged.get() + insertion, merged.get() + EXISTING_COUNT, merged.get() + NEW_SIZE);
 
   delete[] figures_;
-  figures_ = unique.release();
-  size_ = unique_size;
+  figures_ = merged.release();
+  size_ = NEW_SIZE;
   return REMOVED;
 }
 
-std::size_t koltsov::Composite::mergeWith(std::size_t position, const Composite& other) const
+std::size_t koltsov::Composite::merge(const Shape& figure)
 {
-  insertComposite(position, other);
-  return merge();
+  return mergeAt(size_, figure);
 }
 
-std::size_t koltsov::Composite::moveMergeWith(std::size_t position, Composite& other) const
+std::size_t koltsov::Composite::merge(const Shape& figure) const
 {
-  insertMovedComposite(position, other);
-  return merge();
+  return mergeAt(size_, figure);
 }
 
 std::size_t koltsov::Composite::merge(Composite& other)
 {
-  return mergeWith(size_, other);
+  return mergeAt(size_, other);
 }
 
 std::size_t koltsov::Composite::merge(const Composite& other)
 {
-  return mergeWith(size_, other);
+  return mergeAt(size_, other);
 }
 
 std::size_t koltsov::Composite::merge(Composite&& other)
 {
-  return moveMergeWith(size_, other);
+  return mergeAt(size_, std::move(other));
 }
 
 std::size_t koltsov::Composite::merge(Composite& other) const
 {
-  return mergeWith(size_, other);
+  return mergeAt(size_, other);
 }
 
 std::size_t koltsov::Composite::merge(const Composite& other) const
 {
-  return mergeWith(size_, other);
+  return mergeAt(size_, other);
 }
 
 std::size_t koltsov::Composite::merge(Composite&& other) const
 {
-  return moveMergeWith(size_, other);
+  return mergeAt(size_, std::move(other));
+}
+
+std::size_t koltsov::Composite::premerge()
+{
+  return merge();
+}
+
+std::size_t koltsov::Composite::premerge() const
+{
+  return merge();
+}
+
+std::size_t koltsov::Composite::premerge(const Shape& figure)
+{
+  return mergeAt(0, figure);
+}
+
+std::size_t koltsov::Composite::premerge(const Shape& figure) const
+{
+  return mergeAt(0, figure);
 }
 
 std::size_t koltsov::Composite::premerge(Composite& other)
 {
-  return mergeWith(0, other);
+  return mergeAt(0, other);
 }
 
 std::size_t koltsov::Composite::premerge(const Composite& other)
 {
-  return mergeWith(0, other);
+  return mergeAt(0, other);
 }
 
 std::size_t koltsov::Composite::premerge(Composite&& other)
 {
-  return moveMergeWith(0, other);
+  return mergeAt(0, std::move(other));
 }
 
 std::size_t koltsov::Composite::premerge(Composite& other) const
 {
-  return mergeWith(0, other);
+  return mergeAt(0, other);
 }
 
 std::size_t koltsov::Composite::premerge(const Composite& other) const
 {
-  return mergeWith(0, other);
+  return mergeAt(0, other);
 }
 
 std::size_t koltsov::Composite::premerge(Composite&& other) const
 {
-  return moveMergeWith(0, other);
+  return mergeAt(0, std::move(other));
+}
+
+std::size_t koltsov::Composite::mergeAt()
+{
+  return merge();
+}
+
+std::size_t koltsov::Composite::mergeAt() const
+{
+  return merge();
+}
+
+std::size_t koltsov::Composite::mergeAt(std::size_t position, const Shape& figure)
+{
+  checkPosition(position);
+  if (hasAddress(figures_, size_, &figure))
+  {
+    return 1 + merge();
+  }
+  const std::shared_ptr< Shape > COPY(figure.clone());
+  return mergeFigures(position, &COPY, 1);
+}
+
+std::size_t koltsov::Composite::mergeAt(std::size_t position, const Shape& figure) const
+{
+  checkPosition(position);
+  return merge() + hasAddress(figures_, size_, &figure);
 }
 
 std::size_t koltsov::Composite::mergeAt(std::size_t position, Composite& other)
 {
-  return mergeWith(position, other);
+  return mergeAt(position, static_cast< const Composite& >(other));
 }
 
 std::size_t koltsov::Composite::mergeAt(std::size_t position, const Composite& other)
 {
-  return mergeWith(position, other);
+  return mergeFigures(position, other.figures_, other.size_);
 }
 
 std::size_t koltsov::Composite::mergeAt(std::size_t position, Composite&& other)
 {
-  return moveMergeWith(position, other);
+  const std::size_t REMOVED = mergeAt(position, static_cast< const Composite& >(other));
+  if (this != &other)
+  {
+    other.clear();
+  }
+  return REMOVED;
 }
 
 std::size_t koltsov::Composite::mergeAt(std::size_t position, Composite& other) const
 {
-  return mergeWith(position, other);
+  return mergeAt(position, static_cast< const Composite& >(other));
 }
 
 std::size_t koltsov::Composite::mergeAt(std::size_t position, const Composite& other) const
 {
-  return mergeWith(position, other);
+  checkPosition(position);
+  return countDuplicates(other.figures_, other.size_);
 }
 
 std::size_t koltsov::Composite::mergeAt(std::size_t position, Composite&& other) const
 {
-  return moveMergeWith(position, other);
+  return mergeAt(position, static_cast< const Composite& >(other));
 }
 
 double koltsov::Composite::area() const
@@ -578,10 +691,11 @@ koltsov::rectangle_t koltsov::Composite::frameRect() const
 
 void koltsov::Composite::moveAll(double dx, double dy)
 {
-  for (std::size_t index = 0; index < size_; ++index)
+  std::unordered_set< const Shape* > visited;
+  transformFigures(*this, visited, [dx, dy](Shape& figure)
   {
-    figures_[index]->move(dx, dy);
-  }
+    figure.move(dx, dy);
+  });
 }
 
 void koltsov::Composite::scaleAll(double k)
@@ -596,14 +710,15 @@ void koltsov::Composite::scaleAll(double k)
   }
 
   const point_t CENTER = frameRect().pos;
-  for (std::size_t index = 0; index < size_; ++index)
+  std::unordered_set< const Shape* > visited;
+  transformFigures(*this, visited, [CENTER, k](Shape& figure)
   {
-    const point_t FIGURE_CENTER = figures_[index]->getFrameRect().pos;
+    const point_t FIGURE_CENTER = figure.getFrameRect().pos;
     const point_t NEW_CENTER
         = {CENTER.x + k * (FIGURE_CENTER.x - CENTER.x), CENTER.y + k * (FIGURE_CENTER.y - CENTER.y)};
-    figures_[index]->move(NEW_CENTER);
-    figures_[index]->scale(k);
-  }
+    figure.move(NEW_CENTER);
+    figure.scale(k);
+  });
 }
 
 double koltsov::PolyComposite::getArea() const

@@ -1,7 +1,7 @@
 #ifndef COMPOSITE_HPP
 #define COMPOSITE_HPP
 
-#include "../common/shape.hpp"
+#include <shape.hpp>
 
 #include <cstddef>
 #include <memory>
@@ -55,6 +55,7 @@ namespace koltsov
     Shape& get(std::size_t index);
     const Shape& get(std::size_t index) const;
 
+    // Throws std::out_of_range if index >= size().
     void remove(std::size_t index);
     void dropFirst();
     void dropLast();
@@ -64,6 +65,8 @@ namespace koltsov
 
     std::size_t merge();
     std::size_t merge() const;
+    std::size_t merge(const Shape& figure);
+    std::size_t merge(const Shape& figure) const;
     std::size_t merge(Composite& other);
     std::size_t merge(const Composite& other);
     std::size_t merge(Composite&& other);
@@ -71,6 +74,10 @@ namespace koltsov
     std::size_t merge(const Composite& other) const;
     std::size_t merge(Composite&& other) const;
 
+    std::size_t premerge();
+    std::size_t premerge() const;
+    std::size_t premerge(const Shape& figure);
+    std::size_t premerge(const Shape& figure) const;
     std::size_t premerge(Composite& other);
     std::size_t premerge(const Composite& other);
     std::size_t premerge(Composite&& other);
@@ -78,6 +85,10 @@ namespace koltsov
     std::size_t premerge(const Composite& other) const;
     std::size_t premerge(Composite&& other) const;
 
+    std::size_t mergeAt();
+    std::size_t mergeAt() const;
+    std::size_t mergeAt(std::size_t position, const Shape& figure);
+    std::size_t mergeAt(std::size_t position, const Shape& figure) const;
     std::size_t mergeAt(std::size_t position, Composite& other);
     std::size_t mergeAt(std::size_t position, const Composite& other);
     std::size_t mergeAt(std::size_t position, Composite&& other);
@@ -89,20 +100,21 @@ namespace koltsov
     friend class PolyComposite;
 
     void insertFigure(std::size_t position, const Shape& figure);
-    void insertComposite(std::size_t position, const Composite& other) const;
-    void insertMovedComposite(std::size_t position, Composite& other) const;
+    void insertComposite(std::size_t position, const Composite& other);
+    void insertMovedComposite(std::size_t position, Composite& other);
     Composite withCompositeAt(std::size_t position, const Composite& other) const;
     Composite withMovedCompositeAt(std::size_t position, Composite& other) const;
-    void eraseAt(std::size_t index) const;
-    std::size_t mergeWith(std::size_t position, const Composite& other) const;
-    std::size_t moveMergeWith(std::size_t position, Composite& other) const;
+    void eraseAt(std::size_t index);
+    void checkPosition(std::size_t position) const;
+    std::size_t countDuplicates(const std::shared_ptr< Shape >* figures, std::size_t count) const;
+    std::size_t mergeFigures(std::size_t position, const std::shared_ptr< Shape >* figures, std::size_t count);
     double area() const;
     rectangle_t frameRect() const;
     void moveAll(double dx, double dy);
     void scaleAll(double k);
 
-    mutable std::shared_ptr< Shape >* figures_;
-    mutable std::size_t size_;
+    std::shared_ptr< Shape >* figures_;
+    std::size_t size_;
   };
 
   class PolyComposite final: public Shape, public Composite
@@ -110,7 +122,9 @@ namespace koltsov
   public:
     PolyComposite() = default;
     PolyComposite(const PolyComposite&) = default;
+    PolyComposite(PolyComposite&&) noexcept = default;
     PolyComposite& operator=(const PolyComposite&) = default;
+    PolyComposite& operator=(PolyComposite&&) noexcept = default;
 
     double getArea() const override;
     rectangle_t getFrameRect() const override;
