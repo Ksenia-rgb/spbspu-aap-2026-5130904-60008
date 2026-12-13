@@ -12,8 +12,8 @@ namespace grekova
 {
   Composite::Composite() = default;
 
-  Composite::Composite(const Composite &other)
-      : figures_(other.size_ ? std::make_unique< pointer[] >(other.size_) : nullptr),
+  Composite::Composite(const Composite &other): 
+        figures_(other.size_ ? std::make_unique< pointer[] >(other.size_) : nullptr),
         size_(other.size_),
         capacity_(other.size_)
   {
@@ -442,8 +442,10 @@ namespace grekova
     for (std::size_t i = 0; i < size_; ++i)
     {
       const point_t FIGURE_CENTER = figures_[i]->getFrameRect().center;
-      const point_t NEW_CENTER = {CENTER.x + factor * (FIGURE_CENTER.x - CENTER.x),
-                                  CENTER.y + factor * (FIGURE_CENTER.y - CENTER.y)};
+      const point_t NEW_CENTER = {
+          CENTER.x + factor * (FIGURE_CENTER.x - CENTER.x),
+          CENTER.y + factor * (FIGURE_CENTER.y - CENTER.y)
+      };
       figures_[i]->move(NEW_CENTER);
       figures_[i]->scale(factor);
     }
