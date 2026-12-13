@@ -4,6 +4,7 @@
 #include <iostream>
 #include <iterator>
 
+#include "../common/constants.hpp"
 #include "../common/rectangle.hpp"
 #include "../common/xquare.hpp"
 #include "composite.hpp"
