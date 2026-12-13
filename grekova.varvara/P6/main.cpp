@@ -43,7 +43,7 @@ int main()
   outer.append(static_cast<const grekova::Shape &>(inner));
   outer.append(grekova::Rectangle({extra_rectangle_x, rectangle_height}, 1.0, extra_rectangle_height));
 
-  grekova::Composite collection;
+  grekova::PolyComposite collection;
   collection.append(static_cast<const grekova::Shape &>(outer));
   collection.append(grekova::Rectangle({0.0, 0.0}, 2.0, 2.0));
 
