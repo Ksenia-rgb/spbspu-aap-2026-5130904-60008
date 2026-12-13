@@ -1,7 +1,7 @@
-#include <algorithm>
 #include <cmath>
 #include <cstddef>
 #include <cstdlib>
+#include <exception>
 #include <iostream>
 #include <sstream>
 #include <stdexcept>
@@ -12,6 +12,7 @@
 #include "../common/circle.hpp"
 #include "../common/rectangle.hpp"
 #include "composite-shape.hpp"
+#include "polymorphic-shape.hpp"
 
 namespace dumina
 {
@@ -22,6 +23,21 @@ namespace dumina
   const int EXIT_ERROR = 1;
   const std::size_t BAD_INDEX = 100;
   const double HALF = 0.5;
+  constexpr double BUBBLE_X = -4.0;
+  constexpr double BUBBLE_Y = 3.0;
+  constexpr double BUBBLE_RADIUS = 2.0;
+  constexpr double BUBBLE_CIRCLE_X = -3.5;
+  constexpr double BUBBLE_CIRCLE_Y = 3.5;
+  constexpr double ORIGIN = 0.0;
+  constexpr double ONE = 1.0;
+  constexpr double TWO = 2.0;
+  constexpr double THREE = 3.0;
+  constexpr double FIVE = 5.0;
+  constexpr double RECTANGLE_WIDTH = 4.0;
+  constexpr double CIRCLE_RADIUS = 1.5;
+  constexpr double TWENTY = 20.0;
+  constexpr double SEVEN = 7.0;
+  constexpr double UNIT_RADIUS = 1.0;
 
   bool isPositiveFinite(double value)
   {
@@ -34,15 +50,6 @@ namespace dumina
               << frame.pos.y << ")\n";
   }
 
-  rectangle_t unionFrames(const rectangle_t& first, const rectangle_t& second)
-  {
-    const double left = std::min(first.pos.x - first.width * HALF, second.pos.x - second.width * HALF);
-    const double right = std::max(first.pos.x + first.width * HALF, second.pos.x + second.width * HALF);
-    const double bottom = std::min(first.pos.y - first.height * HALF, second.pos.y - second.height * HALF);
-    const double top = std::max(first.pos.y + first.height * HALF, second.pos.y + second.height * HALF);
-    return {right - left, top - bottom, {(left + right) * HALF, (bottom + top) * HALF}};
-  }
-
   void printShapes(const std::string& title, const CompositeShape& shapes)
   {
     std::cout << "=== " << title << " ===\n";
@@ -51,38 +58,19 @@ namespace dumina
       std::cout << "Composite shape is empty\n";
       return;
     }
-    double totalArea = 0.0;
-    rectangle_t totalFrame = shapes.first().getFrameRect();
     for (std::size_t i = 0; i < shapes.size(); ++i)
     {
-      const double area = shapes.at(i).getArea();
-      std::cout << "Shape " << i + 1 << ": area = " << area << "; frame: ";
+      std::cout << "Shape " << i + 1 << ": area = " << shapes.at(i).getArea() << "; frame: ";
       printFrame(shapes.at(i).getFrameRect());
-      totalArea += area;
-      totalFrame = unionFrames(totalFrame, shapes.at(i).getFrameRect());
     }
-    std::cout << "Total area = " << totalArea << '\n';
+    std::cout << "Total area = " << shapes.getArea() << '\n';
     std::cout << "Total frame: ";
-    printFrame(totalFrame);
-  }
-
-  void scaleAboutPoint(Shape& shape, const point_t& center, double factor)
-  {
-    const point_t before = shape.getFrameRect().pos;
-    shape.move(center);
-    const point_t after = shape.getFrameRect().pos;
-    const double dx = after.x - before.x;
-    const double dy = after.y - before.y;
-    shape.scale(factor);
-    shape.move(-dx * factor, -dy * factor);
+    printFrame(shapes.getFrameRect());
   }
 
   void scaleAll(CompositeShape& shapes, const point_t& center, double factor)
   {
-    for (std::size_t i = 0; i < shapes.size(); ++i)
-    {
-      scaleAboutPoint(shapes.get(i), center, factor);
-    }
+    shapes.scaleAbout(center, factor);
   }
 
   bool parseNumber(const std::string& text, double& value)
@@ -106,15 +94,15 @@ namespace dumina
       return false;
     }
     std::istringstream stream(line);
-    std::string xText;
-    std::string yText;
-    std::string factorText;
+    std::string x_text;
+    std::string y_text;
+    std::string factor_text;
     std::string extra;
-    if (!(stream >> xText >> yText >> factorText) || (stream >> extra))
+    if (!(stream >> x_text >> y_text >> factor_text) || (stream >> extra))
     {
       return false;
     }
-    return parseNumber(xText, center.x) && parseNumber(yText, center.y) && parseNumber(factorText, factor);
+    return parseNumber(x_text, center.x) && parseNumber(y_text, center.y) && parseNumber(factor_text, factor);
   }
 
   void demonstrateInterface(const CompositeShape& shapes)
@@ -143,6 +131,43 @@ namespace dumina
       std::cout << "at(" << BAD_INDEX << ") threw: " << error.what() << '\n';
     }
   }
+  void demonstrateExtendedInterface(const CompositeShape& shapes)
+  {
+    std::cout << "=== Extended interface ===\n";
+    const CompositeShape bigger = shapes.append(shapes);
+    std::cout << "const append(const CompositeShape&): original size = " << shapes.size()
+              << ", new size = " << bigger.size() << '\n';
+    CompositeShape target = shapes;
+    target.append(shapes);
+    std::cout << "append(const CompositeShape&): size = " << target.size() << '\n';
+    target.preappend(CompositeShape(shapes));
+    std::cout << "preappend(CompositeShape&&): size = " << target.size() << '\n';
+    CompositeShape donor = shapes;
+    target.add(1, std::move(donor));
+    std::cout << "add(1, CompositeShape&&): size = " << target.size() << ", donor size = " << donor.size() << '\n';
+
+    CompositeShape merged = shapes;
+    std::cout << "merge(own first shape): duplicates = " << merged.merge(merged.first()) << ", size = " << merged.size()
+              << '\n';
+    std::cout << "merge(Circle): duplicates = "
+              << merged.merge(Circle({dumina::TWENTY, dumina::TWENTY}, dumina::UNIT_RADIUS))
+              << ", size = " << merged.size() << '\n';
+    std::cout << "merge(itself): duplicates = " << merged.merge(merged) << ", size = " << merged.size() << '\n';
+    std::cout << "premerge(shapes): duplicates = " << merged.premerge(shapes) << ", size = " << merged.size() << '\n';
+    std::cout << "mergeAt(1, own last shape): duplicates = " << merged.mergeAt(1, merged.last())
+              << ", size = " << merged.size() << '\n';
+    std::cout << "merge(): removed = " << merged.merge()
+              << ", const premerge(): " << static_cast< const CompositeShape& >(merged).premerge()
+              << ", const mergeAt(): " << static_cast< const CompositeShape& >(merged).mergeAt() << '\n';
+
+    PolymorphicCompositeShape group(shapes);
+    const PolymorphicCompositeShape group_copy(
+        shapes.append(Circle({dumina::SEVEN, dumina::SEVEN}, dumina::UNIT_RADIUS)));
+    Shape* const as_shape = &group;
+    std::cout << "polymorphic group: area = " << as_shape->getArea() << ", frame: ";
+    printFrame(as_shape->getFrameRect());
+    std::cout << "polymorphic group built from const append: size = " << group_copy.size() << '\n';
+  }
 }
 
 int main()
@@ -151,15 +176,24 @@ int main()
   using dumina::Circle;
   using dumina::CompositeShape;
   using dumina::point_t;
+  using dumina::PolymorphicCompositeShape;
   using dumina::Rectangle;
 
   try
   {
-    CompositeShape shapes;
-    shapes.preappend(Bubble({-4.0, 3.0}, 2.0, {-3.5, 3.5}));
-    shapes.append(Rectangle({0.0, 0.0}, 4.0, 2.0));
-    shapes.add(1, Circle({5.0, 5.0}, 1.5));
+    PolymorphicCompositeShape inner;
+    inner.append(Rectangle({dumina::ONE, dumina::ONE}, dumina::TWO, dumina::TWO));
+    inner.append(Circle({dumina::THREE, dumina::ONE}, dumina::ONE));
 
+    PolymorphicCompositeShape group;
+    group.append(Bubble({dumina::BUBBLE_X, dumina::BUBBLE_Y}, dumina::BUBBLE_RADIUS,
+        {dumina::BUBBLE_CIRCLE_X, dumina::BUBBLE_CIRCLE_Y}));
+    group.append(inner.asShape());
+
+    CompositeShape shapes;
+    shapes.preappend(Rectangle({dumina::ORIGIN, dumina::ORIGIN}, dumina::RECTANGLE_WIDTH, dumina::TWO));
+    shapes.append(Circle({dumina::FIVE, dumina::FIVE}, dumina::CIRCLE_RADIUS));
+    shapes.add(1, group.asShape());
     point_t center = {0.0, 0.0};
     double factor = 0.0;
     if (!dumina::readParameters(center, factor))
