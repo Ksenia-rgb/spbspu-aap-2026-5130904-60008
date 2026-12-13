@@ -24,15 +24,12 @@ namespace babikov
   const point_t XQUARE_CENTER = {0.0, 3.0};
   const point_t NESTED_RECT_POS = {-2.0, -1.0};
   const point_t NESTED_XQ_POS = {-1.0, -2.0};
+  const point_t SHARED_RECT_POS = {2.0, 2.0};
 
   constexpr double HALF_DIV = 2.0;
 
   void scaleFromPoint(Shape& shape, const point_t& point, double coefficient);
-  void scaleAll(
-    CompositeShape& shapes,
-    const point_t& point,
-    double coefficient
-  );
+  void scaleAll(CompositeShape& shapes, const point_t& point, double coefficient);
 
   void printFrame(const Shape& shape);
   void printTotalFrame(const CompositeShape& shapes);
@@ -106,7 +103,7 @@ namespace babikov
     outer.append(static_cast<const Shape&>(nested));
 
     CompositeShape extra_batch;
-    Shape* shared_rect = new Rectangle(1.0, 1.0, {2.0, 2.0});
+    Shape* const shared_rect = new Rectangle(1.0, 1.0, SHARED_RECT_POS);
     extra_batch.append(shared_rect);
     extra_batch.merge(shared_rect);
 
@@ -130,11 +127,7 @@ namespace babikov
     shape.move({new_x, new_y});
   }
 
-  void scaleAll(
-    CompositeShape& shapes,
-    const point_t& point,
-    double coefficient
-  )
+  void scaleAll(CompositeShape& shapes, const point_t& point, double coefficient)
   {
     for (std::size_t i = 0; i < shapes.size(); ++i)
     {
@@ -209,7 +202,7 @@ namespace babikov
 
     for (std::size_t i = 0; i < shapes.size(); ++i)
     {
-      const Shape* current = shapes.at(i);
+      const Shape* const current = shapes.at(i);
 
       std::cout << "\nShape " << i + 1 << ":\n";
       std::cout << "Area = " << current->getArea() << '\n';
