@@ -19,13 +19,13 @@ namespace
 
   void printFigure(const grekova::Shape &figure, std::size_t number);
 
-  bool readScalingParams(double &dx, double &dy, double &k);
+  bool readScalingParams(double &dx, double &dy, double &factor);
 }
 
 int main()
 {
-  double dx = 0.0, dy = 0.0, k = 0.0;
-  if (!readScalingParams(dx, dy, k))
+  double dx = 0.0, dy = 0.0, factor = 0.0;
+  if (!readScalingParams(dx, dy, factor))
   {
     std::cerr << "invalid scaling parameters\n";
     return EXIT_FAILURE;
@@ -41,29 +41,33 @@ int main()
 
   grekova::PolyComposite outer;
   outer.append(static_cast<const grekova::Shape &>(inner));
-
   outer.append(grekova::Rectangle({extra_rectangle_x, rectangle_height}, 1.0, extra_rectangle_height));
 
-  grekova::Shape *const figures[] = {&rectangle, &xquare, &inner, &outer};
-  const std::size_t figure_count = sizeof(figures) / sizeof(figures[0]);
+  grekova::Composite collection;
+  collection.append(static_cast<const grekova::Shape &>(outer));
+  collection.append(grekova::Rectangle({0.0, 0.0}, 2.0, 2.0)); // Добавляем еще одну фигуру для наглядности
+
+  grekova::Shape *const figures[] = {&rectangle, &xquare, &inner, &outer, &collection};
+  constexpr std::size_t figure_count = sizeof(figures) / sizeof(figures[0]);
 
   std::cout << std::fixed << std::setprecision(2);
+
+  std::cout << "Before scaling and moving\n";
   for (std::size_t index = 0; index < figure_count; ++index)
   {
     printFigure(*figures[index], index + 1);
   }
 
-  grekova::Composite collection;
-  collection.append(static_cast<const grekova::Composite &>(inner));
-  collection.append(static_cast<const grekova::Composite &>(inner));
-  const std::size_t REMOVED = collection.merge();
-  std::cout << "Duplicate figures removed: " << REMOVED << '\n';
+  std::cout << "\nApplying scaling (factor=" << factor << ") and moving (dx=" << dx << ", dy=" << dy << ")\n";
 
-  outer.scale(k);
-  outer.move(dx, dy);
+  collection.scale(factor);
+  collection.move(dx, dy);
 
-  std::cout << "After scaling and moving outer:\n";
-  printFigure(outer, 5);
+  std::cout << "\n--- After scaling and moving ---\n";
+  for (std::size_t index = 0; index < figure_count; ++index)
+  {
+    printFigure(*figures[index], index + 1);
+  }
 
   return EXIT_SUCCESS;
 }
@@ -77,13 +81,13 @@ namespace
               << FRAME.height << " at (" << FRAME.center.x << ", " << FRAME.center.y << ")\n";
   }
 
-  bool readScalingParams(double &dx, double &dy, double &k)
+  bool readScalingParams(double &dx, double &dy, double &factor)
   {
-    if (!(std::cin >> dx >> dy >> k))
+    if (!(std::cin >> dx >> dy >> factor))
       return false;
     if (!std::isfinite(dx) || !std::isfinite(dy))
       return false;
-    if (!std::isfinite(k) || k <= 0.0)
+    if (!std::isfinite(factor) || factor <= 0.0)
       return false;
 
     std::cin >> std::ws;

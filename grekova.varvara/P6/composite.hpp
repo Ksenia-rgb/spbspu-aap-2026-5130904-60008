@@ -79,7 +79,7 @@ namespace grekova
     double area() const;
     rectangle_t frameRect() const;
     void moveAll(double dx, double dy);
-    void scaleAll(double k);
+    void scaleAll(double factor);
 
     void ensureCapacity(std::size_t needed) const;
     void destroy() noexcept;
@@ -100,7 +100,7 @@ namespace grekova
     rectangle_t getFrameRect() const override;
     void move(point_t position) override;
     void move(double dx, double dy) override;
-    void scale(double k) override;
+    void scale(double factor) override;
     Shape *clone() const override;
   };
 }

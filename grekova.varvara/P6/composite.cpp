@@ -240,7 +240,7 @@ namespace grekova
         ++unique_size;
     }
 
-    std::size_t removed = size_ - unique_size;
+    const std::size_t removed = size_ - unique_size;
     if (removed == 0)
       return 0;
 
@@ -329,9 +329,9 @@ namespace grekova
       figures_[i]->move(dx, dy);
   }
 
-  void Composite::scaleAll(double k)
+  void Composite::scaleAll(double factor)
   {
-    if (!std::isfinite(k) || k <= 0.0)
+    if (!std::isfinite(factor) || factor <= 0.0)
     {
       throw std::invalid_argument("Scale coefficient must be positive and finite");
     }
@@ -342,10 +342,10 @@ namespace grekova
     for (std::size_t i = 0; i < size_; ++i)
     {
       const point_t FIGURE_CENTER = figures_[i]->getFrameRect().center;
-      const point_t NEW_CENTER = {CENTER.x + k * (FIGURE_CENTER.x - CENTER.x),
-                                  CENTER.y + k * (FIGURE_CENTER.y - CENTER.y)};
+      const point_t NEW_CENTER = {CENTER.x + factor * (FIGURE_CENTER.x - CENTER.x),
+                                  CENTER.y + factor * (FIGURE_CENTER.y - CENTER.y)};
       figures_[i]->move(NEW_CENTER);
-      figures_[i]->scale(k);
+      figures_[i]->scale(factor);
     }
   }
 
@@ -361,7 +361,7 @@ namespace grekova
   }
 
   void PolyComposite::move(double dx, double dy) { moveAll(dx, dy); }
-  void PolyComposite::scale(double k) { scaleAll(k); }
+  void PolyComposite::scale(double factor) { scaleAll(factor); }
 
   Shape *PolyComposite::clone() const { return new PolyComposite(*this); }
 }
