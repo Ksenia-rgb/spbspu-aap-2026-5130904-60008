@@ -56,7 +56,8 @@ namespace stremetskiy
   {
     if (this != &other)
     {
-      Shape **new_shapes = other.size_ > 0 ? new Shape *[other.size_] : nullptr;
+      Shape **const new_shapes = other.size_ > 0 ? new Shape *[other.size_] : nullptr;
+
       size_t i = 0;
       try
       {
@@ -115,7 +116,7 @@ namespace stremetskiy
       throw std::out_of_range(indexerr);
     }
 
-    Shape **new_shapes = new Shape *[size_ + 1];
+    Shape **const new_shapes = new Shape *[size_ + 1];
     for (size_t i = 0; i < index; ++i)
     {
       new_shapes[i] = shapes_[i];
@@ -221,7 +222,7 @@ namespace stremetskiy
       return;
     }
 
-    Shape **new_shapes = new Shape *[size_ - 1];
+    Shape **const new_shapes = new Shape *[size_ - 1];
     for (size_t i = 0; i < index; ++i)
     {
       new_shapes[i] = shapes_[i];
