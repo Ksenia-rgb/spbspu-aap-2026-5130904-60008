@@ -45,7 +45,7 @@ int main()
   outer.append(grekova::Rectangle({extra_rectangle_x, rectangle_height}, 1.0, extra_rectangle_height));
 
   grekova::Shape *const figures[] = {&rectangle, &xquare, &inner, &outer};
-  const std::size_t figure_count = std::size(figures);
+  const std::size_t figure_count = sizeof(figures) / sizeof(figures[0]);
 
   std::cout << std::fixed << std::setprecision(2);
   for (std::size_t index = 0; index < figure_count; ++index)
