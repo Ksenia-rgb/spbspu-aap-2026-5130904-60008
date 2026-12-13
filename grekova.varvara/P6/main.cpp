@@ -33,12 +33,12 @@ int main()
   inner.append(xquare);
 
   grekova::PolyComposite outer;
-  outer.append(static_cast<const grekova::Shape &>(inner));
+  outer.append(static_cast< const grekova::Shape & >(inner));
   outer.append(grekova::Rectangle({extra_rectangle_x, rectangle_height}, 1.0, extra_rectangle_height));
 
   grekova::PolyComposite collection;
   collection.append(static_cast<const grekova::Shape &>(outer));
-  collection.append(grekova::Rectangle({0.0, 0.0}, 2.0, 2.0));
+  collection.append(grekova::Rectangle({0.0, 0.0}, TWO, TWO));
 
   grekova::Shape *const figures[] = {&rectangle, &xquare, &inner, &outer, &collection};
   constexpr std::size_t figure_count = sizeof(figures) / sizeof(figures[0]);

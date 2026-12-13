@@ -89,7 +89,7 @@ namespace grekova
     mutable std::size_t capacity_ = 0;
   };
 
-  class PolyComposite final:public Shape, public Composite
+  class PolyComposite final : public Shape, public Composite
   {
   public:
     PolyComposite() = default;
