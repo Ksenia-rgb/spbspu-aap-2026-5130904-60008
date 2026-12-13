@@ -378,7 +378,7 @@ namespace babikov
       }
     }
 
-    std::size_t duplicates = deduplicateSelf();
+    const std::size_t duplicates = deduplicateSelf();
 
     if (containsAddress(shape, size_))
     {
@@ -909,4 +909,3 @@ namespace babikov
     return size_ == 0;
   }
 }
-
