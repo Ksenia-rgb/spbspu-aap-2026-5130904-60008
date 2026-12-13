@@ -274,10 +274,10 @@ namespace grekova
     return temp.merge();
   }
 
-  std::size_t Composite::moveMergeWith(std::size_t position, Composite&& other) const
+  std::size_t Composite::moveMergeWith(std::size_t position, Composite &&other) const
   {
     Composite temp(*this);
-    temp.insertMovedComposite(position, std::move(other)); 
+    temp.insertMovedComposite(position, std::move(other));
     return temp.merge();
   }
 
