@@ -1,14 +1,14 @@
-#ifndef CIRCLE_HPP
-#define CIRCLE_HPP
+#ifndef RECTANGLE_HPP
+#define RECTANGLE_HPP
 
 #include "shape.hpp"
 
 namespace stremetskiy
 {
-  class Circle: public Shape
+  class Rectangle : public Shape
   {
   public:
-    Circle(double, point_t);
+    Rectangle(double, double, point_t);
 
     double getArea() const override;
     rectangle_t getFrameRect() const override;
@@ -18,8 +18,11 @@ namespace stremetskiy
 
     void scale(double) override;
 
+    Shape *clone() const override;
+
   private:
-    double r_;
+    double width_;
+    double height_;
     point_t pos_;
   };
 }

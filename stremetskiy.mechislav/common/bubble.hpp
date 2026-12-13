@@ -1,14 +1,14 @@
-#ifndef RECTANGLE_HPP
-#define RECTANGLE_HPP
+#ifndef BUBBLE_HPP
+#define BUBBLE_HPP
 
 #include "shape.hpp"
 
 namespace stremetskiy
 {
-  class Rectangle: public Shape
+  class Bubble : public Shape
   {
   public:
-    Rectangle(double, double, point_t);
+    Bubble(double, point_t, point_t);
 
     double getArea() const override;
     rectangle_t getFrameRect() const override;
@@ -18,10 +18,12 @@ namespace stremetskiy
 
     void scale(double) override;
 
+    Shape *clone() const override;
+
   private:
-    double width_;
-    double height_;
+    double r_;
     point_t pos_;
+    point_t center_;
   };
 }
 
