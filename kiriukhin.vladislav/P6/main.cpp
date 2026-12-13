@@ -6,7 +6,7 @@
 
 #include "composite-shape.hpp"
 
-namespace {
+namespace kiriukhin{
   kiriukhin::CompositeShape makeShapes()
   {
     const kiriukhin::DemoShapes sample;
