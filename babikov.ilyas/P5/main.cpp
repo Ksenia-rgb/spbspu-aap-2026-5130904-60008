@@ -4,8 +4,8 @@
 #include <iostream>
 #include <stdexcept>
 
-#include "rectangle.hpp"
-#include "xquare.hpp"
+#include "../common/rectangle.hpp"
+#include "../common/xquare.hpp"
 
 namespace babikov
 {
