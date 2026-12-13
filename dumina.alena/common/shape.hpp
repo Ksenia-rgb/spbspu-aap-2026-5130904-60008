@@ -2,8 +2,10 @@
 #define SHAPE_HPP
 
 #include "base-types.hpp"
-namespace dumina {
-  class Shape {
+namespace dumina
+{
+  class Shape
+  {
   public:
     virtual ~Shape() = default;
 
