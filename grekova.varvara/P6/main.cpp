@@ -24,13 +24,6 @@ namespace
 
 int main()
 {
-  double dx = 0.0, dy = 0.0, factor = 0.0;
-  if (!readScalingParams(dx, dy, factor))
-  {
-    std::cerr << "invalid scaling parameters\n";
-    return EXIT_FAILURE;
-  }
-
   grekova::Rectangle rectangle({1.0, 1.0}, rectangle_width, rectangle_height);
 
   grekova::Xquare xquare({xquare_x, 1.0}, xquare_side);
@@ -58,12 +51,19 @@ int main()
     printFigure(*figures[index], index + 1);
   }
 
+  double dx = 0.0, dy = 0.0, factor = 0.0;
+  if (!readScalingParams(dx, dy, factor))
+  {
+    std::cerr << "invalid scaling parameters\n";
+    return EXIT_FAILURE;
+  }
+
   std::cout << "\nApplying scaling (factor=" << factor << ") and moving (dx=" << dx << ", dy=" << dy << ")\n";
 
   collection.scale(factor);
   collection.move(dx, dy);
 
-  std::cout << "\n--- After scaling and moving ---\n";
+  std::cout << "\nAfter scaling and moving\n";
   for (std::size_t index = 0; index < figure_count; ++index)
   {
     printFigure(*figures[index], index + 1);
@@ -84,11 +84,17 @@ namespace
   bool readScalingParams(double &dx, double &dy, double &factor)
   {
     if (!(std::cin >> dx >> dy >> factor))
+    {
       return false;
+    }
     if (!std::isfinite(dx) || !std::isfinite(dy))
+    {
       return false;
+    }
     if (!std::isfinite(factor) || factor <= 0.0)
+    {
       return false;
+    }
 
     std::cin >> std::ws;
     return std::cin.eof();

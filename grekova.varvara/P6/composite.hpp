@@ -13,7 +13,7 @@ namespace grekova
   class Composite
   {
   public:
-    using pointer = std::shared_ptr<Shape>;
+    using pointer = std::shared_ptr< Shape >;
 
     Composite();
     Composite(const Composite &other);
@@ -84,12 +84,12 @@ namespace grekova
     void ensureCapacity(std::size_t needed) const;
     void destroy() noexcept;
 
-    mutable std::unique_ptr<pointer[]> figures_;
+    mutable std::unique_ptr< pointer[] > figures_;
     mutable std::size_t size_ = 0;
     mutable std::size_t capacity_ = 0;
   };
 
-  class PolyComposite final : public Shape, public Composite
+  class PolyComposite final:public Shape, public Composite
   {
   public:
     PolyComposite() = default;
