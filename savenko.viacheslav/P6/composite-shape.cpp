@@ -16,7 +16,7 @@ namespace savenko {
       return;
     }
 
-    Shape **new_shapes = new Shape *[other.size_];
+    Shape **const new_shapes = new Shape *[other.size_];
     std::size_t created = 0;
     try {
       for (; created < other.size_; ++created) {
@@ -78,7 +78,7 @@ namespace savenko {
       throw std::out_of_range("Index is out of range");
     }
 
-    Shape **new_shapes = new Shape *[size_ + 1];
+    Shape **const new_shapes = new Shape *[size_ + 1];
     Shape *cloned = nullptr;
     try {
       cloned = shape.clone();
@@ -169,7 +169,7 @@ namespace savenko {
       return;
     }
 
-    Shape **new_shapes = new Shape *[size_ - 1];
+    Shape **const new_shapes = new Shape *[size_ - 1];
     for (std::size_t i = 0; i < index; ++i) {
       new_shapes[i] = shapes_[i];
     }
