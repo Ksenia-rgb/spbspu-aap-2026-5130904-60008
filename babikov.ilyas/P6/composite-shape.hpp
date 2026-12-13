@@ -27,6 +27,10 @@ namespace babikov
     void append(const Shape& shape);
     void add(const Shape& shape, std::size_t index);
 
+    CompositeShape preappend(const Shape& shape) const;
+    CompositeShape append(const Shape& shape) const;
+    CompositeShape add(const Shape& shape, std::size_t index) const;
+
     void add(const CompositeShape& other, std::size_t index);
     void add(CompositeShape&& other, std::size_t index);
     CompositeShape add(const CompositeShape& other, std::size_t index) const;
@@ -63,17 +67,23 @@ namespace babikov
     std::size_t merge();
     CompositeShape merge() const;
 
-    Shape* first();
-    const Shape* first() const;
+    std::size_t premerge();
+    CompositeShape premerge() const;
 
-    Shape* last();
-    const Shape* last() const;
+    std::size_t mergeAt();
+    CompositeShape mergeAt() const;
 
-    Shape* get(std::size_t index) noexcept;
-    const Shape* get(std::size_t index) const noexcept;
+    Shape& first();
+    const Shape& first() const;
 
-    Shape* at(std::size_t index);
-    const Shape* at(std::size_t index) const;
+    Shape& last();
+    const Shape& last() const;
+
+    Shape& get(std::size_t index) noexcept;
+    const Shape& get(std::size_t index) const noexcept;
+
+    Shape& at(std::size_t index);
+    const Shape& at(std::size_t index) const;
 
     void remove(std::size_t index);
     void dropFirst();
@@ -94,6 +104,9 @@ namespace babikov
 
     void swap(CompositeShape& other) noexcept;
     bool containsAddress(const Shape* ptr, std::size_t limit) const noexcept;
+    bool hasAddressInRange(const Shape* ptr, std::size_t begin, std::size_t end) const noexcept;
+    std::size_t deduplicateSelf() noexcept;
+    CompositeShape deduplicateCopy() const;
   };
 }
 

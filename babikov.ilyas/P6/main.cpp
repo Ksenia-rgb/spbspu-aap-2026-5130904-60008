@@ -1,3 +1,4 @@
+#include <cctype>
 #include <cmath>
 #include <cstddef>
 #include <cstdlib>
@@ -19,11 +20,14 @@ namespace babikov
   constexpr double NESTED_RECT_W = 2.0;
   constexpr double NESTED_RECT_H = 1.0;
   constexpr double NESTED_XQ_SIDE = 1.5;
+  constexpr double OUTER_RECT_W = 2.5;
+  constexpr double OUTER_RECT_H = 1.5;
 
   const point_t RECT_CENTER = {1.0, 1.0};
   const point_t XQUARE_CENTER = {0.0, 3.0};
   const point_t NESTED_RECT_POS = {-2.0, -1.0};
   const point_t NESTED_XQ_POS = {-1.0, -2.0};
+  const point_t OUTER_RECT_POS = {3.0, -1.0};
   const point_t SHARED_RECT_POS = {2.0, 2.0};
 
   constexpr double HALF_DIV = 2.0;
@@ -77,12 +81,14 @@ namespace babikov
       throw std::invalid_argument("Invalid input");
     }
 
-    std::cin >> std::ws;
+    const int next_char = std::cin.peek();
+    const bool valid_delim = next_char == std::char_traits<char>::eof()
+      || std::isspace(static_cast<unsigned char>(next_char));
 
     const bool valid_nums = std::isfinite(x) && std::isfinite(y);
     const bool valid_coef = std::isfinite(coefficient) && coefficient > 0.0;
 
-    if (!std::cin.eof() || !valid_nums || !valid_coef)
+    if (!valid_delim || !valid_nums || !valid_coef)
     {
       throw std::invalid_argument("Invalid scaling parameters");
     }
@@ -102,6 +108,7 @@ namespace babikov
     PolymorphicCompositeShape outer;
     const Shape& nested_shape = nested;
     outer.append(nested_shape);
+    outer.append(Rectangle(OUTER_RECT_W, OUTER_RECT_H, OUTER_RECT_POS));
 
     CompositeShape extra_batch;
     Shape* const shared_rect = new Rectangle(1.0, 1.0, SHARED_RECT_POS);
@@ -133,7 +140,7 @@ namespace babikov
   {
     for (std::size_t i = 0; i < shapes.size(); ++i)
     {
-      scaleFromPoint(*shapes.at(i), point, coefficient);
+      scaleFromPoint(shapes.at(i), point, coefficient);
     }
   }
 
@@ -152,7 +159,7 @@ namespace babikov
       throw std::invalid_argument("No shapes to calculate");
     }
 
-    rectangle_t frame = shapes.first()->getFrameRect();
+    rectangle_t frame = shapes.first().getFrameRect();
 
     double min_x = frame.pos.x - frame.width / HALF_DIV;
     double max_x = frame.pos.x + frame.width / HALF_DIV;
@@ -161,7 +168,7 @@ namespace babikov
 
     for (std::size_t i = 1; i < shapes.size(); ++i)
     {
-      frame = shapes.at(i)->getFrameRect();
+      frame = shapes.at(i).getFrameRect();
 
       const double left = frame.pos.x - frame.width / HALF_DIV;
       const double right = frame.pos.x + frame.width / HALF_DIV;
@@ -204,18 +211,19 @@ namespace babikov
 
     for (std::size_t i = 0; i < shapes.size(); ++i)
     {
-      const Shape* const current = shapes.at(i);
+      const Shape& current = shapes.at(i);
 
       std::cout << "\nShape " << i + 1 << ":\n";
-      std::cout << "Area = " << current->getArea() << '\n';
+      std::cout << "Area = " << current.getArea() << '\n';
 
-      total_area += current->getArea();
+      total_area += current.getArea();
 
       std::cout << "Frame: ";
-      printFrame(*current);
+      printFrame(current);
     }
 
     std::cout << "\nTotal area = " << total_area << '\n';
     printTotalFrame(shapes);
   }
 }
+

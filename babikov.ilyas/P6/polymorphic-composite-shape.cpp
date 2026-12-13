@@ -44,7 +44,7 @@ namespace babikov
 
     for (std::size_t i = 0; i < size(); ++i)
     {
-      total_area += get(i)->getArea();
+      total_area += get(i).getArea();
     }
 
     return total_area;
@@ -57,7 +57,7 @@ namespace babikov
       throw std::logic_error(EMPTY_SHAPE_ERR);
     }
 
-    const rectangle_t first_rect = get(0)->getFrameRect();
+    const rectangle_t first_rect = get(0).getFrameRect();
     double min_x = first_rect.pos.x - first_rect.width / HALF_DIV;
     double max_x = first_rect.pos.x + first_rect.width / HALF_DIV;
     double min_y = first_rect.pos.y - first_rect.height / HALF_DIV;
@@ -65,7 +65,7 @@ namespace babikov
 
     for (std::size_t i = 1; i < size(); ++i)
     {
-      const rectangle_t rect = get(i)->getFrameRect();
+      const rectangle_t rect = get(i).getFrameRect();
       min_x = std::min(min_x, rect.pos.x - rect.width / HALF_DIV);
       max_x = std::max(max_x, rect.pos.x + rect.width / HALF_DIV);
       min_y = std::min(min_y, rect.pos.y - rect.height / HALF_DIV);
@@ -102,7 +102,7 @@ namespace babikov
   {
     for (std::size_t i = 0; i < size(); ++i)
     {
-      get(i)->move(dx, dy);
+      get(i).move(dx, dy);
     }
   }
 
@@ -117,13 +117,13 @@ namespace babikov
 
     for (std::size_t i = 0; i < size(); ++i)
     {
-      Shape* item = get(i);
-      const point_t item_pos = item->getFrameRect().pos;
+      Shape& item = get(i);
+      const point_t item_pos = item.getFrameRect().pos;
       const double dx = (item_pos.x - center.x) * (coefficient - 1.0);
       const double dy = (item_pos.y - center.y) * (coefficient - 1.0);
 
-      item->move(dx, dy);
-      item->scale(coefficient);
+      item.move(dx, dy);
+      item.scale(coefficient);
     }
   }
 }
