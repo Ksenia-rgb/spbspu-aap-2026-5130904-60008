@@ -12,31 +12,24 @@ namespace babikov
   {
     const std::string EMPTY_SHAPE_ERR = "PolymorphicCompositeShape is empty";
     const std::string OVERFLOW_ERR = "Coordinate overflow in composite shape";
+    constexpr double HALF_DIV = 2.0;
   }
 
-  PolymorphicCompositeShape::PolymorphicCompositeShape(
-    const PolymorphicCompositeShape& other
-  ):
+  PolymorphicCompositeShape::PolymorphicCompositeShape(const PolymorphicCompositeShape& other):
     CompositeShape(other),
     Shape(other)
   {}
 
-  PolymorphicCompositeShape::PolymorphicCompositeShape(
-    PolymorphicCompositeShape&& other
-  ) noexcept:
+  PolymorphicCompositeShape::PolymorphicCompositeShape(PolymorphicCompositeShape&& other) noexcept:
     CompositeShape(std::move(other)),
     Shape(std::move(other))
   {}
 
-  PolymorphicCompositeShape::PolymorphicCompositeShape(
-    const CompositeShape& other
-  ):
+  PolymorphicCompositeShape::PolymorphicCompositeShape(const CompositeShape& other):
     CompositeShape(other)
   {}
 
-  PolymorphicCompositeShape::PolymorphicCompositeShape(
-    CompositeShape&& other
-  ) noexcept:
+  PolymorphicCompositeShape::PolymorphicCompositeShape(CompositeShape&& other) noexcept:
     CompositeShape(std::move(other))
   {}
 
@@ -65,23 +58,23 @@ namespace babikov
     }
 
     const rectangle_t first_rect = get(0)->getFrameRect();
-    double min_x = first_rect.pos.x - first_rect.width / 2.0;
-    double max_x = first_rect.pos.x + first_rect.width / 2.0;
-    double min_y = first_rect.pos.y - first_rect.height / 2.0;
-    double max_y = first_rect.pos.y + first_rect.height / 2.0;
+    double min_x = first_rect.pos.x - first_rect.width / HALF_DIV;
+    double max_x = first_rect.pos.x + first_rect.width / HALF_DIV;
+    double min_y = first_rect.pos.y - first_rect.height / HALF_DIV;
+    double max_y = first_rect.pos.y + first_rect.height / HALF_DIV;
 
     for (std::size_t i = 1; i < size(); ++i)
     {
       const rectangle_t rect = get(i)->getFrameRect();
-      min_x = std::min(min_x, rect.pos.x - rect.width / 2.0);
-      max_x = std::max(max_x, rect.pos.x + rect.width / 2.0);
-      min_y = std::min(min_y, rect.pos.y - rect.height / 2.0);
-      max_y = std::max(max_y, rect.pos.y + rect.height / 2.0);
+      min_x = std::min(min_x, rect.pos.x - rect.width / HALF_DIV);
+      max_x = std::max(max_x, rect.pos.x + rect.width / HALF_DIV);
+      min_y = std::min(min_y, rect.pos.y - rect.height / HALF_DIV);
+      max_y = std::max(max_y, rect.pos.y + rect.height / HALF_DIV);
     }
 
     const double width = max_x - min_x;
     const double height = max_y - min_y;
-    const point_t center = {min_x + width / 2.0, min_y + height / 2.0};
+    const point_t center = {min_x + width / HALF_DIV, min_y + height / HALF_DIV};
 
     if (!std::isfinite(width) || !std::isfinite(height))
     {
@@ -134,4 +127,3 @@ namespace babikov
     }
   }
 }
-

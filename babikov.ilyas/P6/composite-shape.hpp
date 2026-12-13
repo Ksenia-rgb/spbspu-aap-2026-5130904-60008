@@ -57,10 +57,7 @@ namespace babikov
     std::size_t mergeAt(Shape* shape, std::size_t index);
     std::size_t mergeAt(const CompositeShape& other, std::size_t index);
     std::size_t mergeAt(CompositeShape&& other, std::size_t index);
-    CompositeShape mergeAt(
-      const CompositeShape& other,
-      std::size_t index
-    ) const;
+    CompositeShape mergeAt(const CompositeShape& other, std::size_t index) const;
     CompositeShape mergeAt(CompositeShape&& other, std::size_t index) const;
 
     std::size_t merge();

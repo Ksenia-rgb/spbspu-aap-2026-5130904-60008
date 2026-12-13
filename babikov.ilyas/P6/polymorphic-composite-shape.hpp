@@ -15,12 +15,8 @@ namespace babikov
     PolymorphicCompositeShape(const CompositeShape& other);
     PolymorphicCompositeShape(CompositeShape&& other) noexcept;
 
-    PolymorphicCompositeShape& operator=(
-      const PolymorphicCompositeShape& other
-    ) = default;
-    PolymorphicCompositeShape& operator=(
-      PolymorphicCompositeShape&& other
-    ) noexcept = default;
+    PolymorphicCompositeShape& operator=(const PolymorphicCompositeShape& other) = default;
+    PolymorphicCompositeShape& operator=(PolymorphicCompositeShape&& other) noexcept = default;
 
     Shape* clone() const override;
 
@@ -36,4 +32,3 @@ namespace babikov
 }
 
 #endif
-
