@@ -179,7 +179,7 @@ namespace vitvickij
 
     void expand()
     {
-      if (capacity_ > std::numeric_limits<std::size_t>::max() / 2)
+      if (capacity_ > std::numeric_limits< std::size_t >::max() / 2)
       {
         throw std::bad_alloc();
       }
@@ -218,7 +218,7 @@ namespace vitvickij
 
     while ((symbol = input.get()) != EOF && symbol != '\n')
     {
-      str.pushBack(static_cast<char>(symbol));
+      str.pushBack(static_cast< char >(symbol));
     }
 
     if (symbol == EOF && str.size() == 0)
@@ -229,10 +229,7 @@ namespace vitvickij
     return input;
   }
 
-  std::size_t removeDigits(
-    const char *source,
-    char *destination,
-    std::size_t buffer_size)
+  std::size_t removeDigits(const char *source, char *destination, std::size_t buffer_size)
   {
     if (source == nullptr || destination == nullptr || buffer_size == 0)
     {
@@ -243,7 +240,7 @@ namespace vitvickij
 
     for (std::size_t i = 0; source[i] != '\0'; ++i)
     {
-      const unsigned char symbol = static_cast<unsigned char>(source[i]);
+      const unsigned char symbol = static_cast< unsigned char >(source[i]);
 
       if (symbol < '0' || symbol > '9')
       {
@@ -274,25 +271,16 @@ int main()
 
     if (!vitvickij::getline(std::cin, source))
     {
-      if (std::cin.eof() && source.size() == 0)
-      {
-        return 0;
-      }
-
       std::cerr << "Input error\n";
       return 1;
     }
 
-    std::unique_ptr<char[]> destination(
-      new char[source.size() + 1]);
+    const std::unique_ptr< char[] > destination(new char[source.size() + 1]);
 
-    const std::size_t result_size = vitvickij::removeDigits(
-      source.cStr(),
-      destination.get(),
-      source.size() + 1);
+    const std::size_t result_size = vitvickij::removeDigits(source.cStr(), destination.get(), source.size() + 1);
 
     std::cout << "String without digits:\n";
-    std::cout.write(destination.get(), static_cast<std::streamsize>(result_size));
+    std::cout.write(destination.get(), static_cast< std::streamsize >(result_size));
     std::cout << '\n';
   }
   catch (const std::exception &error)
