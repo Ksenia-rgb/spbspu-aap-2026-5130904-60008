@@ -34,9 +34,9 @@ int main()
 {
   try
   {
-    koshutin::Rectangle rectangle(koshutin::rectangle_width, koshutin::rectangle_height, koshutin::rectangle_pos);
-    koshutin::Circle circle(koshutin::circle_radius, koshutin::circle_pos);
-    koshutin::Bubble bubble(koshutin::bubble_radius, koshutin::bubble_circle_pos, koshutin::bubble_pos);
+   const  koshutin::Rectangle rectangle(koshutin::rectangle_width, koshutin::rectangle_height, koshutin::rectangle_pos);
+   const  koshutin::Circle circle(koshutin::circle_radius, koshutin::circle_pos);
+   const  koshutin::Bubble bubble(koshutin::bubble_radius, koshutin::bubble_circle_pos, koshutin::bubble_pos);
 
     koshutin::CompositeShape composite;
     composite.append(rectangle);

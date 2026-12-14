@@ -165,7 +165,7 @@ namespace koshutin
     {
       throw std::out_of_range("Index out of range");
     }
-    Shape **new_shapes = new Shape *[size_ + 1];
+    Shape **const new_shapes = new Shape *[size_ + 1];
     Shape *cloned = nullptr;
     try
     {
@@ -267,7 +267,7 @@ namespace koshutin
       clear();
       return;
     }
-    Shape **new_shapes = new Shape *[size_ - 1];
+    Shape **const new_shapes = new Shape *[size_ - 1];
     for (std::size_t i = 0; i < index; ++i)
     {
       new_shapes[i] = shapes_[i];
@@ -317,6 +317,4 @@ namespace koshutin
     return size_ == 0;
   }
 }
-
-
 
