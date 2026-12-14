@@ -27,13 +27,25 @@ namespace grekova
     void append(const Shape &figure);
     void add(std::size_t position, const Shape &figure);
 
-    void preappend(Composite other);
-    void append(Composite other);
-    void add(std::size_t position, Composite other);
+    Composite preappend(const Shape &figure) const;
+    Composite append(const Shape &figure) const;
+    Composite add(std::size_t position, const Shape &figure) const;
 
-    Composite preappend(Composite other) const;
-    Composite append(Composite other) const;
-    Composite add(std::size_t position, Composite other) const;
+    void preappend(const Composite &other);
+    void append(const Composite &other);
+    void add(std::size_t position, const Composite &other);
+
+    void preappend(Composite &&other);
+    void append(Composite &&other);
+    void add(std::size_t position, Composite &&other);
+
+    Composite preappend(const Composite &other) const;
+    Composite append(const Composite &other) const;
+    Composite add(std::size_t position, const Composite &other) const;
+
+    Composite preappend(Composite &&other) const;
+    Composite append(Composite &&other) const;
+    Composite add(std::size_t position, Composite &&other) const;
 
     Shape &first();
     const Shape &first() const;
@@ -44,6 +56,7 @@ namespace grekova
     Shape &get(std::size_t index);
     const Shape &get(std::size_t index) const;
 
+    /// @throws std::out_of_range Если index >= size().
     void remove(std::size_t index);
     void dropFirst();
     void dropLast();
@@ -52,16 +65,39 @@ namespace grekova
     std::size_t size() const;
     bool empty() const;
 
+    void reserve(std::size_t new_capacity);
+    void shrink();
+    std::size_t capacity() const;
+
     std::size_t merge();
-    std::size_t merge(Composite other);
-    std::size_t merge(const Composite &other);
     std::size_t merge() const;
 
-    std::size_t premerge(Composite other);
-    std::size_t premerge(const Composite &other);
+    std::size_t merge(const Shape &figure);
+    std::size_t merge(const Shape &figure) const;
 
-    std::size_t mergeAt(std::size_t position, Composite other);
+    std::size_t merge(const Composite &other);
+    std::size_t merge(Composite &&other);
+    std::size_t merge(const Composite &other) const;
+
+    std::size_t premerge();
+    std::size_t premerge() const;
+
+    std::size_t premerge(const Shape &figure);
+    std::size_t premerge(const Shape &figure) const;
+
+    std::size_t premerge(const Composite &other);
+    std::size_t premerge(Composite &&other);
+    std::size_t premerge(const Composite &other) const;
+
+    std::size_t mergeAt(std::size_t position);
+    std::size_t mergeAt(std::size_t position) const;
+
+    std::size_t mergeAt(std::size_t position, const Shape &figure);
+    std::size_t mergeAt(std::size_t position, const Shape &figure) const;
+
     std::size_t mergeAt(std::size_t position, const Composite &other);
+    std::size_t mergeAt(std::size_t position, Composite &&other);
+    std::size_t mergeAt(std::size_t position, const Composite &other) const;
 
   private:
     friend class PolyComposite;
@@ -72,9 +108,11 @@ namespace grekova
 
     Composite withCompositeAt(std::size_t position, const Composite &other) const;
     Composite withMovedCompositeAt(std::size_t position, Composite &&other) const;
+
+    /// @throws std::out_of_range Если index >= size().
     void eraseAt(std::size_t index) const;
-    std::size_t mergeWith(std::size_t position, const Composite &other) const;
-    std::size_t moveMergeWith(std::size_t position, Composite &&other) const;
+    std::size_t mergeWith(std::size_t position, const Composite &other);
+    std::size_t moveMergeWith(std::size_t position, Composite &&other);
 
     double area() const;
     rectangle_t frameRect() const;

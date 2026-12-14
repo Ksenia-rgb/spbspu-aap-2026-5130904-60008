@@ -23,7 +23,15 @@ namespace grekova
     }
   }
 
-  Composite::Composite(Composite &&other) noexcept = default;
+  Composite::Composite(Composite &&other) noexcept:
+    figures_(std::move(other.figures_)),
+    size_(other.size_),
+    capacity_(other.capacity_)
+  {
+    other.size_ = 0;
+    other.capacity_ = 0;
+  }
+
   Composite::~Composite() = default;
 
   Composite &Composite::operator=(const Composite &other)
@@ -36,7 +44,18 @@ namespace grekova
     return *this;
   }
 
-  Composite &Composite::operator=(Composite &&other) noexcept = default;
+  Composite &Composite::operator=(Composite &&other) noexcept
+  {
+    if (this != &other)
+    {
+      figures_ = std::move(other.figures_);
+      size_ = other.size_;
+      capacity_ = other.capacity_;
+      other.size_ = 0;
+      other.capacity_ = 0;
+    }
+    return *this;
+  }
 
   void Composite::ensureCapacity(std::size_t needed) const
   {
@@ -68,12 +87,47 @@ namespace grekova
     capacity_ = 0;
   }
 
+  void Composite::reserve(std::size_t new_capacity)
+  {
+    if (new_capacity > capacity_)
+    {
+      ensureCapacity(new_capacity);
+    }
+  }
+
+  void Composite::shrink()
+  {
+    if (size_ == capacity_)
+    {
+      return;
+    }
+    if (size_ == 0)
+    {
+      figures_.reset();
+      capacity_ = 0;
+      return;
+    }
+    auto new_data = std::make_unique< pointer[] >(size_);
+    for (std::size_t i = 0; i < size_; ++i)
+    {
+      new_data[i] = std::move(figures_[i]);
+    }
+    figures_ = std::move(new_data);
+    capacity_ = size_;
+  }
+
+  std::size_t Composite::capacity() const
+  {
+    return capacity_;
+  }
+
   void Composite::insertFigure(std::size_t position, const Shape &figure)
   {
     if (position > size_)
     {
       throw std::out_of_range("Composite insertion position is out of range");
     }
+    pointer new_figure(figure.clone());
     ensureCapacity(size_ + 1);
 
     for (std::size_t i = size_; i > position; --i)
@@ -81,12 +135,50 @@ namespace grekova
       figures_[i] = std::move(figures_[i - 1]);
     }
 
-    figures_[position] = pointer(figure.clone());
+    figures_[position] = std::move(new_figure);
     ++size_;
   }
 
   void Composite::insertComposite(std::size_t position, const Composite &other) const
   {
+    if (position > size_)
+    {
+      throw std::out_of_range("Composite insertion position is out of range");
+    }
+    if (other.size_ > std::numeric_limits< std::size_t >::max() - size_)
+    {
+      throw std::length_error("Composite is too large");
+    }
+
+    std::unique_ptr< pointer[] > copied(new pointer[other.size_]);
+    for (std::size_t i = 0; i < other.size_; ++i)
+    {
+      copied[i] = pointer(other.figures_[i]->clone());
+    }
+
+    const std::size_t old_size = size_;
+    ensureCapacity(old_size + other.size_);
+
+    for (std::size_t i = old_size; i > position; --i)
+    {
+      figures_[i + other.size_ - 1] = std::move(figures_[i - 1]);
+    }
+
+    for (std::size_t i = 0; i < other.size_; ++i)
+    {
+      figures_[position + i] = std::move(copied[i]);
+    }
+
+    size_ = old_size + other.size_;
+  }
+
+  void Composite::insertMovedComposite(std::size_t position, Composite &&other) const
+  {
+    if (this == &other)
+    {
+      insertComposite(position, other);
+      return;
+    }
     if (position > size_)
     {
       throw std::out_of_range("Composite insertion position is out of range");
@@ -106,19 +198,11 @@ namespace grekova
 
     for (std::size_t i = 0; i < other.size_; ++i)
     {
-      figures_[position + i] = pointer(other.figures_[i]->clone());
+      figures_[position + i] = std::move(other.figures_[i]);
     }
 
     size_ = old_size + other.size_;
-  }
-
-  void Composite::insertMovedComposite(std::size_t position, Composite &&other) const
-  {
-    insertComposite(position, other);
-    if (this != &other)
-    {
-      other.clear();
-    }
+    other.size_ = 0;
   }
 
   void Composite::preappend(const Shape &figure)
@@ -134,37 +218,86 @@ namespace grekova
     insertFigure(position, figure);
   }
 
-  void Composite::preappend(Composite other)
+  Composite Composite::preappend(const Shape &figure) const
+  {
+    Composite result(*this);
+    result.insertFigure(0, figure);
+    return result;
+  }
+  Composite Composite::append(const Shape &figure) const
+  {
+    Composite result(*this);
+    result.insertFigure(result.size_, figure);
+    return result;
+  }
+  Composite Composite::add(std::size_t position, const Shape &figure) const
+  {
+    Composite result(*this);
+    result.insertFigure(position, figure);
+    return result;
+  }
+
+  void Composite::preappend(const Composite &other)
   {
     insertComposite(0, other);
   }
-  void Composite::append(Composite other)
+  void Composite::append(const Composite &other)
   {
     insertComposite(size_, other);
   }
-  void Composite::add(std::size_t position, Composite other)
+  void Composite::add(std::size_t position, const Composite &other)
   {
     insertComposite(position, other);
   }
 
-  Composite Composite::preappend(Composite other) const
+  void Composite::preappend(Composite &&other)
+  {
+    insertMovedComposite(0, std::move(other));
+  }
+  void Composite::append(Composite &&other)
+  {
+    insertMovedComposite(size_, std::move(other));
+  }
+  void Composite::add(std::size_t position, Composite &&other)
+  {
+    insertMovedComposite(position, std::move(other));
+  }
+
+  Composite Composite::preappend(const Composite &other) const
   {
     Composite result(*this);
     result.insertComposite(0, other);
     return result;
   }
-
-  Composite Composite::append(Composite other) const
+  Composite Composite::append(const Composite &other) const
   {
     Composite result(*this);
     result.insertComposite(result.size_, other);
     return result;
   }
-
-  Composite Composite::add(std::size_t position, Composite other) const
+  Composite Composite::add(std::size_t position, const Composite &other) const
   {
     Composite result(*this);
     result.insertComposite(position, other);
+    return result;
+  }
+
+  Composite Composite::preappend(Composite &&other) const
+  {
+    Composite result(*this);
+    result.insertMovedComposite(0, std::move(other));
+    return result;
+  }
+  Composite Composite::append(Composite &&other) const
+  {
+    Composite result(*this);
+    result.insertMovedComposite(result.size_, std::move(other));
+    return result;
+  }
+  Composite Composite::add(std::size_t position, Composite &&other) const
+  {
+    Composite result(*this);
+    result.insertMovedComposite(position, std::move(other));
     return result;
   }
 
@@ -176,7 +309,6 @@ namespace grekova
     }
     return *figures_[0];
   }
-
   const Shape &Composite::first() const
   {
     if (empty())
@@ -194,7 +326,6 @@ namespace grekova
     }
     return *figures_[size_ - 1];
   }
-
   const Shape &Composite::last() const
   {
     if (empty())
@@ -212,7 +343,6 @@ namespace grekova
     }
     return *figures_[index];
   }
-
   const Shape &Composite::at(std::size_t index) const
   {
     if (index >= size_)
@@ -254,7 +384,6 @@ namespace grekova
   {
     eraseAt(0);
   }
-
   void Composite::dropLast()
   {
     if (empty())
@@ -343,45 +472,115 @@ namespace grekova
     return removed;
   }
 
-  std::size_t Composite::mergeWith(std::size_t position, const Composite &other) const
+  std::size_t Composite::mergeWith(std::size_t position, const Composite &other)
   {
-    Composite temp(*this);
-    temp.insertComposite(position, other);
-    return temp.merge();
+    insertComposite(position, other);
+    return merge();
   }
 
-  std::size_t Composite::moveMergeWith(std::size_t position, Composite &&other) const
+  std::size_t Composite::moveMergeWith(std::size_t position, Composite &&other)
   {
-    Composite temp(*this);
-    temp.insertMovedComposite(position, std::move(other));
-    return temp.merge();
+    insertMovedComposite(position, std::move(other));
+    return merge();
   }
 
-  std::size_t Composite::merge(Composite other)
+  std::size_t Composite::merge(const Shape &figure)
   {
-    return mergeWith(size_, other);
+    append(figure);
+    return merge();
   }
+  std::size_t Composite::merge(const Shape &figure) const
+  {
+    Composite copy(*this);
+    copy.append(figure);
+    return copy.merge();
+  }
+
   std::size_t Composite::merge(const Composite &other)
   {
     return mergeWith(size_, other);
   }
-
-  std::size_t Composite::premerge(Composite other)
+  std::size_t Composite::merge(Composite &&other)
   {
-    return mergeWith(0, other);
+    return moveMergeWith(size_, std::move(other));
   }
+  std::size_t Composite::merge(const Composite &other) const
+  {
+    Composite copy(*this);
+    copy.insertComposite(copy.size_, other);
+    return copy.merge();
+  }
+
+  std::size_t Composite::premerge()
+  {
+    return static_cast< const Composite & >(*this).merge();
+  }
+  std::size_t Composite::premerge() const
+  {
+    return merge();
+  }
+
+  std::size_t Composite::premerge(const Shape &figure)
+  {
+    preappend(figure);
+    return merge();
+  }
+  std::size_t Composite::premerge(const Shape &figure) const
+  {
+    Composite copy(*this);
+    copy.preappend(figure);
+    return copy.merge();
+  }
+
   std::size_t Composite::premerge(const Composite &other)
   {
     return mergeWith(0, other);
   }
-
-  std::size_t Composite::mergeAt(std::size_t position, Composite other)
+  std::size_t Composite::premerge(Composite &&other)
   {
-    return mergeWith(position, other);
+    return moveMergeWith(0, std::move(other));
   }
+  std::size_t Composite::premerge(const Composite &other) const
+  {
+    Composite copy(*this);
+    copy.insertComposite(0, other);
+    return copy.merge();
+  }
+
+  std::size_t Composite::mergeAt(std::size_t position)
+  {
+    return mergeWith(position, Composite());
+  }
+  std::size_t Composite::mergeAt(std::size_t position) const
+  {
+    return merge();
+  }
+
+  std::size_t Composite::mergeAt(std::size_t position, const Shape &figure)
+  {
+    add(position, figure);
+    return merge();
+  }
+  std::size_t Composite::mergeAt(std::size_t position, const Shape &figure) const
+  {
+    Composite copy(*this);
+    copy.add(position, figure);
+    return copy.merge();
+  }
+
   std::size_t Composite::mergeAt(std::size_t position, const Composite &other)
   {
     return mergeWith(position, other);
+  }
+  std::size_t Composite::mergeAt(std::size_t position, Composite &&other)
+  {
+    return moveMergeWith(position, std::move(other));
+  }
+  std::size_t Composite::mergeAt(std::size_t position, const Composite &other) const
+  {
+    Composite copy(*this);
+    copy.insertComposite(position, other);
+    return copy.merge();
   }
 
   rectangle_t Composite::frameRect() const
