@@ -150,7 +150,7 @@ namespace grekova
       throw std::length_error("Composite is too large");
     }
 
-    std::unique_ptr< pointer[] > copied(new pointer[other.size_]);
+    const std::unique_ptr< pointer[] > copied(new pointer[other.size_]);
     for (std::size_t i = 0; i < other.size_; ++i)
     {
       copied[i] = pointer(other.figures_[i]->clone());

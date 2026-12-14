@@ -84,8 +84,8 @@ int main()
 {
   using namespace grekova;
 
-  Rectangle rectangle({1.0, 1.0}, rectangle_width, rectangle_height);
-  Xquare xquare({xquare_x, 1.0}, xquare_side);
+  const Rectangle rectangle({1.0, 1.0}, rectangle_width, rectangle_height);
+  const Xquare xquare({xquare_x, 1.0}, xquare_side);
 
   PolyComposite inner;
   inner.append(rectangle);
