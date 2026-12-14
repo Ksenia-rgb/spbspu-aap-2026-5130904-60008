@@ -196,7 +196,7 @@ namespace stremetskiy
     return *shapes_[index];
   }
 
-  Shape & CompositeShape::get(size_t index)
+  Shape &CompositeShape::get(size_t index)
   {
     if (index >= size_)
     {
@@ -205,7 +205,7 @@ namespace stremetskiy
     return *shapes_[index];
   }
 
-  const Shape & CompositeShape::get(size_t index) const
+  const Shape &CompositeShape::get(size_t index) const
   {
     if (index >= size_)
     {
