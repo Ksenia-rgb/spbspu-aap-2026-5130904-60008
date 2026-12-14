@@ -119,7 +119,6 @@ namespace babikov
     }
 
     Shape** const new_data = new Shape*[new_capacity];
-
     for (std::size_t i = 0; i < size_; ++i)
     {
       new_data[i] = data_[i];
@@ -138,7 +137,6 @@ namespace babikov
     }
 
     Shape** const new_data = size_ > 0 ? new Shape*[size_] : nullptr;
-
     for (std::size_t i = 0; i < size_; ++i)
     {
       new_data[i] = data_[i];
@@ -194,7 +192,6 @@ namespace babikov
     }
 
     Shape* const cloned = shape.clone();
-
     try
     {
       add(cloned, index);
@@ -273,16 +270,13 @@ namespace babikov
     }
 
     const std::size_t total = size_ + other.size_;
-
     if (total > capacity_)
     {
       std::size_t next_cap = capacity_ == 0 ? 1 : capacity_;
-
       while (next_cap < total)
       {
         next_cap *= 2;
       }
-
       reserve(next_cap);
     }
 
@@ -379,14 +373,12 @@ namespace babikov
     }
 
     const std::size_t duplicates = deduplicateSelf();
-
     if (containsAddress(shape, size_))
     {
       return duplicates + 1;
     }
 
     add(shape, adjusted_index);
-
     return duplicates;
   }
 
@@ -690,7 +682,7 @@ namespace babikov
     return mergeAt(std::move(other), 0);
   }
 
-    std::size_t CompositeShape::deduplicateSelf() noexcept
+  std::size_t CompositeShape::deduplicateSelf() noexcept
   {
     std::size_t duplicates = 0;
     std::size_t write_idx = 0;
@@ -714,14 +706,12 @@ namespace babikov
     }
 
     size_ = write_idx;
-
     return duplicates;
   }
 
   CompositeShape CompositeShape::deduplicateCopy() const
   {
     CompositeShape result;
-
     for (std::size_t i = 0; i < size_; ++i)
     {
       if (!containsAddress(data_[i], i))
@@ -841,7 +831,6 @@ namespace babikov
     }
 
     Shape* const target = data_[index];
-
     for (std::size_t i = index; i + 1 < size_; ++i)
     {
       data_[i] = data_[i + 1];
