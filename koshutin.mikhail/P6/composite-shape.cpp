@@ -5,9 +5,9 @@
 
 namespace koshutin
 {
-  CompositeShape::CompositeShape() noexcept: 
-    size_(0), 
-    shapes_(nullptr) 
+  CompositeShape::CompositeShape() noexcept:
+    size_(0),
+    shapes_(nullptr)
   {}
 
   CompositeShape::CompositeShape(const CompositeShape &other):
