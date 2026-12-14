@@ -262,7 +262,7 @@ namespace malyshev
     return *array_[index];
   }
 
-  void CompositeShape::remove(std::size_t index)
+  void CompositeShape::remove(std::size_t index) throw(std::out_of_range)
   {
     if (index >= size_)
     {

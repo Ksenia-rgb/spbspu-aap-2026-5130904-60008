@@ -2,6 +2,7 @@
 #define COMPOSITE_SHAPE_HPP
 
 #include <cstddef>
+#include <stdexcept>
 #include "../common/shape.hpp"
 
 namespace malyshev
@@ -38,7 +39,7 @@ namespace malyshev
     Shape& get(std::size_t index);
     const Shape& get(std::size_t index) const;
 
-    void remove(std::size_t index);
+    void remove(std::size_t index) throw(std::out_of_range);
     void dropFirst();
     void dropLast();
     void clear() noexcept;

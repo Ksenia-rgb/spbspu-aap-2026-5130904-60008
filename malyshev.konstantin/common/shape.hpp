@@ -16,6 +16,8 @@ namespace malyshev
     virtual void scale(double k) = 0;
     virtual Shape* clone() const = 0;
   };
+
+  void printFrame(const Shape& shape);
 }
 
 #endif

@@ -8,6 +8,7 @@
 #include "../common/base-types.hpp"
 #include "../common/rectangle.hpp"
 #include "../common/xquare.hpp"
+#include "../common/shape.hpp"
 #include "composite-shape.hpp"
 
 namespace malyshev
@@ -22,15 +23,6 @@ namespace malyshev
   constexpr double demo_s = 1.1;
   constexpr double demo_qx = 4.0;
   constexpr double demo_qy = 3.0;
-
-  void printShapeDetails(const Shape& shape)
-  {
-    const malyshev::rectangle_t frame = shape.getFrameRect();
-    std::cout << "width = " << frame.width;
-    std::cout << ", height = " << frame.height;
-    std::cout << ", pos_x = " << frame.pos.x;
-    std::cout << ", pos_y = " << frame.pos.y << ".\n";
-  }
 
   void printCompositeDetails(const CompositeShape& composite)
   {
@@ -76,7 +68,7 @@ int main()
     for (std::size_t i = 0; i < composite.size(); ++i)
     {
       std::cout << "\t" << i + 1 << " frame: ";
-      malyshev::printShapeDetails(composite.at(i));
+      malyshev::printFrame(composite.at(i));
     }
     malyshev::printCompositeDetails(composite);
 
@@ -112,7 +104,7 @@ int main()
     for (std::size_t i = 0; i < composite.size(); ++i)
     {
       std::cout << "\t" << i + 1 << " frame: ";
-      malyshev::printShapeDetails(composite.at(i));
+      malyshev::printFrame(composite.at(i));
     }
     malyshev::printCompositeDetails(composite);
 

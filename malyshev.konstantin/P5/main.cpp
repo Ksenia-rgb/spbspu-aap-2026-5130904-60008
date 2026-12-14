@@ -13,7 +13,7 @@
 namespace malyshev
 {
   const std::string inv_inp = "Invalid input";
-  constexpr double two = 2.0;
+  constexpr double divisor_two = 2.0;
 
   constexpr double rect_w = 2.5;
   constexpr double rect_h = 1.0;
@@ -25,7 +25,6 @@ namespace malyshev
   constexpr double xquare_y = 3.0;
 
   void scaleAllFromPoint(Shape* const* shapes, std::size_t count, point_t point, double k);
-  void printFrame(const Shape& shape);
   void printTotalFrame(Shape* const* shapes, std::size_t count);
 }
 
@@ -118,30 +117,21 @@ void malyshev::scaleAllFromPoint(Shape* const* shapes, std::size_t count, point_
   }
 }
 
-void malyshev::printFrame(const Shape& shape)
-{
-  const malyshev::rectangle_t frame = shape.getFrameRect();
-  std::cout << "width = " << frame.width;
-  std::cout << ", height = " << frame.height;
-  std::cout << ", pos_x = " << frame.pos.x;
-  std::cout << ", pos_y = " << frame.pos.y << ".\n";
-}
-
 void malyshev::printTotalFrame(Shape* const* shapes, std::size_t count)
 {
   malyshev::rectangle_t frame = shapes[0]->getFrameRect();
-  double min_x = frame.pos.x - frame.width / malyshev::two;
-  double max_x = frame.pos.x + frame.width / malyshev::two;
-  double min_y = frame.pos.y - frame.height / malyshev::two;
-  double max_y = frame.pos.y + frame.height / malyshev::two;
+  double min_x = frame.pos.x - frame.width / malyshev::divisor_two;
+  double max_x = frame.pos.x + frame.width / malyshev::divisor_two;
+  double min_y = frame.pos.y - frame.height / malyshev::divisor_two;
+  double max_y = frame.pos.y + frame.height / malyshev::divisor_two;
 
   for (std::size_t i = 1; i < count; ++i)
   {
     frame = shapes[i]->getFrameRect();
-    const double frame_min_x = frame.pos.x - frame.width / malyshev::two;
-    const double frame_max_x = frame.pos.x + frame.width / malyshev::two;
-    const double frame_min_y = frame.pos.y - frame.height / malyshev::two;
-    const double frame_max_y = frame.pos.y + frame.height / malyshev::two;
+    const double frame_min_x = frame.pos.x - frame.width / malyshev::divisor_two;
+    const double frame_max_x = frame.pos.x + frame.width / malyshev::divisor_two;
+    const double frame_min_y = frame.pos.y - frame.height / malyshev::divisor_two;
+    const double frame_max_y = frame.pos.y + frame.height / malyshev::divisor_two;
 
     min_x = (min_x < frame_min_x ? min_x : frame_min_x);
     max_x = (max_x > frame_max_x ? max_x : frame_max_x);
@@ -151,7 +141,7 @@ void malyshev::printTotalFrame(Shape* const* shapes, std::size_t count)
 
   std::cout << "\tTotal frame: width = " << max_x - min_x;
   std::cout << ", height = " << max_y - min_y;
-  std::cout << ", pos_x = " << (min_x + max_x) / malyshev::two;
-  std::cout << ", pos_y = " << (min_y + max_y) / malyshev::two << "\n";
+  std::cout << ", pos_x = " << (min_x + max_x) / malyshev::divisor_two;
+  std::cout << ", pos_y = " << (min_y + max_y) / malyshev::divisor_two << "\n";
 }
 
