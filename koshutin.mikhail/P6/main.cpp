@@ -34,9 +34,9 @@ int main()
 {
   try
   {
-   const  koshutin::Rectangle rectangle(koshutin::rectangle_width, koshutin::rectangle_height, koshutin::rectangle_pos);
-   const  koshutin::Circle circle(koshutin::circle_radius, koshutin::circle_pos);
-   const  koshutin::Bubble bubble(koshutin::bubble_radius, koshutin::bubble_circle_pos, koshutin::bubble_pos);
+    const koshutin::Rectangle rectangle(koshutin::rectangle_width, koshutin::rectangle_height, koshutin::rectangle_pos);
+    const koshutin::Circle circle(koshutin::circle_radius, koshutin::circle_pos);
+    const koshutin::Bubble bubble(koshutin::bubble_radius, koshutin::bubble_circle_pos, koshutin::bubble_pos);
 
     koshutin::CompositeShape composite;
     composite.append(rectangle);
@@ -57,7 +57,7 @@ int main()
     double y = 0.0;
     double k = 0.0;
 
-    if (!(iss >> x >> y >> k) || !std::isfinite(x) || !std::isfinite(y) || !std::isfinite(k) || !((iss >> std::ws).eof()))
+    if (!(std::cin >> x >> y >> k) || !std::isfinite(x) || !std::isfinite(y) || !std::isfinite(k) || !((iss >> std::ws).eof()))
     {
       throw std::invalid_argument("Invalid input");
     }
