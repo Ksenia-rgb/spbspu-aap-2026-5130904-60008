@@ -5,7 +5,10 @@
 
 namespace koshutin
 {
-  CompositeShape::CompositeShape() noexcept: size_(0), shapes_(nullptr) {}
+  CompositeShape::CompositeShape() noexcept: 
+    size_(0), 
+    shapes_(nullptr) 
+  {}
 
   CompositeShape::CompositeShape(const CompositeShape &other):
     size_(0),
@@ -102,7 +105,7 @@ namespace koshutin
       min_y = (min_y < f_min_y) ? min_y : f_min_y;
       max_y = (max_y > f_max_y) ? max_y : f_max_y;
     }
-    return {max_x - min_x, max_y - min_y, {(min_x + max_x) / two, (min_y +max_y) / two}};
+    return {max_x - min_x, max_y - min_y, {(min_x + max_x) / two, (min_y + max_y) / two}};
   }
 
   void CompositeShape::move(point_t pos)
@@ -269,7 +272,7 @@ namespace koshutin
     {
       new_shapes[i] = shapes_[i];
     }
-    for (std::size_t i = index + 1 ; i < size_; ++i)
+    for (std::size_t i = index + 1; i < size_; ++i)
     {
       new_shapes[i - 1] = shapes_[i];
     }
@@ -314,6 +317,7 @@ namespace koshutin
     return size_ == 0;
   }
 }
+
 
 
 

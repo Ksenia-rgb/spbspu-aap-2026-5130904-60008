@@ -62,7 +62,7 @@ int main()
       throw std::invalid_argument("Invalid input");
     }
 
-    koshutin::scaleComposite(composite, {x,y}, k);
+    koshutin::scaleComposite(composite, {x, y}, k);
 
     std::cout << "After:" << "\n";
     koshutin::printCompositeInfo(composite);
@@ -108,7 +108,7 @@ namespace koshutin
   {
     for (std::size_t i = 0; i < composite.size(); ++i)
     {
-      std::cout << (i+1) << " area = " << composite.get(i).getArea() << "\n";
+      std::cout << (i + 1) << " area = " << composite.get(i).getArea() << "\n";
     }
     std::cout << "Total area = " << composite.getArea() << "\n";
 

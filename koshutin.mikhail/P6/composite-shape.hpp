@@ -14,8 +14,8 @@ namespace koshutin
     CompositeShape(CompositeShape &&other) noexcept;
     ~CompositeShape() override;
 
-    CompositeShape &operator = (const CompositeShape &other);
-    CompositeShape &operator = (CompositeShape &&other) noexcept;
+    CompositeShape &operator=(const CompositeShape &other);
+    CompositeShape &operator=(CompositeShape &&other) noexcept;
 
     double getArea() const override;
     rectangle_t getFrameRect() const override;
