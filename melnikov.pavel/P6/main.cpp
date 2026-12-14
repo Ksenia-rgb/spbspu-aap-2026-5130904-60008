@@ -37,7 +37,8 @@ namespace melnikov
   const std::string REMOVAL_TEST_ERR = "CompositeShape removal test failed";
   const std::string CLEAR_TEST_ERR = "CompositeShape clear test failed";
 
-  void scaleFromPoint(Shape &, point_t, double);
+  void scaleShapeFromPoint(Shape &, point_t, double);
+  void scaleFromPoint(CompositeShape &, point_t, double);
   void printShape(const Shape &, std::size_t);
   void printComposite(const CompositeShape &);
   void checkCompositeShape();
@@ -76,13 +77,21 @@ int main()
 
 namespace melnikov
 {
-  void scaleFromPoint(Shape &shape, point_t point, double factor)
+  void scaleShapeFromPoint(Shape &shape, point_t point, double factor)
   {
     const point_t center = shape.getFrameRect().pos;
 
     shape.move(point.x - center.x, point.y - center.y);
     shape.scale(factor);
     shape.move(factor * (center.x - point.x), factor * (center.y - point.y));
+  }
+
+  void scaleFromPoint(CompositeShape &shapes, point_t point, double factor)
+  {
+    for (std::size_t i = 0; i < shapes.size(); ++i)
+    {
+      scaleShapeFromPoint(shapes.at(i), point, factor);
+    }
   }
 
   void printShape(const Shape &shape, std::size_t index)
@@ -114,35 +123,35 @@ namespace melnikov
       printShape(shape, i);
       total_area += shape.getArea();
 
-      const double shapeLeft = frame.pos.x - frame.width / TWO;
-      const double shapeRight = frame.pos.x + frame.width / TWO;
-      const double shapeTop = frame.pos.y + frame.height / TWO;
-      const double shapeBottom = frame.pos.y - frame.height / TWO;
+      const double shape_left = frame.pos.x - frame.width / TWO;
+      const double shape_right = frame.pos.x + frame.width / TWO;
+      const double shape_top = frame.pos.y + frame.height / TWO;
+      const double shape_bottom = frame.pos.y - frame.height / TWO;
 
       if (i == 0)
       {
-        left = shapeLeft;
-        right = shapeRight;
-        top = shapeTop;
-        bottom = shapeBottom;
+        left = shape_left;
+        right = shape_right;
+        top = shape_top;
+        bottom = shape_bottom;
       }
       else
       {
-        if (shapeLeft < left)
+        if (shape_left < left)
         {
-          left = shapeLeft;
+          left = shape_left;
         }
-        if (shapeRight > right)
+        if (shape_right > right)
         {
-          right = shapeRight;
+          right = shape_right;
         }
-        if (shapeTop > top)
+        if (shape_top > top)
         {
-          top = shapeTop;
+          top = shape_top;
         }
-        if (shapeBottom < bottom)
+        if (shape_bottom < bottom)
         {
-          bottom = shapeBottom;
+          bottom = shape_bottom;
         }
       }
     }
@@ -259,12 +268,8 @@ namespace melnikov
     point_t point;
     double factor = 0.0;
 
-    if (!(std::cin >> point.x >> point.y >> factor))
-    {
-      throw std::invalid_argument(INVALID_INPUT);
-    }
-
-    if (!std::isfinite(point.x) || !std::isfinite(point.y) || !std::isfinite(factor))
+    if (!(std::cin >> point.x >> point.y >> factor) || !std::isfinite(point.x) || !std::isfinite(point.y)
+        || !std::isfinite(factor) || !((std::cin >> std::ws).eof()))
     {
       throw std::invalid_argument(INVALID_INPUT);
     }
@@ -274,10 +279,7 @@ namespace melnikov
       throw std::invalid_argument(INVALID_SCALE_FACTOR);
     }
 
-    for (std::size_t i = 0; i < shapes.size(); ++i)
-    {
-      scaleFromPoint(shapes.at(i), point, factor);
-    }
+    scaleFromPoint(shapes, point, factor);
 
     std::cout << "\nAfter scaling:\n";
     printComposite(shapes);
