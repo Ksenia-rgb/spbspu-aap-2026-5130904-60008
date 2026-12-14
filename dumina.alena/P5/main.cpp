@@ -7,10 +7,10 @@
 #include <stdexcept>
 #include <string>
 
-#include "bubble.hpp"
-#include "circle.hpp"
-#include "rectangle.hpp"
-#include "shape.hpp"
+#include "../common/bubble.hpp"
+#include "../common/circle.hpp"
+#include "../common/rectangle.hpp"
+#include "../common/shape.hpp"
 
 namespace dumina
 {

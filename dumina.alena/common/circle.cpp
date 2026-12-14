@@ -68,5 +68,9 @@ namespace dumina
     }
     radius_ *= factor;
   }
+  Shape* Circle::clone() const
+  {
+    return new Circle(*this);
+  }
 
 }
