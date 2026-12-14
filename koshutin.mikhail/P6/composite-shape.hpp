@@ -2,7 +2,7 @@
 #define COMPOSITE_SHAPE_HPP
 
 #include <cstddef>
-#include "../common/shape.hpp"
+#include <shape.hpp>
 
 namespace koshutin
 {
@@ -23,7 +23,7 @@ namespace koshutin
     void move(double dx, double dy) override;
     void scale(double k) override;
     Shape *clone() const override;
-    
+
     void preappend(const Shape &shape);
     void append(const Shape &shape);
     void add(const Shape &shape, std::size_t index);
@@ -47,10 +47,10 @@ namespace koshutin
   private:
     std::size_t size_;
     Shape **shapes_;
-    
+
     void swap(CompositeShape &other) noexcept;
   };
 }
 
-#endif  
-   
+#endif
+

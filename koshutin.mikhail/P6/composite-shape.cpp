@@ -6,9 +6,9 @@
 namespace koshutin
 {
   CompositeShape::CompositeShape() noexcept: size_(0), shapes_(nullptr) {}
-  
-  CompositeShape::CompositeShape(const CompositeShape &other): 
-    size_(0), 
+
+  CompositeShape::CompositeShape(const CompositeShape &other):
+    size_(0),
     shapes_(other.size_ > 0 ? new Shape *[other.size_] : nullptr)
   {
     try
@@ -25,7 +25,7 @@ namespace koshutin
       throw;
     }
   }
-  
+
   CompositeShape::CompositeShape(CompositeShape &&other) noexcept:
     size_(other.size_),
     shapes_(other.shapes_)
@@ -33,12 +33,12 @@ namespace koshutin
     other.size_ = 0;
     other.shapes_ = nullptr;
   }
-  
+
   CompositeShape::~CompositeShape()
   {
     clear();
   }
-  
+
   CompositeShape &CompositeShape::operator=(const CompositeShape &other)
   {
     if (this != &other)
@@ -48,7 +48,7 @@ namespace koshutin
     }
     return *this;
   }
-  
+
   CompositeShape &CompositeShape::operator=(CompositeShape &&other) noexcept
   {
     if (this != &other)
@@ -64,7 +64,7 @@ namespace koshutin
     std::swap(size_, other.size_);
     std::swap(shapes_, other.shapes_);
   }
-  
+
   double CompositeShape::getArea() const
   {
     double total_area = 0.0;
@@ -75,20 +75,20 @@ namespace koshutin
     return total_area;
   }
 
-  rectangle_t CompositeShape::getFrameRect() const 
+  rectangle_t CompositeShape::getFrameRect() const
   {
     if (empty())
     {
       throw std::logic_error("Composite shape is empty");
     }
-    
+
     const double two = 2.0;
     rectangle_t frame = shapes_[0]->getFrameRect();
     double min_x = frame.pos.x - frame.width / two;
     double max_x = frame.pos.x + frame.width / two;
     double min_y = frame.pos.y - frame.height / two;
     double max_y = frame.pos.y + frame.height / two;
-    
+
     for (std::size_t i = 1; i < size_; ++i)
     {
       frame = shapes_[i]->getFrameRect();
@@ -96,7 +96,7 @@ namespace koshutin
       const double f_max_x = frame.pos.x + frame.width / two;
       const double f_min_y = frame.pos.y - frame.height / two;
       const double f_max_y = frame.pos.y + frame.height / two;
-      
+
       min_x = (min_x < f_min_x) ? min_x : f_min_x;
       max_x = (max_x > f_max_x) ? max_x : f_max_x;
       min_y = (min_y < f_min_y) ? min_y : f_min_y;
@@ -104,7 +104,7 @@ namespace koshutin
     }
     return {max_x - min_x, max_y - min_y, {(min_x + max_x) / two, (min_y +max_y) / two}};
   }
-  
+
   void CompositeShape::move(point_t pos)
   {
     if (!std::isfinite(pos.x) || !std::isfinite(pos.y))
@@ -114,7 +114,7 @@ namespace koshutin
     const point_t current_centre = getFrameRect().pos;
     move(pos.x - current_centre.x, pos.y - current_centre.y);
   }
-  
+
   void CompositeShape::move(double dx, double dy)
   {
     if (!std::isfinite(dx) || !std::isfinite(dy))
@@ -145,17 +145,17 @@ namespace koshutin
       const rectangle_t at_centre = shapes_[i]->getFrameRect();
       const double dx = before.pos.x - at_centre.pos.x;
       const double dy = before.pos.y - at_centre.pos.y;
-      
+
       shapes_[i]->scale(k);
       shapes_[i]->move(dx * k, dy * k);
     }
   }
-  
+
   Shape *CompositeShape::clone() const
   {
     return new CompositeShape(*this);
   }
-  
+
   void CompositeShape::add(const Shape &shape, std::size_t index)
   {
     if (index > size_)
@@ -191,22 +191,22 @@ namespace koshutin
   {
     add(shape, size_);
   }
-  
+
   void CompositeShape::preappend(const Shape &shape)
   {
     add(shape, 0);
   }
-  
+
   Shape &CompositeShape::first()
   {
     return at(0);
   }
-  
+
   const Shape &CompositeShape::first() const
   {
     return at(0);
   }
-  
+
   Shape &CompositeShape::last()
   {
     if (empty())
@@ -215,7 +215,7 @@ namespace koshutin
     }
     return *shapes_[size_ - 1];
   }
-  
+
   const Shape &CompositeShape::last() const
   {
     if (empty())
@@ -224,7 +224,7 @@ namespace koshutin
     }
     return *shapes_[size_ - 1];
   }
-  
+
   Shape &CompositeShape::at(std::size_t index)
   {
     if (index >= size_)
@@ -233,7 +233,7 @@ namespace koshutin
     }
     return *shapes_[index];
   }
-  
+
   const Shape &CompositeShape::at(std::size_t index) const
   {
     if (index >= size_)
@@ -242,17 +242,17 @@ namespace koshutin
     }
     return *shapes_[index];
   }
-  
+
   Shape &CompositeShape::get(std::size_t index) noexcept
   {
     return *shapes_[index];
   }
-  
+
   const Shape &CompositeShape::get(std::size_t index) const noexcept
   {
     return *shapes_[index];
   }
-  
+
   void CompositeShape::remove(std::size_t index)
   {
     if (index >= size_)
@@ -278,12 +278,12 @@ namespace koshutin
     shapes_ = new_shapes;
     --size_;
   }
-  
+
   void CompositeShape::dropFirst()
   {
     remove(0);
   }
-  
+
   void CompositeShape::dropLast()
   {
     if (empty())
@@ -292,7 +292,7 @@ namespace koshutin
     }
     remove(size_ - 1);
   }
-  
+
   void CompositeShape::clear() noexcept
   {
     for (std::size_t i = 0; i < size_; ++i)
@@ -303,17 +303,17 @@ namespace koshutin
     shapes_ = nullptr;
     size_ = 0;
   }
-  
+
   std::size_t CompositeShape::size() const noexcept
   {
     return size_;
   }
-  
+
   bool CompositeShape::empty() const noexcept
   {
     return size_ == 0;
   }
-} 
-  
-  
-  
+}
+
+
+

@@ -6,11 +6,11 @@
 #include <string>
 #include <sstream>
 
-#include "../common/base-types.hpp"
-#include "../common/shape.hpp"
-#include "../common/rectangle.hpp"
-#include "../common/bubble.hpp"
-#include "../common/circle.hpp"
+#include <base-types.hpp>
+#include <shape.hpp>
+#include <rectangle.hpp>
+#include <bubble.hpp>
+#include <circle.hpp>
 
 namespace koshutin
 {
