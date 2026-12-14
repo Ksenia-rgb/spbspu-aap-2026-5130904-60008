@@ -343,11 +343,6 @@ const koltsov::Shape& koltsov::Composite::get(std::size_t index) const
 
 void koltsov::Composite::eraseAt(std::size_t index)
 {
-  if (index >= size_)
-  {
-    throw std::out_of_range("Composite index is out of range");
-  }
-
   const std::size_t NEW_SIZE = size_ - 1;
   std::unique_ptr< std::shared_ptr< Shape >[] > reduced(
       NEW_SIZE == 0 ? nullptr : new std::shared_ptr< Shape >[NEW_SIZE]);
@@ -364,14 +359,9 @@ void koltsov::Composite::eraseAt(std::size_t index)
   size_ = NEW_SIZE;
 }
 
-void koltsov::Composite::remove(std::size_t index)
-{
-  eraseAt(index);
-}
-
 void koltsov::Composite::dropFirst()
 {
-  eraseAt(0);
+  remove(0);
 }
 
 void koltsov::Composite::dropLast()
@@ -430,8 +420,8 @@ std::size_t koltsov::Composite::countDuplicates(const std::shared_ptr< Shape >* 
   }
   for (std::size_t index = 0; index < count; ++index)
   {
-    const Shape* address = figures[index].get();
-    if (hasAddress(figures_, size_, address) || hasAddress(figures, index, address))
+    const Shape* const ADDRESS = figures[index].get();
+    if (hasAddress(figures_, size_, ADDRESS) || hasAddress(figures, index, ADDRESS))
     {
       ++removed;
     }
@@ -692,10 +682,11 @@ koltsov::rectangle_t koltsov::Composite::frameRect() const
 void koltsov::Composite::moveAll(double dx, double dy)
 {
   std::unordered_set< const Shape* > visited;
-  transformFigures(*this, visited, [dx, dy](Shape& figure)
-  {
-    figure.move(dx, dy);
-  });
+  transformFigures(*this, visited,
+      [dx, dy](Shape& figure)
+      {
+        figure.move(dx, dy);
+      });
 }
 
 void koltsov::Composite::scaleAll(double k)
@@ -711,14 +702,15 @@ void koltsov::Composite::scaleAll(double k)
 
   const point_t CENTER = frameRect().pos;
   std::unordered_set< const Shape* > visited;
-  transformFigures(*this, visited, [CENTER, k](Shape& figure)
-  {
-    const point_t FIGURE_CENTER = figure.getFrameRect().pos;
-    const point_t NEW_CENTER
-        = {CENTER.x + k * (FIGURE_CENTER.x - CENTER.x), CENTER.y + k * (FIGURE_CENTER.y - CENTER.y)};
-    figure.move(NEW_CENTER);
-    figure.scale(k);
-  });
+  transformFigures(*this, visited,
+      [CENTER, k](Shape& figure)
+      {
+        const point_t FIGURE_CENTER = figure.getFrameRect().pos;
+        const point_t NEW_CENTER
+            = {CENTER.x + k * (FIGURE_CENTER.x - CENTER.x), CENTER.y + k * (FIGURE_CENTER.y - CENTER.y)};
+        figure.move(NEW_CENTER);
+        figure.scale(k);
+      });
 }
 
 double koltsov::PolyComposite::getArea() const

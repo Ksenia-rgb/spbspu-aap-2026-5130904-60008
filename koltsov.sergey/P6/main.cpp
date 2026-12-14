@@ -1,7 +1,7 @@
 #include "composite.hpp"
 
-#include <rectangle.hpp>
-#include <xquare.hpp>
+#include "../common/rectangle.hpp"
+#include "../common/xquare.hpp"
 
 #include <cmath>
 #include <cstddef>
@@ -33,6 +33,11 @@ int main()
 {
   try
   {
+    koltsov::PolyComposite figures = koltsov::makeFigures();
+    std::cout << std::fixed << std::setprecision(koltsov::DECIMAL_PRECISION);
+    std::cout << "Before scaling:\n";
+    koltsov::printFigures(figures);
+
     koltsov::point_t position = {0.0, 0.0};
     double coefficient = 0.0;
     if (!(std::cin >> position.x >> position.y >> coefficient) || !std::isfinite(position.x)
@@ -41,11 +46,6 @@ int main()
     {
       throw std::invalid_argument(koltsov::INVALID_INPUT);
     }
-
-    koltsov::PolyComposite figures = koltsov::makeFigures();
-    std::cout << std::fixed << std::setprecision(koltsov::DECIMAL_PRECISION);
-    std::cout << "Before scaling:\n";
-    koltsov::printFigures(figures);
 
     koltsov::scaleFigures(figures, position, coefficient);
 
@@ -109,8 +109,8 @@ namespace koltsov
   {
     const point_t CENTER = figures.getFrameRect().pos;
     const point_t NEW_CENTER = {
-      position.x + coefficient * (CENTER.x - position.x),
-      position.y + coefficient * (CENTER.y - position.y),
+        position.x + coefficient * (CENTER.x - position.x),
+        position.y + coefficient * (CENTER.y - position.y),
     };
     figures.move(NEW_CENTER);
     figures.scale(coefficient);

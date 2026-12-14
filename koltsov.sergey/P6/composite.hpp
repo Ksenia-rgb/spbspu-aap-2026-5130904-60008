@@ -1,10 +1,11 @@
 #ifndef COMPOSITE_HPP
 #define COMPOSITE_HPP
 
-#include <shape.hpp>
+#include "../common/shape.hpp"
 
 #include <cstddef>
 #include <memory>
+#include <stdexcept>
 
 namespace koltsov
 {
@@ -55,8 +56,14 @@ namespace koltsov
     Shape& get(std::size_t index);
     const Shape& get(std::size_t index) const;
 
-    // Throws std::out_of_range if index >= size().
-    void remove(std::size_t index);
+    void remove(std::size_t index)
+    {
+      if (index >= size())
+      {
+        throw std::out_of_range("Composite index is out of range");
+      }
+      eraseAt(index);
+    }
     void dropFirst();
     void dropLast();
     void clear();
