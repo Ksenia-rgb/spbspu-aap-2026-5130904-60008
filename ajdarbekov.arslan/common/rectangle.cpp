@@ -4,13 +4,13 @@
 
 #include "rectangle.hpp"
 
-const std::string INVALID_WIDTH = "Invalid width of rectangle";
-const std::string INVALID_HEIGHT = "Invalid height of rectangle";
-const std::string INVALID_COORDINATES = "Invalid coordinates of rectangle";
-const std::string INVALID_PARAMETER = "Invalid parameter of scale";
-
 namespace ajdarbekov
 {
+  const std::string INVALID_WIDTH = "Invalid width of rectangle";
+  const std::string INVALID_HEIGHT = "Invalid height of rectangle";
+  const std::string INVALID_COORDINATES = "Invalid coordinates of rectangle";
+  const std::string INVALID_PARAMETER = "Invalid parameter of scale";
+
   Rectangle::Rectangle(double width, double height, point_t center):
     data_{width, height, center}
   {

@@ -29,9 +29,14 @@ namespace ajdarbekov
     const Shape& first() const;
     Shape& last();
     const Shape& last() const;
+
+  // Throws std::out_of_range if index >= size()
     void remove(std::size_t index);
+    // Throws std::out_of_range if empty()
     void dropFirst();
+    // Throws std::out_of_range if empty()
     void dropLast();
+
     void clear() noexcept;
     std::size_t size() const noexcept;
     bool empty() const noexcept;
