@@ -4,10 +4,10 @@
 
 namespace stremetskiy
 {
-  static const char *emptyerr = "Composite shape is empty ";
+  static const char *emptyerr = "Composite shape is empty";
   static const char *indexerr = "Index out of bounds";
   static const char *nullptrerr = "Shape pointer cannot be null";
-  static const char *scaleerr = "Scale coefficient must be positive ";
+  static const char *scaleerr = "Scale coefficient must be positive";
 
   const double TWO = 2.0;
 
@@ -342,7 +342,7 @@ namespace stremetskiy
     {
       const rectangle_t old_inner_frame = shapes_[i]->getFrameRect();
       const point_t old_inner_center = old_inner_frame.pos;
-      
+
       shapes_[i]->move(base_center);
 
       shapes_[i]->scale(k);
@@ -355,7 +355,7 @@ namespace stremetskiy
 
       const double correction_dx = target_x - new_inner_center.x;
       const double correction_dy = target_y - new_inner_center.y;
-      
+
       shapes_[i]->move(correction_dx, correction_dy);
     }
   }
