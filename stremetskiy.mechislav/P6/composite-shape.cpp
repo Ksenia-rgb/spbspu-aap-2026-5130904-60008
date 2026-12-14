@@ -4,7 +4,7 @@
 
 namespace stremetskiy
 {
-  static const char *emptyerr = "Composite shape is empty";
+  static const char *emptyerr = "Composite shape is empty ";
   static const char *indexerr = "Index out of bounds";
   static const char *nullptrerr = "Shape pointer cannot be null";
   static const char *scaleerr = "Scale coefficient must be positive ";
