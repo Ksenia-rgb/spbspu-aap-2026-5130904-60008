@@ -56,7 +56,6 @@ namespace grekova
     Shape &get(std::size_t index);
     const Shape &get(std::size_t index) const;
 
-    /// @throws std::out_of_range Если index >= size().
     void remove(std::size_t index);
     void dropFirst();
     void dropLast();
