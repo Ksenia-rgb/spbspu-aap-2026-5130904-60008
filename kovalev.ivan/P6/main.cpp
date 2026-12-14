@@ -130,8 +130,8 @@ void kovalev::printComposite(const CompositeShape& composite)
     printFrame(shape->getFrameRect());
     std::cout << '\n';
   }
-  std::cout << "TOTAL area=" << composite.getArea() << '\n';
-  std::cout << "TOTAL frame=";
+  std::cout << "area=" << composite.getArea() << '\n';
+  std::cout << "Total frame=";
   printFrame(composite.getFrameRect());
   std::cout << '\n';
 }
