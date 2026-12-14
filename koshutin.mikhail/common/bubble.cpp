@@ -87,4 +87,9 @@ namespace koshutin
     circle_centre_.y = new_circle_y;
     radius_ = new_radius;
   }
+  
+  Shape *Bubble::clone() const
+  {
+    return new Bubble(*this);
+  }
 }

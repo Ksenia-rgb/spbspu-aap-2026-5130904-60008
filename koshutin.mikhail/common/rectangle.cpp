@@ -68,4 +68,9 @@ namespace koshutin
     width_ = new_width;
     height_ = new_height;
   }
+  
+  Shape *Rectangle::clone() const
+  {
+    return new Rectangle(*this);
+  }
 }
