@@ -98,9 +98,9 @@ namespace stremetskiy
     std::cout << std::fixed << std::setprecision(2);
     for (size_t i = 0; i < container.size(); ++i)
     {
-      const Shape *const shape = container.get(i);
-      const rectangle_t frame = shape->getFrameRect();
-      std::cout << "Shape " << i + 1 << " - Area: " << shape->getArea();
+       const Shape &shape = container.get(i);
+      const rectangle_t frame = shape.getFrameRect();
+      std::cout << "Shape " << i + 1 << " - Area: " << shape.getArea();
       std::cout << " | Frame: W=" << frame.width << ", H=" << frame.height;
       std::cout << ", Center=(" << frame.pos.x << ", " << frame.pos.y << ")\n";
     }

@@ -196,53 +196,53 @@ namespace stremetskiy
     return *shapes_[index];
   }
 
-  Shape *CompositeShape::get(size_t index)
-  {
-    return (index >= size_) ? nullptr : shapes_[index];
-  }
-
-  const Shape *CompositeShape::get(size_t index) const
-  {
-    return (index >= size_) ? nullptr : shapes_[index];
-  }
-
-  void CompositeShape::remove(size_t index)
+  Shape & CompositeShape::get(size_t index)
   {
     if (index >= size_)
     {
       throw std::out_of_range(indexerr);
     }
+    return *shapes_[index];
+  }
+
+  const Shape & CompositeShape::get(size_t index) const
+  {
+    if (index >= size_)
+    {
+      throw std::out_of_range(indexerr);
+    }
+    return *shapes_[index];
+  }
+
+  bool CompositeShape::remove(size_t index)
+  {
+    if (index >= size_)
+    {
+      return false;
+    }
 
     delete shapes_[index];
-    if (size_ == 1)
+
+    for (size_t i = index; i < size_ - 1; ++i)
+    {
+      shapes_[i] = shapes_[i + 1];
+    }
+
+    shapes_[size_ - 1] = nullptr;
+    --size_;
+
+    if (size_ == 0)
     {
       delete[] shapes_;
       shapes_ = nullptr;
-      size_ = 0;
-      return;
     }
 
-    Shape **const new_shapes = new Shape *[size_ - 1];
-    for (size_t i = 0; i < index; ++i)
-    {
-      new_shapes[i] = shapes_[i];
-    }
-    for (size_t i = index + 1; i < size_; ++i)
-    {
-      new_shapes[i - 1] = shapes_[i];
-    }
-
-    delete[] shapes_;
-    shapes_ = new_shapes;
-    --size_;
+    return true;
   }
 
   void CompositeShape::dropFirst()
   {
-    if (!empty())
-    {
-      remove(0);
-    }
+    remove(0);
   }
 
   void CompositeShape::dropLast()
@@ -340,14 +340,23 @@ namespace stremetskiy
 
     for (size_t i = 0; i < size_; ++i)
     {
-      const rectangle_t inner_frame = shapes_[i]->getFrameRect();
-      const point_t inner_center = inner_frame.pos;
+      const rectangle_t old_inner_frame = shapes_[i]->getFrameRect();
+      const point_t old_inner_center = old_inner_frame.pos;
+      
+      shapes_[i]->move(base_center);
 
-      const double dx = inner_center.x - base_center.x;
-      const double dy = inner_center.y - base_center.y;
-
-      shapes_[i]->move(dx * (k - 1.0), dy * (k - 1.0));
       shapes_[i]->scale(k);
+
+      const double target_x = base_center.x + k * (old_inner_center.x - base_center.x);
+      const double target_y = base_center.y + k * (old_inner_center.y - base_center.y);
+
+      const rectangle_t new_inner_frame = shapes_[i]->getFrameRect();
+      const point_t new_inner_center = new_inner_frame.pos;
+
+      const double correction_dx = target_x - new_inner_center.x;
+      const double correction_dy = target_y - new_inner_center.y;
+      
+      shapes_[i]->move(correction_dx, correction_dy);
     }
   }
 }
