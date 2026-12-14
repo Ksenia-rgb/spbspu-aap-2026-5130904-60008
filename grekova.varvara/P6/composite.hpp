@@ -108,7 +108,6 @@ namespace grekova
     Composite withCompositeAt(std::size_t position, const Composite &other) const;
     Composite withMovedCompositeAt(std::size_t position, Composite &&other) const;
 
-    /// @throws std::out_of_range Если index >= size().
     void eraseAt(std::size_t index) const;
     std::size_t mergeWith(std::size_t position, const Composite &other);
     std::size_t moveMergeWith(std::size_t position, Composite &&other);
