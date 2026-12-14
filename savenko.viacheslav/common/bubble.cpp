@@ -23,6 +23,11 @@ namespace savenko {
     }
   }
 
+  Shape * Bubble::clone() const
+  {
+    return new Bubble(*this);
+  }
+
   double Bubble::getArea() const
   {
     return std::acos(-1.0) * radius_ * radius_;
