@@ -57,7 +57,8 @@ int main()
     double y = 0.0;
     double k = 0.0;
 
-    if (!(std::cin >> x >> y >> k) || !std::isfinite(x) || !std::isfinite(y) || !std::isfinite(k) || !((iss >> std::ws).eof()))
+    if (!(iss >> x >> y >> k) || !std::isfinite(x) || !std::isfinite(y) || !std::isfinite(k)
+        || !((iss >> std::ws).eof()))
     {
       throw std::invalid_argument("Invalid input");
     }
