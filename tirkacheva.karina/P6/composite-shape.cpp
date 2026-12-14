@@ -344,40 +344,32 @@ namespace tirkacheva
 
   std::size_t CompositeShape::merge()
   {
-    std::size_t kept = 0;
-    for (std::size_t i = 0; i < size_; ++i)
-    {
-      bool seen = false;
-      for (std::size_t j = 0; j < kept && !seen; ++j)
-      {
-        seen = (data_[j] == data_[i]);
-      }
-      if (!seen)
-      {
-        data_[kept++] = data_[i];
-      }
-    }
-    const std::size_t removed = size_ - kept;
-    size_ = kept;
-    return removed;
+    return removeDuplicates();
   }
 
   std::size_t CompositeShape::merge() const
   {
-    std::size_t duplicates = 0;
-    for (std::size_t i = 0; i < size_; ++i)
-    {
-      bool seen = false;
-      for (std::size_t j = 0; j < i && !seen; ++j)
-      {
-        seen = (data_[j] == data_[i]);
-      }
-      if (seen)
-      {
-        ++duplicates;
-      }
-    }
-    return duplicates;
+    return countDuplicates();
+  }
+
+  std::size_t CompositeShape::premerge()
+  {
+    return removeDuplicates();
+  }
+
+  std::size_t CompositeShape::premerge() const
+  {
+    return countDuplicates();
+  }
+
+  std::size_t CompositeShape::mergeAt()
+  {
+    return removeDuplicates();
+  }
+
+  std::size_t CompositeShape::mergeAt() const
+  {
+    return countDuplicates();
   }
 
   Shape& CompositeShape::first()
@@ -578,5 +570,43 @@ namespace tirkacheva
       }
     }
     return common;
+  }
+
+  std::size_t CompositeShape::removeDuplicates() noexcept
+  {
+    std::size_t kept = 0;
+    for (std::size_t i = 0; i < size_; ++i)
+    {
+      bool seen = false;
+      for (std::size_t j = 0; j < kept && !seen; ++j)
+      {
+        seen = (data_[j] == data_[i]);
+      }
+      if (!seen)
+      {
+        data_[kept++] = data_[i];
+      }
+    }
+    const std::size_t removed = size_ - kept;
+    size_ = kept;
+    return removed;
+  }
+
+  std::size_t CompositeShape::countDuplicates() const noexcept
+  {
+    std::size_t duplicates = 0;
+    for (std::size_t i = 0; i < size_; ++i)
+    {
+      bool seen = false;
+      for (std::size_t j = 0; j < i && !seen; ++j)
+      {
+        seen = (data_[j] == data_[i]);
+      }
+      if (seen)
+      {
+        ++duplicates;
+      }
+    }
+    return duplicates;
   }
 }

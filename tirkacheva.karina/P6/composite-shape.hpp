@@ -60,6 +60,10 @@ namespace tirkacheva
 
     std::size_t merge();
     std::size_t merge() const;
+    std::size_t premerge();
+    std::size_t premerge() const;
+    std::size_t mergeAt();
+    std::size_t mergeAt() const;
 
     Shape& first();
     const Shape& first() const;
@@ -92,6 +96,8 @@ namespace tirkacheva
     void destroy() noexcept;
     void splice(std::size_t pos, CompositeShape& other);
     bool contains(const Shape*) const noexcept;
+    std::size_t removeDuplicates() noexcept;
+    std::size_t countDuplicates() const noexcept;
     std::size_t countCommon(const CompositeShape&) const noexcept;
   };
 }
