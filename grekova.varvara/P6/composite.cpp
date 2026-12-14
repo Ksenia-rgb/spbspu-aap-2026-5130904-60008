@@ -549,10 +549,18 @@ namespace grekova
 
   std::size_t Composite::mergeAt(std::size_t position)
   {
-    return mergeWith(position, Composite());
+    if (position > size_)
+    {
+      throw std::out_of_range("Composite merge position is out of range");
+    }
+    return merge();
   }
   std::size_t Composite::mergeAt(std::size_t position) const
   {
+    if (position > size_)
+    {
+      throw std::out_of_range("Composite merge position is out of range");
+    }
     return merge();
   }
 
