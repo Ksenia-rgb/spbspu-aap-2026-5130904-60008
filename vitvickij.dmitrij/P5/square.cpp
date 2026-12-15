@@ -7,7 +7,7 @@ namespace
 {
   constexpr double zero = 0.0;
 
-  void validatePositive(double value, const char * message)
+  void validatePositive(double value, const char* message)
   {
     if (!std::isfinite(value) || value <= zero)
     {
@@ -18,7 +18,7 @@ namespace
 
 namespace dmitrij
 {
-  Square::Square(const point_t & center, double side):
+  Square::Square(const point_t& center, double side):
     center_(center),
     side_(side)
   {
@@ -40,7 +40,7 @@ namespace dmitrij
     return {side_, side_, center_};
   }
 
-  void Square::move(const point_t & point)
+  void Square::move(const point_t& point)
   {
     if (!std::isfinite(point.x) || !std::isfinite(point.y))
     {

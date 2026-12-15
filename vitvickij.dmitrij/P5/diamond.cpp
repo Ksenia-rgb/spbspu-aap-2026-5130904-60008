@@ -8,7 +8,7 @@ namespace
   constexpr double zero = 0.0;
   constexpr double half = 0.5;
 
-  void validatePositive(double value, const char * message)
+  void validatePositive(double value, const char* message)
   {
     if (!std::isfinite(value) || value <= zero)
     {
@@ -19,9 +19,7 @@ namespace
 
 namespace dmitrij
 {
-  Diamond::Diamond(
-      const point_t & center,
-      double horizontal_diagonal,
+  Diamond::Diamond(const point_t& center, double horizontal_diagonal,
       double vertical_diagonal):
     center_(center),
     horizontal_diagonal_(horizontal_diagonal),
@@ -50,7 +48,7 @@ namespace dmitrij
     return {horizontal_diagonal_, vertical_diagonal_, center_};
   }
 
-  void Diamond::move(const point_t & point)
+  void Diamond::move(const point_t& point)
   {
     if (!std::isfinite(point.x) || !std::isfinite(point.y))
     {
