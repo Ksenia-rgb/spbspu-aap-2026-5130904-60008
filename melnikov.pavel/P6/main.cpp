@@ -6,6 +6,7 @@
 #include <stdexcept>
 #include <string>
 #include <utility>
+#include <cctype>
 #include <new>
 
 #include "../common/base-types.hpp"
@@ -269,7 +270,14 @@ namespace melnikov
     double factor = 0.0;
 
     if (!(std::cin >> point.x >> point.y >> factor) || !std::isfinite(point.x) || !std::isfinite(point.y)
-        || !std::isfinite(factor) || !((std::cin >> std::ws).eof()))
+        || !std::isfinite(factor))
+    {
+      throw std::invalid_argument(INVALID_INPUT);
+    }
+
+    const int next_char = std::cin.peek();
+
+    if (next_char != std::char_traits< char >::eof() && !std::isspace(static_cast< unsigned char >(next_char)))
     {
       throw std::invalid_argument(INVALID_INPUT);
     }
@@ -284,5 +292,4 @@ namespace melnikov
     std::cout << "\nAfter scaling:\n";
     printComposite(shapes);
   }
-
 }
