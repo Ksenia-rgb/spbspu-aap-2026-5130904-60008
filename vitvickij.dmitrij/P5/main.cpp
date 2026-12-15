@@ -33,8 +33,7 @@ namespace
   constexpr double diamond_horizontal_diagonal = 4.0;
   constexpr double diamond_vertical_diagonal = 2.0;
 
-  void scaleAroundPoint(dmitrij::Shape& shape,
-      const dmitrij::point_t& point, double factor)
+  void scaleAroundPoint(dmitrij::Shape& shape, const dmitrij::point_t& point, double factor)
   {
     const dmitrij::rectangle_t frame = shape.getFrameRect();
 
@@ -50,11 +49,11 @@ namespace
     const dmitrij::rectangle_t frame = shape.getFrameRect();
 
     std::cout << "Figure " << index + one_int << ":\n"
-              << "  area: " << shape.getArea() << '\n'
-              << "  frame rectangle: width = " << frame.width
-              << ", height = " << frame.height
-              << ", center = (" << frame.pos.x << ", "
-              << frame.pos.y << ")\n";
+        << "  area: " << shape.getArea() << '\n'
+        << "  frame rectangle: width = " << frame.width
+        << ", height = " << frame.height
+        << ", center = (" << frame.pos.x << ", "
+        << frame.pos.y << ")\n";
   }
 
   void printAll(dmitrij::Shape* const* shapes, int count)
@@ -109,10 +108,10 @@ namespace
     }
 
     std::cout << "Total area: " << total_area << '\n'
-              << "Overall frame rectangle: width = " << max_x - min_x
-              << ", height = " << max_y - min_y
-              << ", center = (" << (min_x + max_x) / two
-              << ", " << (min_y + max_y) / two << ")\n";
+        << "Overall frame rectangle: width = " << max_x - min_x
+        << ", height = " << max_y - min_y
+        << ", center = (" << (min_x + max_x) / two
+        << ", " << (min_y + max_y) / two << ")\n";
   }
 }
 
@@ -120,16 +119,11 @@ int main()
 {
   try
   {
-    dmitrij::Rectangle rectangle(
-        {rectangle_center_x, rectangle_center_y}, rectangle_width,
-        rectangle_height);
+    dmitrij::Rectangle rectangle({rectangle_center_x, rectangle_center_y}, rectangle_width, rectangle_height);
 
-    dmitrij::Square square(
-        {square_center_x, square_center_y}, square_side);
+    dmitrij::Square square({square_center_x, square_center_y}, square_side);
 
-    dmitrij::Diamond diamond(
-        {diamond_center_x, diamond_center_y},
-        diamond_horizontal_diagonal, diamond_vertical_diagonal);
+    dmitrij::Diamond diamond({diamond_center_x, diamond_center_y}, diamond_horizontal_diagonal, diamond_vertical_diagonal);
 
     dmitrij::Shape* shapes[] = {&rectangle, &square, &diamond};
     const int count = sizeof(shapes) / sizeof(shapes[first_index]);
@@ -148,12 +142,12 @@ int main()
       std::cerr << "Error: invalid scaling parameters\n";
       return error_code;
     }
+
     if (!std::isfinite(reference_point.x))
     {
       std::cerr << "Error: invalid scaling parameters\n";
       return error_code;
     }
-
     if (!std::isfinite(reference_point.y))
     {
       std::cerr << "Error: invalid scaling parameters\n";

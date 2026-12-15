@@ -8,8 +8,7 @@ namespace dmitrij
   class Diamond: public Shape
   {
   public:
-    Diamond(const point_t& center, double horizontal_diagonal,
-        double vertical_diagonal);
+    Diamond(const point_t& center, double horizontal_diagonal, double vertical_diagonal);
 
     double getArea() const override;
     rectangle_t getFrameRect() const override;

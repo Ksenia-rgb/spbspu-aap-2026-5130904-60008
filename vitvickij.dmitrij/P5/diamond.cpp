@@ -19,18 +19,13 @@ namespace
 
 namespace dmitrij
 {
-  Diamond::Diamond(const point_t& center, double horizontal_diagonal,
-      double vertical_diagonal):
+  Diamond::Diamond(const point_t& center, double horizontal_diagonal, double vertical_diagonal):
     center_(center),
     horizontal_diagonal_(horizontal_diagonal),
     vertical_diagonal_(vertical_diagonal)
   {
-    validatePositive(
-        horizontal_diagonal_,
-        "Diamond diagonal must be positive and finite");
-    validatePositive(
-        vertical_diagonal_,
-        "Diamond diagonal must be positive and finite");
+    validatePositive(horizontal_diagonal_, "Diamond diagonal must be positive and finite");
+    validatePositive(vertical_diagonal_, "Diamond diagonal must be positive and finite");
 
     if (!std::isfinite(center_.x) || !std::isfinite(center_.y))
     {
