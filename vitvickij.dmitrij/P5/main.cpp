@@ -142,11 +142,14 @@ int main()
     double factor = zero;
 
     std::cout << "Enter scaling point (x y) and positive factor: ";
-    if (!(std::cin >> reference_point.x >> reference_point.y >> factor)
-      || !std::isfinite(reference_point.x)
-      || !std::isfinite(reference_point.y)
-      || !std::isfinite(factor)
-      || factor <= zero)
+    const bool input_valid =
+        static_cast<bool>(std::cin >> reference_point.x >> reference_point.y >> factor)
+        && std::isfinite(reference_point.x)
+        && std::isfinite(reference_point.y)
+        && std::isfinite(factor)
+        && factor > zero;
+
+    if (!input_valid)
     {
       std::cerr << "Error: invalid scaling parameters\n";
       return error_code;
