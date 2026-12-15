@@ -5,14 +5,14 @@
 
 namespace
 {
-  constexpr double zero = 0.0;
+  const double zero = 0.0;
+  const double half = 2.0;
 
   void validateDimension(double value)
   {
     if (!std::isfinite(value) || value <= zero)
     {
-      throw std::invalid_argument(
-          "Rectangle dimensions must be positive and finite");
+      throw std::invalid_argument("Rectangle dimensions must be positive and finite");
     }
   }
 
@@ -20,15 +20,14 @@ namespace
   {
     if (!std::isfinite(factor) || factor <= zero)
     {
-      throw std::invalid_argument(
-          "Scale factor must be positive and finite");
+      throw std::invalid_argument("Scale factor must be positive and finite");
     }
   }
 }
 
 namespace dmitrij
 {
-  Rectangle::Rectangle(const point_t& center, double width, double height):
+  Rectangle::Rectangle(const point_t & center, double width, double height):
     center_(center),
     width_(width),
     height_(height)
@@ -38,7 +37,7 @@ namespace dmitrij
 
     if (!std::isfinite(center_.x) || !std::isfinite(center_.y))
     {
-      throw std::invalid_argument("Rectangle center must be finite");
+      throw std::invalid_argument("Rectangle position must be finite");
     }
   }
 
@@ -52,11 +51,11 @@ namespace dmitrij
     return {width_, height_, center_};
   }
 
-  void Rectangle::move(const point_t& point)
+  void Rectangle::move(const point_t & point)
   {
     if (!std::isfinite(point.x) || !std::isfinite(point.y))
     {
-      throw std::invalid_argument("New center must be finite");
+      throw std::invalid_argument("New position must be finite");
     }
 
     center_ = point;
@@ -66,7 +65,7 @@ namespace dmitrij
   {
     if (!std::isfinite(dx) || !std::isfinite(dy))
     {
-      throw std::invalid_argument("Move offset must be finite");
+      throw std::invalid_argument("Move parameters must be finite");
     }
 
     center_.x += dx;
