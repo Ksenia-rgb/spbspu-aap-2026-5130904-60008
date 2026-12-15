@@ -15,6 +15,7 @@ namespace tirkacheva
     void move(double, double) override;
     void move(point_t) override;
     void scale(double) override;
+    Xquare* clone() const override;
 
   private:
     double side_;

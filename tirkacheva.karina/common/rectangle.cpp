@@ -1,8 +1,8 @@
+#include "rectangle.hpp"
 #include <cmath>
 #include <stdexcept>
 #include <string>
 #include "base-types.hpp"
-#include "rectangle.hpp"
 
 namespace tirkacheva
 {
@@ -65,5 +65,10 @@ namespace tirkacheva
     }
     data_.width *= k;
     data_.height *= k;
+  }
+
+  Rectangle* Rectangle::clone() const
+  {
+    return new Rectangle(*this);
   }
 }

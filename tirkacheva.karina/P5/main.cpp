@@ -4,15 +4,15 @@
 #include <iostream>
 #include <stdexcept>
 #include <string>
-#include "base-types.hpp"
-#include "rectangle.hpp"
-#include "shape.hpp"
-#include "xquare.hpp"
+#include "../common/base-types.hpp"
+#include "../common/rectangle.hpp"
+#include "../common/shape-utils.hpp"
+#include "../common/shape.hpp"
+#include "../common/xquare.hpp"
 
 namespace tirkacheva
 {
   const std::string inv_inp = "Invalid input";
-  constexpr double two = 2.0;
   constexpr double rect1_width = 4.0;
   constexpr double rect1_height = 2.0;
   constexpr double rect2_width = 3.0;
@@ -25,9 +25,7 @@ namespace tirkacheva
   const point_t xq2_pos = {-4.0, -3.0};
 
   void solve();
-  void scaleFromPoint(Shape&, point_t, double);
   void scaleAll(Shape* const*, std::size_t, point_t, double);
-  void printFrame(const rectangle_t&);
   void printTotalFrame(Shape* const*, std::size_t);
   void printInfo(Shape* const*, std::size_t);
 }
@@ -80,13 +78,6 @@ namespace tirkacheva
     printInfo(shapes, count);
   }
 
-  void scaleFromPoint(Shape& shape, point_t point, double k)
-  {
-    const point_t center = shape.getFrameRect().pos;
-    shape.scale(k);
-    shape.move({point.x + k * (center.x - point.x), point.y + k * (center.y - point.y)});
-  }
-
   void scaleAll(Shape* const* shapes, std::size_t count, point_t point, double k)
   {
     for (std::size_t i = 0; i < count; ++i)
@@ -95,37 +86,15 @@ namespace tirkacheva
     }
   }
 
-  void printFrame(const rectangle_t& frame)
-  {
-    std::cout << "width = " << frame.width;
-    std::cout << ", height = " << frame.height;
-    std::cout << ", pos_x = " << frame.pos.x;
-    std::cout << ", pos_y = " << frame.pos.y << ".\n";
-  }
-
   void printTotalFrame(Shape* const* shapes, std::size_t count)
   {
     rectangle_t frame = shapes[0]->getFrameRect();
-    double min_x = frame.pos.x - frame.width / two;
-    double max_x = frame.pos.x + frame.width / two;
-    double min_y = frame.pos.y - frame.height / two;
-    double max_y = frame.pos.y + frame.height / two;
     for (std::size_t i = 1; i < count; ++i)
     {
-      frame = shapes[i]->getFrameRect();
-      const double frame_min_x = frame.pos.x - frame.width / two;
-      const double frame_max_x = frame.pos.x + frame.width / two;
-      const double frame_min_y = frame.pos.y - frame.height / two;
-      const double frame_max_y = frame.pos.y + frame.height / two;
-      min_x = (min_x < frame_min_x ? min_x : frame_min_x);
-      max_x = (max_x > frame_max_x ? max_x : frame_max_x);
-      min_y = (min_y < frame_min_y ? min_y : frame_min_y);
-      max_y = (max_y > frame_max_y ? max_y : frame_max_y);
+      frame = unionFrame(frame, shapes[i]->getFrameRect());
     }
-    std::cout << "\tTotal frame: width = " << max_x - min_x;
-    std::cout << ", height = " << max_y - min_y;
-    std::cout << ", pos_x = " << (min_x + max_x) / two;
-    std::cout << ", pos_y = " << (min_y + max_y) / two << ".\n";
+    std::cout << "\tTotal frame: ";
+    printFrame(frame);
   }
 
   void printInfo(Shape* const* shapes, std::size_t count)

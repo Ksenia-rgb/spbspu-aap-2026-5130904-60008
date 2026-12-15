@@ -1,8 +1,8 @@
+#include "xquare.hpp"
 #include <cmath>
 #include <stdexcept>
 #include <string>
 #include "base-types.hpp"
-#include "xquare.hpp"
 
 namespace tirkacheva
 {
@@ -62,5 +62,10 @@ namespace tirkacheva
       throw std::invalid_argument(inv_scale_fac);
     }
     side_ *= k;
+  }
+
+  Xquare* Xquare::clone() const
+  {
+    return new Xquare(*this);
   }
 }
