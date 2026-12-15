@@ -33,10 +33,8 @@ namespace
   constexpr double diamond_horizontal_diagonal = 4.0;
   constexpr double diamond_vertical_diagonal = 2.0;
 
-  void scaleAroundPoint(
-      dmitrij::Shape & shape,
-      const dmitrij::point_t & point,
-      double factor)
+  void scaleAroundPoint(dmitrij::Shape& shape,
+      const dmitrij::point_t& point, double factor)
   {
     const dmitrij::rectangle_t frame = shape.getFrameRect();
 
@@ -47,7 +45,7 @@ namespace
     shape.scale(factor);
   }
 
-  void printShape(const dmitrij::Shape & shape, int index)
+  void printShape(const dmitrij::Shape& shape, int index)
   {
     const dmitrij::rectangle_t frame = shape.getFrameRect();
 
@@ -59,7 +57,7 @@ namespace
               << frame.pos.y << ")\n";
   }
 
-  void printAll(dmitrij::Shape * const * shapes, int count)
+  void printAll(dmitrij::Shape* const* shapes, int count)
   {
     double total_area = zero;
     double min_x = zero;
@@ -123,20 +121,17 @@ int main()
   try
   {
     dmitrij::Rectangle rectangle(
-        {rectangle_center_x, rectangle_center_y},
-        rectangle_width,
+        {rectangle_center_x, rectangle_center_y}, rectangle_width,
         rectangle_height);
 
     dmitrij::Square square(
-        {square_center_x, square_center_y},
-        square_side);
+        {square_center_x, square_center_y}, square_side);
 
     dmitrij::Diamond diamond(
         {diamond_center_x, diamond_center_y},
-        diamond_horizontal_diagonal,
-        diamond_vertical_diagonal);
+        diamond_horizontal_diagonal, diamond_vertical_diagonal);
 
-    dmitrij::Shape * shapes[] = {&rectangle, &square, &diamond};
+    dmitrij::Shape* shapes[] = {&rectangle, &square, &diamond};
     const int count = sizeof(shapes) / sizeof(shapes[first_index]);
 
     std::cout << std::fixed << std::setprecision(output_precision);
@@ -165,7 +160,7 @@ int main()
     std::cout << "After scaling:\n";
     printAll(shapes, count);
   }
-  catch (const std::exception & error)
+  catch (const std::exception& error)
   {
     std::cerr << "Error: " << error.what() << '\n';
     return error_code;

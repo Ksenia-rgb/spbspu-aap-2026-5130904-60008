@@ -28,8 +28,7 @@ namespace
 
 namespace dmitrij
 {
-  Rectangle::Rectangle(const point_t& center, double width,
-      double height):
+  Rectangle::Rectangle(const point_t& center, double width, double height):
     center_(center),
     width_(width),
     height_(height)
