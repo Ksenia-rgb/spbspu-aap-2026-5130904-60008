@@ -1,5 +1,5 @@
-#include "base-types.hpp"
-#include "shape.hpp"
+#include <base-types.hpp>
+#include <shape.hpp>
 #include "rectangle.hpp"
 #include "square.hpp"
 #include "diamond.hpp"
