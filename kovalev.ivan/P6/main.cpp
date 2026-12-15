@@ -22,7 +22,7 @@ namespace kovalev
   const int INVALID_ARGUMENT = 1;
   const int SYSTEM_ERROR = 2;
   const std::size_t NUMBER_ONE = 1;
-  const char* const INVALID_INPUT = "expected three../P6/composite-shape.hpp numbers: x y k";
+  const char* const INVALID_INPUT = "expected three numbers: x y k";
   void run();
   void readNumber(double& value);
   void readScaling(point_t& pivot, double& k);
