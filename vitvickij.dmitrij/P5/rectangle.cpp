@@ -5,19 +5,23 @@
 
 namespace
 {
+  constexpr double zero = 0.0;
+
   void validateDimension(double value)
   {
-    if (!std::isfinite(value) || value <= 0.0)
+    if (!std::isfinite(value) || value <= zero)
     {
-      throw std::invalid_argument("Rectangle dimensions must be positive and finite");
+      throw std::invalid_argument(
+          "Rectangle dimensions must be positive and finite");
     }
   }
 
   void validateFactor(double factor)
   {
-    if (!std::isfinite(factor) || factor <= 0.0)
+    if (!std::isfinite(factor) || factor <= zero)
     {
-      throw std::invalid_argument("Scale factor must be positive and finite");
+      throw std::invalid_argument(
+          "Scale factor must be positive and finite");
     }
   }
 }
@@ -31,6 +35,7 @@ namespace dmitrij
   {
     validateDimension(width_);
     validateDimension(height_);
+
     if (!std::isfinite(center_.x) || !std::isfinite(center_.y))
     {
       throw std::invalid_argument("Rectangle center must be finite");
@@ -53,6 +58,7 @@ namespace dmitrij
     {
       throw std::invalid_argument("New center must be finite");
     }
+
     center_ = point;
   }
 
@@ -62,6 +68,7 @@ namespace dmitrij
     {
       throw std::invalid_argument("Move offset must be finite");
     }
+
     center_.x += dx;
     center_.y += dy;
   }
@@ -69,6 +76,7 @@ namespace dmitrij
   void Rectangle::scale(double factor)
   {
     validateFactor(factor);
+
     width_ *= factor;
     height_ *= factor;
   }

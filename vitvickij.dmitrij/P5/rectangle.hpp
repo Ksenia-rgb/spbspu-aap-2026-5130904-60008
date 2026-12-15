@@ -1,5 +1,5 @@
-#ifndef DMITRIJ_RECTANGLE_HPP
-#define DMITRIJ_RECTANGLE_HPP
+#ifndef RECTANGLE_HPP
+#define RECTANGLE_HPP
 
 #include "shape.hpp"
 

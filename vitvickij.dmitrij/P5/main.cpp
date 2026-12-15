@@ -9,11 +9,39 @@
 
 namespace
 {
-  void scaleAroundPoint(dmitrij::Shape & shape, const dmitrij::point_t & point, double factor)
+  constexpr double zero = 0.0;
+  constexpr double one = 1.0;
+  constexpr double two = 2.0;
+
+  constexpr int first_index = 0;
+  constexpr int one_int = 1;
+  constexpr int output_precision = 2;
+  constexpr int error_code = 1;
+  constexpr int success_code = 0;
+
+  constexpr double rectangle_center_x = 0.0;
+  constexpr double rectangle_center_y = 0.0;
+  constexpr double rectangle_width = 4.0;
+  constexpr double rectangle_height = 2.0;
+
+  constexpr double square_center_x = 3.0;
+  constexpr double square_center_y = 1.0;
+  constexpr double square_side = 2.0;
+
+  constexpr double diamond_center_x = -2.0;
+  constexpr double diamond_center_y = 1.0;
+  constexpr double diamond_horizontal_diagonal = 4.0;
+  constexpr double diamond_vertical_diagonal = 2.0;
+
+  void scaleAroundPoint(
+      dmitrij::Shape & shape,
+      const dmitrij::point_t & point,
+      double factor)
   {
     const dmitrij::rectangle_t frame = shape.getFrameRect();
-    const double dx = (factor - 1.0) * (frame.pos.x - point.x);
-    const double dy = (factor - 1.0) * (frame.pos.y - point.y);
+
+    const double dx = (factor - one) * (frame.pos.x - point.x);
+    const double dy = (factor - one) * (frame.pos.y - point.y);
 
     shape.move(dx, dy);
     shape.scale(factor);
@@ -22,53 +50,71 @@ namespace
   void printShape(const dmitrij::Shape & shape, int index)
   {
     const dmitrij::rectangle_t frame = shape.getFrameRect();
-    std::cout << "Figure " << index + 1 << ":\n"
+
+    std::cout << "Figure " << index + one_int << ":\n"
               << "  area: " << shape.getArea() << '\n'
               << "  frame rectangle: width = " << frame.width
               << ", height = " << frame.height
-              << ", center = (" << frame.pos.x << ", " << frame.pos.y << ")\n";
+              << ", center = (" << frame.pos.x << ", "
+              << frame.pos.y << ")\n";
   }
 
   void printAll(dmitrij::Shape * const * shapes, int count)
   {
-    double totalArea = 0.0;
-    double minX = 0.0;
-    double maxX = 0.0;
-    double minY = 0.0;
-    double maxY = 0.0;
+    double total_area = zero;
+    double min_x = zero;
+    double max_x = zero;
+    double min_y = zero;
+    double max_y = zero;
 
-    for (int i = 0; i < count; ++i)
+    for (int i = first_index; i < count; ++i)
     {
       printShape(*shapes[i], i);
+
       const dmitrij::rectangle_t frame = shapes[i]->getFrameRect();
-      totalArea += shapes[i]->getArea();
+      total_area += shapes[i]->getArea();
 
-      const double left = frame.pos.x - frame.width / 2.0;
-      const double right = frame.pos.x + frame.width / 2.0;
-      const double bottom = frame.pos.y - frame.height / 2.0;
-      const double top = frame.pos.y + frame.height / 2.0;
+      const double left = frame.pos.x - frame.width / two;
+      const double right = frame.pos.x + frame.width / two;
+      const double bottom = frame.pos.y - frame.height / two;
+      const double top = frame.pos.y + frame.height / two;
 
-      if (i == 0)
+      if (i == first_index)
       {
-        minX = left;
-        maxX = right;
-        minY = bottom;
-        maxY = top;
+        min_x = left;
+        max_x = right;
+        min_y = bottom;
+        max_y = top;
       }
       else
       {
-        if (left < minX) minX = left;
-        if (right > maxX) maxX = right;
-        if (bottom < minY) minY = bottom;
-        if (top > maxY) maxY = top;
+        if (left < min_x)
+        {
+          min_x = left;
+        }
+
+        if (right > max_x)
+        {
+          max_x = right;
+        }
+
+        if (bottom < min_y)
+        {
+          min_y = bottom;
+        }
+
+        if (top > max_y)
+        {
+          max_y = top;
+        }
       }
     }
 
-    std::cout << "Total area: " << totalArea << '\n'
-              << "Overall frame rectangle: width = " << maxX - minX
-              << ", height = " << maxY - minY
-              << ", center = (" << (minX + maxX) / 2.0
-              << ", " << (minY + maxY) / 2.0 << ")\n";
+    std::cout << "Total area: " << total_area << '\n'
+              << "Overall frame rectangle: width = " << max_x - min_x
+              << ", height = " << max_y - min_y
+              << ", center = (" << (min_x + max_x) / two
+              << ", " << (min_y + max_y) / two << ")\n";
   }
 }
 
@@ -76,33 +122,44 @@ int main()
 {
   try
   {
-    dmitrij::Rectangle rectangle({0.0, 0.0}, 4.0, 2.0);
-    dmitrij::Square square({3.0, 1.0}, 2.0);
-    dmitrij::Diamond diamond({-2.0, 1.0}, 4.0, 2.0);
+    dmitrij::Rectangle rectangle(
+        {rectangle_center_x, rectangle_center_y},
+        rectangle_width,
+        rectangle_height);
+
+    dmitrij::Square square(
+        {square_center_x, square_center_y},
+        square_side);
+
+    dmitrij::Diamond diamond(
+        {diamond_center_x, diamond_center_y},
+        diamond_horizontal_diagonal,
+        diamond_vertical_diagonal);
 
     dmitrij::Shape * shapes[] = {&rectangle, &square, &diamond};
-    const int count = sizeof(shapes) / sizeof(shapes[0]);
+    const int count = sizeof(shapes) / sizeof(shapes[first_index]);
 
-    std::cout << std::fixed << std::setprecision(2);
+    std::cout << std::fixed << std::setprecision(output_precision);
     std::cout << "Before scaling:\n";
     printAll(shapes, count);
 
-    dmitrij::point_t referencePoint{};
-    double factor = 0.0;
+    dmitrij::point_t reference_point{};
+    double factor = zero;
+
     std::cout << "Enter scaling point (x y) and positive factor: ";
-    if (!(std::cin >> referencePoint.x >> referencePoint.y >> factor)
-        || !std::isfinite(referencePoint.x)
-        || !std::isfinite(referencePoint.y)
+    if (!(std::cin >> reference_point.x >> reference_point.y >> factor)
+        || !std::isfinite(reference_point.x)
+        || !std::isfinite(reference_point.y)
         || !std::isfinite(factor)
-        || factor <= 0.0)
+        || factor <= zero)
     {
       std::cerr << "Error: invalid scaling parameters\n";
-      return 1;
+      return error_code;
     }
 
-    for (int i = 0; i < count; ++i)
+    for (int i = first_index; i < count; ++i)
     {
-      scaleAroundPoint(*shapes[i], referencePoint, factor);
+      scaleAroundPoint(*shapes[i], reference_point, factor);
     }
 
     std::cout << "After scaling:\n";
@@ -111,8 +168,8 @@ int main()
   catch (const std::exception & error)
   {
     std::cerr << "Error: " << error.what() << '\n';
-    return 1;
+    return error_code;
   }
 
-  return 0;
+  return success_code;
 }

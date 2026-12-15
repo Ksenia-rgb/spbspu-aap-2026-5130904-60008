@@ -5,9 +5,11 @@
 
 namespace
 {
+  constexpr double zero = 0.0;
+
   void validatePositive(double value, const char * message)
   {
-    if (!std::isfinite(value) || value <= 0.0)
+    if (!std::isfinite(value) || value <= zero)
     {
       throw std::invalid_argument(message);
     }
@@ -21,6 +23,7 @@ namespace dmitrij
     side_(side)
   {
     validatePositive(side_, "Square side must be positive and finite");
+
     if (!std::isfinite(center_.x) || !std::isfinite(center_.y))
     {
       throw std::invalid_argument("Square center must be finite");
@@ -43,6 +46,7 @@ namespace dmitrij
     {
       throw std::invalid_argument("New center must be finite");
     }
+
     center_ = point;
   }
 
@@ -52,6 +56,7 @@ namespace dmitrij
     {
       throw std::invalid_argument("Move offset must be finite");
     }
+
     center_.x += dx;
     center_.y += dy;
   }
@@ -59,6 +64,7 @@ namespace dmitrij
   void Square::scale(double factor)
   {
     validatePositive(factor, "Scale factor must be positive and finite");
+
     side_ *= factor;
   }
 }

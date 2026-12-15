@@ -5,9 +5,12 @@
 
 namespace
 {
+  constexpr double zero = 0.0;
+  constexpr double half = 0.5;
+
   void validatePositive(double value, const char * message)
   {
-    if (!std::isfinite(value) || value <= 0.0)
+    if (!std::isfinite(value) || value <= zero)
     {
       throw std::invalid_argument(message);
     }
@@ -18,14 +21,19 @@ namespace dmitrij
 {
   Diamond::Diamond(
       const point_t & center,
-      double horizontalDiagonal,
-      double verticalDiagonal):
+      double horizontal_diagonal,
+      double vertical_diagonal):
     center_(center),
-    horizontalDiagonal_(horizontalDiagonal),
-    verticalDiagonal_(verticalDiagonal)
+    horizontal_diagonal_(horizontal_diagonal),
+    vertical_diagonal_(vertical_diagonal)
   {
-    validatePositive(horizontalDiagonal_, "Diamond diagonal must be positive and finite");
-    validatePositive(verticalDiagonal_, "Diamond diagonal must be positive and finite");
+    validatePositive(
+        horizontal_diagonal_,
+        "Diamond diagonal must be positive and finite");
+    validatePositive(
+        vertical_diagonal_,
+        "Diamond diagonal must be positive and finite");
+
     if (!std::isfinite(center_.x) || !std::isfinite(center_.y))
     {
       throw std::invalid_argument("Diamond center must be finite");
@@ -34,12 +42,12 @@ namespace dmitrij
 
   double Diamond::getArea() const
   {
-    return horizontalDiagonal_ * verticalDiagonal_ / 2.0;
+    return horizontal_diagonal_ * vertical_diagonal_ * half;
   }
 
   rectangle_t Diamond::getFrameRect() const
   {
-    return {horizontalDiagonal_, verticalDiagonal_, center_};
+    return {horizontal_diagonal_, vertical_diagonal_, center_};
   }
 
   void Diamond::move(const point_t & point)
@@ -48,6 +56,7 @@ namespace dmitrij
     {
       throw std::invalid_argument("New center must be finite");
     }
+
     center_ = point;
   }
 
@@ -57,6 +66,7 @@ namespace dmitrij
     {
       throw std::invalid_argument("Move offset must be finite");
     }
+
     center_.x += dx;
     center_.y += dy;
   }
@@ -64,7 +74,8 @@ namespace dmitrij
   void Diamond::scale(double factor)
   {
     validatePositive(factor, "Scale factor must be positive and finite");
-    horizontalDiagonal_ *= factor;
-    verticalDiagonal_ *= factor;
+
+    horizontal_diagonal_ *= factor;
+    vertical_diagonal_ *= factor;
   }
 }

@@ -1,5 +1,5 @@
-#ifndef DMITRIJ_SQUARE_HPP
-#define DMITRIJ_SQUARE_HPP
+#ifndef SQUARE_HPP
+#define SQUARE_HPP
 
 #include "shape.hpp"
 

@@ -1,5 +1,5 @@
-#ifndef DMITRIJ_DIAMOND_HPP
-#define DMITRIJ_DIAMOND_HPP
+#ifndef DIAMOND_HPP
+#define DIAMOND_HPP
 
 #include "shape.hpp"
 
@@ -8,8 +8,10 @@ namespace dmitrij
   class Diamond: public Shape
   {
   public:
-    // horizontalDiagonal and verticalDiagonal are the lengths of the diagonals.
-    Diamond(const point_t & center, double horizontalDiagonal, double verticalDiagonal);
+    Diamond(
+        const point_t & center,
+        double horizontal_diagonal,
+        double vertical_diagonal);
 
     double getArea() const override;
     rectangle_t getFrameRect() const override;
@@ -19,8 +21,8 @@ namespace dmitrij
 
   private:
     point_t center_;
-    double horizontalDiagonal_;
-    double verticalDiagonal_;
+    double horizontal_diagonal_;
+    double vertical_diagonal_;
   };
 }
 
