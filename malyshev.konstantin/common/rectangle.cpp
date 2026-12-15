@@ -1,5 +1,6 @@
 #include "rectangle.hpp"
 #include <cmath>
+#include <iostream>
 #include <stdexcept>
 
 namespace malyshev
@@ -59,5 +60,19 @@ namespace malyshev
     data_.width = new_width;
     data_.height = new_height;
   }
+
+  Shape* Rectangle::clone() const
+  {
+    return new Rectangle(*this);
+  }
+}
+
+void malyshev::printFrame(const Shape& shape)
+{
+  const malyshev::rectangle_t frame = shape.getFrameRect();
+  std::cout << "width = " << frame.width;
+  std::cout << ", height = " << frame.height;
+  std::cout << ", pos_x = " << frame.pos.x;
+  std::cout << ", pos_y = " << frame.pos.y << ".\n";
 }
 
