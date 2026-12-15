@@ -486,11 +486,25 @@ namespace grekova
 
   std::size_t Composite::merge(const Shape &figure)
   {
+    for (std::size_t i = 0; i < size_; ++i)
+    {
+      if (figures_[i].get() == &figure)
+      {
+        return 1;
+      }
+    }
     append(figure);
     return merge();
   }
   std::size_t Composite::merge(const Shape &figure) const
   {
+    for (std::size_t i = 0; i < size_; ++i)
+    {
+      if (figures_[i].get() == &figure)
+      {
+        return 1;
+      }
+    }
     Composite copy(*this);
     copy.append(figure);
     return copy.merge();
@@ -522,11 +536,25 @@ namespace grekova
 
   std::size_t Composite::premerge(const Shape &figure)
   {
+    for (std::size_t i = 0; i < size_; ++i)
+    {
+      if (figures_[i].get() == &figure)
+      {
+        return 1;
+      }
+    }
     preappend(figure);
     return merge();
   }
   std::size_t Composite::premerge(const Shape &figure) const
   {
+    for (std::size_t i = 0; i < size_; ++i)
+    {
+      if (figures_[i].get() == &figure)
+      {
+        return 1;
+      }
+    }
     Composite copy(*this);
     copy.preappend(figure);
     return copy.merge();
@@ -566,11 +594,33 @@ namespace grekova
 
   std::size_t Composite::mergeAt(std::size_t position, const Shape &figure)
   {
+    if (position > size_)
+    {
+      throw std::out_of_range("Composite merge position is out of range");
+    }
+    for (std::size_t i = 0; i < size_; ++i)
+    {
+      if (figures_[i].get() == &figure)
+      {
+        return 1;
+      }
+    }
     add(position, figure);
     return merge();
   }
   std::size_t Composite::mergeAt(std::size_t position, const Shape &figure) const
   {
+    if (position > size_)
+    {
+      throw std::out_of_range("Composite merge position is out of range");
+    }
+    for (std::size_t i = 0; i < size_; ++i)
+    {
+      if (figures_[i].get() == &figure)
+      {
+        return 1;
+      }
+    }
     Composite copy(*this);
     copy.add(position, figure);
     return copy.merge();
