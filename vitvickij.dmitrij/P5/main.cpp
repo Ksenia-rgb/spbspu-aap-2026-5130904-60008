@@ -143,10 +143,10 @@ int main()
 
     std::cout << "Enter scaling point (x y) and positive factor: ";
     if (!(std::cin >> reference_point.x >> reference_point.y >> factor)
-        || !std::isfinite(reference_point.x)
-        || !std::isfinite(reference_point.y)
-        || !std::isfinite(factor)
-        || factor <= zero)
+      || !std::isfinite(reference_point.x)
+      || !std::isfinite(reference_point.y)
+      || !std::isfinite(factor)
+      || factor <= zero)
     {
       std::cerr << "Error: invalid scaling parameters\n";
       return error_code;
