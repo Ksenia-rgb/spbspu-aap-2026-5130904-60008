@@ -105,11 +105,8 @@ void kovalev::scaleAroundPoint(Shape& shape, point_t pivot, double k)
     throw std::invalid_argument(INVALID_INPUT);
   }
   const point_t before = shape.getFrameRect().pos;
-  const point_t target =
-  {
-    pivot.x + k * (before.x - pivot.x),
-    pivot.y + k * (before.y - pivot.y)
-  };
+  const point_t target =  {pivot.x + k * (before.x - pivot.x),
+                           pivot.y + k * (before.y - pivot.y)};
   shape.scale(k);
   const point_t after = shape.getFrameRect().pos;
   shape.move(target.x - after.x, target.y - after.y);

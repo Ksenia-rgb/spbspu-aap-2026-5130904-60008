@@ -180,10 +180,8 @@ void kovalev::CompositeShape::scale(double k)
   for (std::size_t i = 0; i < size_; ++i)
   {
     const point_t before = shapes_[i]->getFrameRect().pos;
-    const point_t target = {
-      center.x + k * (before.x - center.x),
-      center.y + k * (before.y - center.y)
-    };
+    const point_t target = {center.x + k * (before.x - center.x),
+                            center.y + k * (before.y - center.y)};
     shapes_[i]->scale(k);
     const point_t after = shapes_[i]->getFrameRect().pos;
     shapes_[i]->move(target.x - after.x, target.y - after.y);
