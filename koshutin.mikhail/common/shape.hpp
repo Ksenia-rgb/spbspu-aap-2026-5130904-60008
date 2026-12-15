@@ -16,6 +16,7 @@ namespace koshutin
     virtual void move(double dx, double dy) = 0;
     virtual Shape *clone() const = 0;
   };
+  void printFrame(const Shape &shape);
 }
 
 #endif

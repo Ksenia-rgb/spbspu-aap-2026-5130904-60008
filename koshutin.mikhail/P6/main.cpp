@@ -26,7 +26,6 @@ namespace koshutin
   const point_t bubble_pos = {1.0, 1.0};
 
   void scaleComposite(CompositeShape &, point_t, double);
-  void printFrame(const Shape &);
   void printCompositeInfo(const CompositeShape &);
 }
 
@@ -93,16 +92,6 @@ namespace koshutin
 
     composite.scale(k);
     composite.move(dx * k, dy * k);
-  }
-
-  void printFrame(const Shape &shape)
-  {
-    const rectangle_t frame = shape.getFrameRect();
-
-    std::cout << "width = " << frame.width;
-    std::cout << ", height = " << frame.height;
-    std::cout << ", pos_x = " << frame.pos.x;
-    std::cout << ", pos_y = " << frame.pos.y << "\n";
   }
 
   void printCompositeInfo(const CompositeShape &composite)
