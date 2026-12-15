@@ -1,23 +1,24 @@
-#ifndef RECTANGLE_HPP
-#define RECTANGLE_HPP
+#ifndef XQUARE_HPP
+#define XQUARE_HPP
 
 #include "base-types.hpp"
 #include "shape.hpp"
 
 namespace melnikov
 {
-  class Rectangle: public Shape
+  class Xquare: public Shape
   {
   public:
-    Rectangle(double, double, point_t);
+    Xquare(double, point_t);
     double getArea() const override;
     rectangle_t getFrameRect() const override;
     void move(double, double) override;
     void move(point_t) override;
     void scale(double) override;
+    Shape *clone() const override;
 
   private:
-    rectangle_t data_;
+    xquare_t data_;
   };
 }
 
