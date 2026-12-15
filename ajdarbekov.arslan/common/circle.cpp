@@ -65,4 +65,9 @@ namespace ajdarbekov
 
     data_.radius *= k;
   }
+
+  Shape* Circle::clone() const
+  {
+    return new Circle(*this);
+  }
 }
