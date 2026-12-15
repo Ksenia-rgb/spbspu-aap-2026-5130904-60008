@@ -5,10 +5,10 @@
 #include <stdexcept>
 #include <string>
 
-#include "constants.hpp"
-#include "rectangle.hpp"
-#include "shape.hpp"
-#include "xquare.hpp"
+#include "../common/constants.hpp"
+#include "../common/rectangle.hpp"
+#include "../common/shape.hpp"
+#include "../common/xquare.hpp"
 
 namespace grekova
 {

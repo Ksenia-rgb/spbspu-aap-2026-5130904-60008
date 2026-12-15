@@ -10,7 +10,7 @@ namespace grekova
   const std::string ERROR_INVALID_COORDS = "invalid coordinates";
   const std::string ERROR_SCALE_FACTOR = "Invalid scale factor";
 
-  Rectangle::Rectangle(const point_t &center, double width, double height):
+  Rectangle::Rectangle(const point_t & center, double width, double height):
     center_(center),
     width_(width),
     height_(height)
@@ -66,5 +66,10 @@ namespace grekova
     }
     width_ *= factor;
     height_ *= factor;
+  }
+
+  Shape * Rectangle::clone() const
+  {
+    return new Rectangle(*this);
   }
 }

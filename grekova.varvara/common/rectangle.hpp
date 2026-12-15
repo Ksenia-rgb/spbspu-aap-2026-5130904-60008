@@ -1,23 +1,27 @@
-#ifndef XQUARE_HPP
-#define XQUARE_HPP
+#ifndef RECTANGLE_HPP
+#define RECTANGLE_HPP
 
 #include "shape.hpp"
 
 namespace grekova
 {
-  class Xquare: public Shape
+  class Rectangle: public Shape
   {
   public:
-    Xquare(const point_t& center, double side);
+    Rectangle(const point_t& center, double width, double height);
+
     double getArea() const override;
     rectangle_t getFrameRect() const override;
-    void move(point_t point) override;
     void move(double dx, double dy) override;
+    void move(point_t position) override;
     void scale(double factor) override;
+
+    Shape* clone() const override;
 
   private:
     point_t center_;
-    double side_;
+    double width_;
+    double height_;
   };
 }
 
