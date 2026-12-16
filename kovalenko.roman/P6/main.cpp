@@ -52,6 +52,17 @@ namespace kovalenko {
     std::cout << " frame=(" << total.width << ", " << total.height;
     std::cout << ", " << total.pos.x << ", " << total.pos.y << ")\n\n";
   }
+
+  void scaleComposite(CompositeShape& composite, const point_t& pivot, double k)
+  {
+    for (std::size_t i = 0; i < composite.size(); ++i) {
+      Shape& shape = composite.at(i);
+      rectangle_t const rect = shape.getFrameRect();
+      point_t const new_center{pivot.x + k * (rect.pos.x - pivot.x), pivot.y + k * (rect.pos.y - pivot.y)};
+      shape.scale(k);
+      shape.move(new_center);
+    }
+  }
 }
 
 int main()
@@ -108,7 +119,7 @@ int main()
     std::cout << "after dropLast: size=" << moved.size() << "\n\n";
 
     std::cout << "--- Polymorphic scale via Shape& ---\n";
-    Shape& shape_ref = composite;
+    const Shape& shape_ref = composite;
     point_t pivot;
     double k = NAN;
     std::cout << "Enter pivot point (x y) and scale factor (k): ";
@@ -128,9 +139,9 @@ int main()
       return 1;
     }
 
-    printInfo(shape_ref, "Before scale");
-    shape_ref.scale(k);
-    printInfo(shape_ref, "After scale");
+    printComposite(composite, "Before scale");
+    scaleComposite(composite, pivot, k);
+    printComposite(composite, "After scale");
 
     std::cout << "\n--- clear demo ---\n";
     composite.clear();
