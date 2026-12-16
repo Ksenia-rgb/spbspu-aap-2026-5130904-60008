@@ -1,8 +1,8 @@
-#include <base-types.hpp>
-#include <shape.hpp>
-#include "rectangle.hpp"
-#include "square.hpp"
-#include "diamond.hpp"
+#include "../common/base-types.hpp"
+#include "../common/shape.hpp"
+#include "../common/rectangle.hpp"
+#include "../common/square.hpp"
+#include "../common/diamond.hpp"
 #include "composite-shape.hpp"
 
 #include <cstddef>

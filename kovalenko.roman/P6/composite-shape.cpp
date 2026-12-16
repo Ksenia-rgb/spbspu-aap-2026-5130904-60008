@@ -1,6 +1,6 @@
 #include "composite-shape.hpp"
+#include "../common/base-types.hpp"
 
-#include <base-types.hpp>
 #include <algorithm>
 #include <stdexcept>
 #include <utility>
