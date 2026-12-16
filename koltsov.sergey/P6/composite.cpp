@@ -5,7 +5,6 @@
 #include <limits>
 #include <memory>
 #include <stdexcept>
-#include <unordered_set>
 #include <utility>
 
 namespace koltsov
@@ -26,21 +25,64 @@ namespace koltsov
       return false;
     }
 
-    template< class Operation >
-    void transformFigures(Composite& composite, std::unordered_set< const Shape* >& visited, const Operation& transform)
+    struct FigureAddresses
+    {
+      std::unique_ptr< Shape*[] > addresses;
+      std::size_t size = 0;
+      std::size_t capacity = 0;
+
+      bool add(Shape* address)
+      {
+        for (std::size_t index = 0; index < size; ++index)
+        {
+          if (addresses[index] == address)
+          {
+            return false;
+          }
+        }
+        if (size == capacity)
+        {
+          const std::size_t MAX_CAPACITY = std::numeric_limits< std::size_t >::max() / sizeof(Shape*);
+          if (capacity == MAX_CAPACITY)
+          {
+            throw std::length_error("Composite is too large");
+          }
+          const std::size_t NEW_CAPACITY = capacity == 0 ? 1 : capacity + std::min(capacity, MAX_CAPACITY - capacity);
+          std::unique_ptr< Shape*[] > expanded(new Shape*[NEW_CAPACITY]);
+          std::copy_n(addresses.get(), size, expanded.get());
+          addresses = std::move(expanded);
+          capacity = NEW_CAPACITY;
+        }
+        addresses[size++] = address;
+        return true;
+      }
+    };
+
+    void collectFigureAddresses(Composite& composite, FigureAddresses& visited)
     {
       for (std::size_t index = 0; index < composite.size(); ++index)
       {
         Shape& figure = composite.get(index);
-        if (!visited.insert(&figure).second)
+        if (!visited.add(&figure))
         {
           continue;
         }
         if (auto* nested = dynamic_cast< PolyComposite* >(&figure))
         {
-          transformFigures(*nested, visited, transform);
+          collectFigureAddresses(*nested, visited);
         }
-        else
+      }
+    }
+
+    template< class Operation >
+    void transformFigures(Composite& composite, const Operation& transform)
+    {
+      FigureAddresses visited;
+      collectFigureAddresses(composite, visited);
+      for (std::size_t index = 0; index < visited.size; ++index)
+      {
+        Shape& figure = *visited.addresses[index];
+        if (dynamic_cast< const PolyComposite* >(&figure) == nullptr)
         {
           transform(figure);
         }
@@ -681,8 +723,7 @@ koltsov::rectangle_t koltsov::Composite::frameRect() const
 
 void koltsov::Composite::moveAll(double dx, double dy)
 {
-  std::unordered_set< const Shape* > visited;
-  transformFigures(*this, visited,
+  transformFigures(*this,
       [dx, dy](Shape& figure)
       {
         figure.move(dx, dy);
@@ -701,8 +742,7 @@ void koltsov::Composite::scaleAll(double k)
   }
 
   const point_t CENTER = frameRect().pos;
-  std::unordered_set< const Shape* > visited;
-  transformFigures(*this, visited,
+  transformFigures(*this,
       [CENTER, k](Shape& figure)
       {
         const point_t FIGURE_CENTER = figure.getFrameRect().pos;
