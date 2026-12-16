@@ -159,7 +159,7 @@ int main()
       }
     }
 
-    scaleAll(shapes, count, pivot, k);b
+    scaleAll(shapes, count, pivot, k);
     std::cout << "AFTER\n";
     printShapes(shapes, count);
   }
