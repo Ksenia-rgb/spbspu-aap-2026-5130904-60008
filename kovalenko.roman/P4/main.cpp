@@ -6,7 +6,7 @@
 #include <new>
 #include <stdexcept>
 
-1namespace kovalenko {
+namespace kovalenko {
   constexpr std::size_t kInitialCapacity = 16;
   char* interleave(char* dst, const char* s1, const char* s2) noexcept
   {
