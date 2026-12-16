@@ -22,6 +22,7 @@ namespace stremetskiy
   const point_t POINT3 = {-2.0, -2.0};
   const point_t POINT4 = {-2.5, -2.5};
 
+  void scaleCompShape(CompositeShape &, const point_t &, double);
   void printCompositeInfo(const CompositeShape &container);
   void run();
 }
@@ -42,6 +43,16 @@ int main()
 
 namespace stremetskiy
 {
+  void scaleCompShape(CompositeShape &cont, const point_t &scale_p, double k)
+  {
+    const rectangle_t old_f = cont.getFrameRect();
+    const double dx = scale_p.x + k * (old_f.pos.x - scale_p.x) - old_f.pos.x;
+    const double dy = scale_p.y + k * (old_f.pos.y - scale_p.y) - old_f.pos.y;
+
+    cont.move(dx, dy);
+    cont.scale(k);
+  }
+
   void run()
   {
     CompositeShape container;
@@ -57,7 +68,7 @@ namespace stremetskiy
     std::cout << "Before scaling:\n";
     printCompositeInfo(container);
 
-    std::cout << "Enter scale center coordinates (X and Y) and scale coefficient: ";
+    std::cout << "Enter scale center coordinates (X and Y) and scale coefficient:";
     point_t scale_point = {0.0, 0.0};
     double k = 0.0;
 
@@ -79,15 +90,10 @@ namespace stremetskiy
 
     if (k <= 0.0)
     {
-      throw std::invalid_argument("Scale coefficient must be strictly greater than zero .");
+      throw std::invalid_argument("Scale coefficient must be strictly greater than zero.");
     }
 
-    const rectangle_t oldFrame = container.getFrameRect();
-    const double dx = scale_point.x + k * (oldFrame.pos.x - scale_point.x) - oldFrame.pos.x;
-    const double dy = scale_point.y + k * (oldFrame.pos.y - scale_point.y) - oldFrame.pos.y;
-
-    container.move(dx, dy);
-    container.scale(k);
+    scaleCompShape(container, scale_point, k);
 
     std::cout << "After Scaling:\n";
     printCompositeInfo(container);
@@ -105,10 +111,10 @@ namespace stremetskiy
       std::cout << ", Center=(" << frame.pos.x << ", " << frame.pos.y << ")\n";
     }
 
-    const rectangle_t commonFrame = container.getFrameRect();
+    const rectangle_t common_frame = container.getFrameRect();
     std::cout << "Total Area: " << container.getArea() << "\n";
-    std::cout << "Common Frame - W=" << commonFrame.width;
-    std::cout << ", H=" << commonFrame.height;
-    std::cout << ", Center=(" << commonFrame.pos.x << ", " << commonFrame.pos.y << ")\n\n";
+    std::cout << "Common Frame - W=" << common_frame.width;
+    std::cout << ", H=" << common_frame.height;
+    std::cout << ", Center=(" << common_frame.pos.x << ", " << common_frame.pos.y << ")\n\n";
   }
 }
