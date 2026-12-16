@@ -118,8 +118,7 @@ int main()
     moved.dropLast();
     std::cout << "after dropLast: size=" << moved.size() << "\n\n";
 
-    std::cout << "--- Polymorphic scale via Shape& ---\n";
-    const Shape& shape_ref = composite;
+    std::cout << "--- Scale composite relative to user pivot ---\n";
     point_t pivot;
     double k = NAN;
     std::cout << "Enter pivot point (x y) and scale factor (k): ";
