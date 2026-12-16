@@ -13,7 +13,7 @@
 #include <cmath>
 #include <cctype>
 
-using namespace kovalenko;
+1using namespace kovalenko;
 
 namespace kovalenko {
   constexpr double half = 0.5;
@@ -37,49 +37,71 @@ void printInfo(Shape** shapes, std::size_t count, const char* title)
     double const area = shapes[i]->getArea();
     total_area += area;
 
-    rectangle_t const rect = shapes[i]->getFrameRect();
+    for (std::size_t i = 0; i < count; ++i)
+    {
+      double const area = shapes[i]->getArea();
+      total_area += area;
 
-    std::cout << i + 1 << ": area=" << area << " frame=(" << rect.width << ", " << rect.height << ", " << rect.pos.x
-              << ", " << rect.pos.y << ")\n";
+      rectangle_t const rect = shapes[i]->getFrameRect();
 
-    double const left = rect.pos.x - rect.width * half;
-    double const right = rect.pos.x + rect.width * half;
-    double const bottom = rect.pos.y - rect.height * half;
-    double const top = rect.pos.y + rect.height * half;
+      std::cout << i + 1 << ": area=" << area;
+      std::cout << " frame=(" << rect.width << ", " << rect.height;
+      std::cout << ", " << rect.pos.x << ", " << rect.pos.y << ")\n";
 
-    if (left < min_x) {
-      min_x = left;
+      double const left = rect.pos.x - rect.width * half;
+      double const right = rect.pos.x + rect.width * half;
+      double const bottom = rect.pos.y - rect.height * half;
+      double const top = rect.pos.y + rect.height * half;
+
+      if (left < min_x)
+      {
+        min_x = left;
+      }
+      if (right > max_x)
+      {
+        max_x = right;
+      }
+      if (bottom < min_y)
+      {
+1        min_y = bottom;
+      }
+      if (top > max_y)
+      {
+        max_y = top;
+      }
     }
-    if (right > max_x) {
-      max_x = right;
-    }
-    if (bottom < min_y) {
-      min_y = bottom;
-    }
-    if (top > max_y) {
-      max_y = top;
-    }
+    const double mid_x = min_x * half + max_x * half;
+    const double mid_y = min_y * half + max_y * half;
+    std::cout << "TOTAL area=" << total_area;
+    std::cout << " frame=(" << (max_x - min_x) << ", " << (max_y - min_y);
+    std::cout << ", " << mid_x << ", " << mid_y << ")\n\n";
   }
 
-  std::cout << "TOTAL area=" << total_area << " frame=(" << (max_x - min_x) << ", " << (max_y - min_y) << ", "
-            << ((min_x + max_x) * half) << ", " << ((min_y + max_y) * half) << ")\n\n";
-}
-
-void scaleFigures(Shape** shapes, std::size_t count, const point_t& pivot, double k)
-{
-  for (std::size_t i = 0; i < count; ++i) {
-    point_t const center = shapes[i]->getFrameRect().pos;
-    point_t pos2;
-    pos2.x = pivot.x + k * (center.x - pivot.x);
-    pos2.y = pivot.y + k * (center.y - pivot.y);
-    shapes[i]->scale(k);
-    shapes[i]->move(pos2);
+  void scaleFigures(Shape** shapes, std::size_t count, const point_t& pivot, double k)
+  {
+    for (std::size_t i = 0; i < count; ++i)
+    {
+      point_t const center = shapes[i]->getFrameRect().pos;
+      long double const px = static_cast< long double >(pivot.x);
+      long double const py = static_cast< long double >(pivot.y);
+      long double const cx = static_cast< long double >(center.x);
+      long double const cy = static_cast< long double >(center.y);
+      long double const kk = static_cast< long double >(k);
+      point_t pos2;
+      pos2.x = static_cast< double >(px + kk * (cx - px));
+      pos2.y = static_cast< double >(py + kk * (cy - py));
+      shapes[i]->scale(k);
+      shapes[i]->move(pos2);
+    }
   }
 }
 
 int main()
 {
-  try {
+  using namespace kovalenko;
+
+  try
+  {
     constexpr double rectWidth = 4.0;
     constexpr double rectHeight = 2.0;
     constexpr point_t rectCenter{2.0, 1.0};
@@ -98,8 +120,8 @@ int main()
     Shape* shapes[] = {&rect, &sq, &dia};
     const std::size_t count = sizeof(shapes) / sizeof(shapes[0]);
 
-    std::cout << std::fixed << std::setprecision(2);
-    printInfo(shapes, count, "BEFORE");
+    std::cout << std::defaultfloat << std::setprecision(10);
+    kovalenko::printInfo(shapes, count, "BEFORE");
 
     point_t pivot;
     double k = NAN;
@@ -123,9 +145,11 @@ int main()
       return 1;
     }
 
-    scaleFigures(shapes, count, pivot, k);
-    printInfo(shapes, count, "AFTER");
-  } catch (const std::exception& e) {
+    kovalenko::scaleFigures(shapes, count, pivot, k);
+    kovalenko::printInfo(shapes, count, "AFTER");
+  }
+  catch (const std::exception& e)
+  {
     std::cerr << "ERROR: " << e.what() << '\n';
     return 1;
   }

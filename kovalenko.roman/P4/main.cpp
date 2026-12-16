@@ -6,7 +6,7 @@
 #include <new>
 #include <stdexcept>
 
-namespace lab4 {
+1namespace kovalenko {
   constexpr std::size_t kInitialCapacity = 16;
   char* interleave(char* dst, const char* s1, const char* s2) noexcept
   {
@@ -37,7 +37,12 @@ namespace lab4 {
     char* data = new char[capacity];
 
     char ch = '\0';
-    while (in.get(ch) && ch != '\n') {
+    bool got_any = false;
+    while (in.get(ch)) {
+      got_any = true;
+      if (ch == '\n') {
+        break;
+      }
       if (size == capacity - 1) {
         if (capacity > maxSize / 2) {
           delete[] data;
@@ -45,7 +50,13 @@ namespace lab4 {
         }
 
         const std::size_t newCapacity = capacity * 2;
-        char* const expanded = new char[newCapacity];
+        char* expanded = nullptr;
+        try {
+          expanded = new char[newCapacity];
+        } catch (...) {
+          delete[] data;
+          throw;
+        }
 
         for (std::size_t k = 0; k < size; ++k) {
           expanded[k] = data[k];
@@ -63,13 +74,11 @@ namespace lab4 {
       delete[] data;
       throw std::runtime_error("input stream failure");
     }
-
-    data[size] = '\0';
-
-    if (size == 0) {
+    if (!got_any) {
       delete[] data;
-      throw std::runtime_error("empty input line");
+      throw std::runtime_error("no input data");
     }
+    data[size] = '\0';
     return data;
   }
 
@@ -119,7 +128,7 @@ namespace lab4 {
 int main()
 {
   try {
-    lab4::run();
+11    kovalenko::run();
   } catch (const std::bad_alloc&) {
     std::cerr << "Not enough memory\n";
     return 1;
