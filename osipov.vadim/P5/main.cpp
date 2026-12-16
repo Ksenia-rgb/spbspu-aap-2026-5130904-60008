@@ -50,7 +50,7 @@ void printOverallInfo(shapes::Shape * shapes[], int count)
     {
       maxY = top;
     }
-
+  }
   std::cout << "Overall total area: " << totalArea << "\n";
   std::cout << "Overall frame: width=" << (maxX - minX)
             << ", height=" << (maxY - minY)
