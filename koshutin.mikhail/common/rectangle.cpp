@@ -76,7 +76,7 @@ namespace koshutin
   }
 }
 
-void koshutin::printFrame(cinst Shape& shape)
+void koshutin::printFrame(const Shape& shape)
 {
   const rectangle_t frame = shape.getFrameRect();
 
