@@ -13,7 +13,7 @@
 #include <cmath>
 #include <cctype>
 
-1using namespace kovalenko;
+using namespace kovalenko;
 
 namespace kovalenko {
   constexpr double half = 0.5;
