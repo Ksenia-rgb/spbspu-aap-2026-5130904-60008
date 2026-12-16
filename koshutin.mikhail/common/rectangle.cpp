@@ -79,7 +79,7 @@ namespace koshutin
 void koshutin::printFrame(cinst Shape& shape)
 {
   const rectangle_t frame = shape.getFrameRect();
-  
+
   std::cout << "width = " << frame.width;
   std::cout << ", height = " << frame.height;
   std::cout << ", pos_x = " << frame.pos.x;
