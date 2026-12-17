@@ -95,7 +95,7 @@ kovalev::CompositeShape& kovalev::CompositeShape::operator=(CompositeShape&& oth
 
 double kovalev::CompositeShape::getArea() const
 {
-  const double area = 0.0;
+  double area = 0.0;
   for (std::size_t i = 0; i < size_; ++i)
   {
     if (shapes_[i] != nullptr)
@@ -246,7 +246,7 @@ const kovalev::Shape* kovalev::CompositeShape::first() const
 {
   return at(0);
 }
-kovalev::Shape* kovalev::CompositeShape::last() const
+kovalev::Shape* kovalev::CompositeShape::last()
 {
   if (empty())
   {
@@ -262,7 +262,7 @@ const kovalev::Shape* kovalev::CompositeShape::last() const
   }
   return at(size_ - 1);
 }
-kovalev::Shape* kovalev::CompositeShape::at(std::size_t index) const
+kovalev::Shape* kovalev::CompositeShape::at(std::size_t index)
 {
   if (index >= size_)
   {
@@ -278,7 +278,7 @@ const kovalev::Shape* kovalev::CompositeShape::at(std::size_t index) const
   }
   return shapes_[index];
 }
-kovalev::Shape* kovalev::CompositeShape::get(std::size_t index) const
+kovalev::Shape* kovalev::CompositeShape::get(std::size_t index)
 {
   if (index >= size_)
   {

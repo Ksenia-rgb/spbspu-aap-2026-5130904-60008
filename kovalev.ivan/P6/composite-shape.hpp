@@ -30,7 +30,7 @@ namespace kovalev
 
     Shape* first();
     const Shape* first() const;
-    Shape* last(); const
+    Shape* last();
     const Shape* last() const;
 
     Shape* at(std::size_t index);
