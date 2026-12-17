@@ -8,11 +8,11 @@ namespace alimuradov
   constexpr double two = 2.0;
 
   Composite::Composite()
-      : items_(nullptr), size_(0), capacity_(0)
+    : items_(nullptr), size_(0), capacity_(0)
   {}
 
   Composite::Composite(const Composite & other)
-      : items_(nullptr), size_(0), capacity_(other.size_)
+    : items_(nullptr), size_(0), capacity_(other.size_)
   {
     if (capacity_ > 0)
     {
@@ -35,7 +35,7 @@ namespace alimuradov
   }
 
   Composite::Composite(Composite && other) noexcept
-      : items_(other.items_), size_(other.size_), capacity_(other.capacity_)
+    : items_(other.items_), size_(other.size_), capacity_(other.capacity_)
   {
     other.items_ = nullptr;
     other.size_ = 0;
@@ -89,7 +89,7 @@ namespace alimuradov
     {
       return;
     }
-    Shape ** new_items = new Shape *[new_cap];
+    Shape ** const new_items = new Shape *[new_cap];
     for (std::size_t i = 0; i < size_; ++i)
     {
       new_items[i] = items_[i];
@@ -112,7 +112,7 @@ namespace alimuradov
       capacity_ = 0;
       return;
     }
-    Shape ** new_items = new Shape *[size_];
+    Shape ** const new_items = new Shape *[size_];
     for (std::size_t i = 0; i < size_; ++i)
     {
       new_items[i] = items_[i];
