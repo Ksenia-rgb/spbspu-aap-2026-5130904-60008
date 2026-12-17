@@ -8,15 +8,19 @@ namespace alimuradov
   constexpr double two = 2.0;
 
   Bubble::Bubble(const point_t & center, double radius, const point_t & inner)
-      : data_{radius, center, inner}
+    : data_{radius, center, inner}
   {
     if (radius <= 0.0)
+    {
       throw std::invalid_argument("Bubble: radius must be positive");
+    }
 
     const double dx = data_.pos.x - data_.center.x;
     const double dy = data_.pos.y - data_.center.y;
     if (std::sqrt(dx * dx + dy * dy) >= data_.radius)
+    {
       throw std::invalid_argument("Bubble: inner point must be strictly inside the circle");
+    }
   }
 
   double Bubble::getArea() const
@@ -45,8 +49,9 @@ namespace alimuradov
   void Bubble::scale(double k)
   {
     if (k <= 0.0)
+    {
       throw std::invalid_argument("Bubble::scale: coefficient must be positive");
-
+    }
     data_.center.x = data_.pos.x + (data_.center.x - data_.pos.x) * k;
     data_.center.y = data_.pos.y + (data_.center.y - data_.pos.y) * k;
     data_.radius *= k;
