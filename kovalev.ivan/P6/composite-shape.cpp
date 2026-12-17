@@ -95,7 +95,7 @@ kovalev::CompositeShape& kovalev::CompositeShape::operator=(CompositeShape&& oth
 
 double kovalev::CompositeShape::getArea() const
 {
-  double area = 0.0;
+  const double area = 0.0;
   for (std::size_t i = 0; i < size_; ++i)
   {
     if (shapes_[i] != nullptr)
@@ -181,8 +181,8 @@ void kovalev::CompositeShape::scale(double k)
   {
     const point_t before = shapes_[i]->getFrameRect().pos;
     const point_t target = {
-        center.x + k * (before.x - center.x),
-        center.y + k * (before.y - center.y)};
+      center.x + k * (before.x - center.x),
+      center.y + k * (before.y - center.y)};
     shapes_[i]->scale(k);
     const point_t after = shapes_[i]->getFrameRect().pos;
     shapes_[i]->move(target.x - after.x, target.y - after.y);
@@ -246,7 +246,7 @@ const kovalev::Shape* kovalev::CompositeShape::first() const
 {
   return at(0);
 }
-kovalev::Shape* kovalev::CompositeShape::last()
+kovalev::Shape* kovalev::CompositeShape::last() const
 {
   if (empty())
   {
@@ -262,7 +262,7 @@ const kovalev::Shape* kovalev::CompositeShape::last() const
   }
   return at(size_ - 1);
 }
-kovalev::Shape* kovalev::CompositeShape::at(std::size_t index)
+kovalev::Shape* kovalev::CompositeShape::at(std::size_t index) const
 {
   if (index >= size_)
   {
@@ -278,7 +278,7 @@ const kovalev::Shape* kovalev::CompositeShape::at(std::size_t index) const
   }
   return shapes_[index];
 }
-kovalev::Shape* kovalev::CompositeShape::get(std::size_t index)
+kovalev::Shape* kovalev::CompositeShape::get(std::size_t index) const
 {
   if (index >= size_)
   {

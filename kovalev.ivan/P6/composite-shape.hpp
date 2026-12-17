@@ -1,8 +1,8 @@
-#ifndef KOVALEV_P6_COMPOSITE_SHAPE_HPP
-#define KOVALEV_P6_COMPOSITE_SHAPE_HPP
+#ifndef COMPOSITE_SHAPE_HPP
+#define COMPOSITE_SHAPE_HPP
 
 #include <cstddef>
-#include "shape.hpp"
+#include "../common/shape.hpp"
 
 namespace kovalev
 {
@@ -30,7 +30,7 @@ namespace kovalev
 
     Shape* first();
     const Shape* first() const;
-    Shape* last();
+    Shape* last(); const
     const Shape* last() const;
 
     Shape* at(std::size_t index);
