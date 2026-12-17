@@ -7,8 +7,8 @@
 #include <cstddef>
 #include <ostream>
 
-#include "../common/base-types.hpp"
-#include "../common/shape.hpp"
+#include "base-types.hpp"
+#include "shape.hpp"
 
 namespace hedeya
 {
