@@ -8,7 +8,7 @@
 #include <cstddef>
 #include <stdexcept>
 
-#include "../common/base-types.hpp"
+#include "base-types.hpp"
 
 namespace hedeya
 {

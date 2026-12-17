@@ -14,7 +14,7 @@
 #include "shape-output.hpp"
 #include "shape-transform.hpp"
 #include "../common/shape.hpp"
-#include "triangle.hpp"
+#include "../common/triangle.hpp"
 
 namespace hedeya
 {
