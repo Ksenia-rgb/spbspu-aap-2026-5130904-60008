@@ -3,8 +3,10 @@
 
 #include "shape.hpp"
 
-namespace bulgakov {
-  class Diamond final: public Shape {
+namespace bulgakov
+{
+  class Diamond final: public Shape
+  {
   public:
     Diamond(double horizontal_diagonal, double vertical_diagonal, point_t center);
 
@@ -19,5 +21,6 @@ namespace bulgakov {
     double vertical_diagonal_;
     point_t center_;
   };
+}
 
 #endif

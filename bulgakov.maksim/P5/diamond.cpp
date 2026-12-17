@@ -3,31 +3,45 @@
 #include <cmath>
 #include <stdexcept>
 
-namespace bulgakov {
-  namespace {
+namespace bulgakov
+{
+  namespace
+  {
     constexpr double kTwo = 2.0;
 
     void requirePositive(double value, const char *message)
     {
-      if (!std::isfinite(value) || value <= 0.0) {
+      if (!std::isfinite(value) || value <= 0.0)
+      {
         throw std::invalid_argument(message);
       }
     }
 
     void requireFinitePoint(point_t point)
     {
-      if (!std::isfinite(point.x) || !std::isfinite(point.y)) {
+      if (!std::isfinite(point.x) || !std::isfinite(point.y))
+      {
         throw std::invalid_argument("Coordinates must be finite");
       }
     }
 
-    Diamond::Diamond(double horizontal_diagonal, double vertical_diagonal, point_t center):
-      horizontal_diagonal_(horizontal_diagonal),
-      vertical_diagonal_(vertical_diagonal),
-      center_(center)
+    Diamond::Diamond(
+      double horizontal_diagonal,
+      double vertical_diagonal,
+      point_t center
+    ):
+    horizontal_diagonal_(horizontal_diagonal),
+    vertical_diagonal_(vertical_diagonal),
+    center_(center)
     {
-      requirePositive(horizontal_diagonal_, "Horizontal diagonal must be positive and finite");
-      requirePositive(vertical_diagonal_, "Vertical diagonal must be positive and finite");
+      requirePositive(
+        horizontal_diagonal_,
+        "Horizontal diagonal must be positive and finite"
+      );
+      requirePositive(
+        vertical_diagonal_,
+        "Vertical diagonal must be positive and finite"
+      );
       requireFinitePoint(center_);
     }
 
@@ -59,3 +73,5 @@ namespace bulgakov {
       horizontal_diagonal_ *= k;
       vertical_diagonal_ *= k;
     }
+  }
+}

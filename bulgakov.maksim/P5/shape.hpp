@@ -3,8 +3,10 @@
 
 #include "base-types.hpp"
 
-namespace bulgakov {
-  class Shape {
+namespace bulgakov
+{
+  class Shape
+  {
   public:
     virtual ~Shape() = default;
 
@@ -14,5 +16,6 @@ namespace bulgakov {
     virtual void move(double dx, double dy) = 0;
     virtual void scale(double k) = 0;
   };
+}
 
 #endif

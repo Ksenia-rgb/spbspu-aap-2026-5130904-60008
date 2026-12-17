@@ -3,8 +3,10 @@
 
 #include "shape.hpp"
 
-namespace bulgakov {
-  class Quare final: public Shape {
+namespace bulgakov
+{
+  class Quare final: public Shape
+  {
   public:
     Quare(double side, point_t center);
 
@@ -18,5 +20,6 @@ namespace bulgakov {
     double side_;
     point_t center_;
   };
+}
 
 #endif

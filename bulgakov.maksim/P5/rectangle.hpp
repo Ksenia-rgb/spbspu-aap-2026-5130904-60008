@@ -3,8 +3,10 @@
 
 #include "shape.hpp"
 
-namespace bulgakov {
-  class Rectangle: public Shape {
+namespace bulgakov
+{
+  class Rectangle: public Shape
+  {
   public:
     Rectangle(double width, double height, point_t center);
 
@@ -19,5 +21,6 @@ namespace bulgakov {
     double height_;
     point_t center_;
   };
+}
 
 #endif

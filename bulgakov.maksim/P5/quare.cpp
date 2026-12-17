@@ -3,25 +3,29 @@
 #include <cmath>
 #include <stdexcept>
 
-namespace bulgakov {
-  namespace {
+namespace bulgakov
+{
+  namespace
+  {
     void requirePositive(double value, const char *message)
     {
-      if (!std::isfinite(value) || value <= 0.0) {
+      if (!std::isfinite(value) || value <= 0.0)
+      {
         throw std::invalid_argument(message);
       }
     }
 
     void requireFinitePoint(point_t point)
     {
-      if (!std::isfinite(point.x) || !std::isfinite(point.y)) {
+      if (!std::isfinite(point.x) || !std::isfinite(point.y))
+      {
         throw std::invalid_argument("Coordinates must be finite");
       }
     }
 
     Quare::Quare(double side, point_t center):
-      side_(side),
-      center_(center)
+    side_(side),
+    center_(center)
     {
       requirePositive(side_, "Side must be positive and finite");
       requireFinitePoint(center_);
@@ -54,3 +58,5 @@ namespace bulgakov {
       requirePositive(k, "Scale must be positive and finite");
       side_ *= k;
     }
+  }
+}
