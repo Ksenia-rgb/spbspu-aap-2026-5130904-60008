@@ -9,7 +9,7 @@
 #include <iostream>
 
 #include "../common/base-types.hpp"
-#include "circle.hpp"
+#include "../common/circle.hpp"
 #include "rectangle.hpp"
 #include "shape-output.hpp"
 #include "shape-transform.hpp"

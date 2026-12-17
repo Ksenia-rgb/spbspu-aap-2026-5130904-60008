@@ -1,8 +1,8 @@
 #ifndef CIRCLE_HPP
 #define CIRCLE_HPP
 
-#include "../common/base-types.hpp"
-#include "../common/shape.hpp"
+#include "base-types.hpp"
+#include "shape.hpp"
 
 namespace hedeya
 {
