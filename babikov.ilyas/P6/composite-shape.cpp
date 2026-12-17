@@ -404,6 +404,24 @@ namespace babikov
       throw std::out_of_range(OUT_OF_RANGE_ERR);
     }
 
+    CompositeShape filtered;
+    std::size_t other_duplicates = 0;
+
+    for (std::size_t i = 0; i < other.size_; ++i)
+    {
+      const bool in_self = containsAddress(other.data_[i], size_);
+      const bool in_other = other.containsAddress(other.data_[i], i);
+
+      if (in_self || in_other)
+      {
+        ++other_duplicates;
+      }
+      else
+      {
+        filtered.append(*other.data_[i]);
+      }
+    }
+
     std::size_t adjusted_index = index;
     for (std::size_t i = 0; i < index; ++i)
     {
@@ -414,7 +432,7 @@ namespace babikov
     }
 
     CompositeShape unique_self;
-    unique_self.reserve(size_);
+    unique_self.reserve(size_ + filtered.size_);
     std::size_t self_duplicates = 0;
 
     for (std::size_t i = 0; i < size_; ++i)
@@ -430,37 +448,7 @@ namespace babikov
       }
     }
 
-    CompositeShape filtered;
-    std::size_t other_duplicates = 0;
-
-    for (std::size_t i = 0; i < other.size_; ++i)
-    {
-      const bool in_self = unique_self.containsAddress(other.data_[i], unique_self.size_);
-      const bool in_other = other.containsAddress(other.data_[i], i);
-
-      if (in_self || in_other)
-      {
-        ++other_duplicates;
-      }
-      else
-      {
-        filtered.append(*other.data_[i]);
-      }
-    }
-
-    try
-    {
-      unique_self.add(std::move(filtered), adjusted_index);
-    }
-    catch (...)
-    {
-      for (std::size_t i = 0; i < unique_self.size_; ++i)
-      {
-        unique_self.data_[i] = nullptr;
-      }
-      unique_self.size_ = 0;
-      throw;
-    }
+    unique_self.add(std::move(filtered), adjusted_index);
 
     for (std::size_t i = 0; i < size_; ++i)
     {
@@ -636,8 +624,47 @@ namespace babikov
 
   CompositeShape CompositeShape::mergeAt(CompositeShape&& other, std::size_t index) const
   {
-    CompositeShape result(*this);
-    result.mergeAt(std::move(other), index);
+    if (this == &other)
+    {
+      throw std::invalid_argument(SELF_INSERT_ERR);
+    }
+
+    if (index > size_)
+    {
+      throw std::out_of_range(OUT_OF_RANGE_ERR);
+    }
+
+    std::size_t adjusted_index = index;
+    for (std::size_t i = 0; i < index; ++i)
+    {
+      if (containsAddress(data_[i], i))
+      {
+        --adjusted_index;
+      }
+    }
+
+    CompositeShape result = deduplicateCopy();
+    result.reserve(result.size_ + other.size_);
+
+    CompositeShape moved_other;
+    moved_other.reserve(other.size_);
+
+    for (std::size_t i = 0; i < other.size_; ++i)
+    {
+      Shape* const current = other.data_[i];
+      const bool in_self = containsAddress(current, size_);
+      const bool in_other = other.containsAddress(current, i);
+
+      if (!in_self && !in_other)
+      {
+        moved_other.data_[moved_other.size_] = current;
+        ++moved_other.size_;
+        other.data_[i] = nullptr;
+      }
+    }
+
+    other.clear();
+    result.add(std::move(moved_other), adjusted_index);
 
     return result;
   }
