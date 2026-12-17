@@ -4,7 +4,6 @@
 #include <cstddef>
 #include <memory>
 #include <utility>
-#include <vector>
 
 #include "../common/shape.hpp"
 
@@ -17,9 +16,9 @@ namespace teplikov
     using MergeResult = std::pair< Composite, std::size_t >;
     Composite() = default;
     Composite(const Composite&);
-    Composite(Composite&&) noexcept = default;
+    Composite(Composite&&) noexcept;
     Composite& operator=(const Composite&);
-    Composite& operator=(Composite&&) noexcept = default;
+    Composite& operator=(Composite&&) noexcept;
 
     void add(std::size_t, const Shape&);
     void append(const Shape&);
@@ -98,7 +97,14 @@ namespace teplikov
     std::size_t capacity() const noexcept;
 
   private:
-    std::vector< pointer > shapes_;
+    std::unique_ptr< pointer[] > shapes_;
+    std::size_t size_ = 0;
+    std::size_t capacity_ = 0;
+
+    void swap(Composite&) noexcept;
+    void reallocate(std::size_t);
+    void insert(std::size_t, pointer*, std::size_t);
+    std::size_t findShape(const Shape&) const noexcept;
 
     pointer selectShape(const Shape&) const;
     MergeResult collectUnique(std::size_t, const Composite&) const;

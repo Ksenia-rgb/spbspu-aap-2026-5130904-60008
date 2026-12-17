@@ -1,26 +1,39 @@
 #include "composite.hpp"
 
 #include <algorithm>
+#include <limits>
 #include <stdexcept>
 #include <utility>
 
-teplikov::Composite::Composite(const Composite& other):
-  shapes_()
+teplikov::Composite::Composite(const Composite& other)
 {
-  shapes_.reserve(other.size());
+  reserve(other.size());
   for (std::size_t index = 0; index < other.size(); ++index)
   {
     const pointer& shape = other.shapes_[index];
-    const auto previous = std::find(other.shapes_.begin(), other.shapes_.begin() + index, shape);
-    if (previous == other.shapes_.begin() + index)
-    {
-      shapes_.push_back(pointer(shape->clone()));
-    }
-    else
-    {
-      shapes_.push_back(shapes_[previous - other.shapes_.begin()]);
-    }
+    const std::size_t previous = other.findShape(*shape);
+    shapes_[index] = previous == index ? pointer(shape->clone()) : shapes_[previous];
+    ++size_;
   }
+}
+
+teplikov::Composite::Composite(Composite&& other) noexcept
+{
+  swap(other);
+}
+
+void teplikov::Composite::swap(Composite& other) noexcept
+{
+  shapes_.swap(other.shapes_);
+  std::swap(size_, other.size_);
+  std::swap(capacity_, other.capacity_);
+}
+
+teplikov::Composite& teplikov::Composite::operator=(Composite&& other) noexcept
+{
+  Composite moved(std::move(other));
+  swap(moved);
+  return *this;
 }
 
 teplikov::Composite& teplikov::Composite::operator=(const Composite& other)
@@ -28,9 +41,36 @@ teplikov::Composite& teplikov::Composite::operator=(const Composite& other)
   if (this != &other)
   {
     Composite copy(other);
-    shapes_.swap(copy.shapes_);
+    swap(copy);
   }
   return *this;
+}
+
+void teplikov::Composite::insert(std::size_t index, pointer* items, std::size_t count)
+{
+  if (count == 0)
+  {
+    return;
+  }
+  const std::size_t limit = std::numeric_limits< std::size_t >::max() / sizeof(pointer);
+  if (count > limit - size_)
+  {
+    throw std::length_error("Too many shapes");
+  }
+  if (size_ + count > capacity_)
+  {
+    const std::size_t growth = capacity_ > limit / 2 ? limit : capacity_ * 2;
+    reserve(std::max(size_ + count, growth));
+  }
+  for (std::size_t pos = size_; pos > index; --pos)
+  {
+    shapes_[pos + count - 1] = std::move(shapes_[pos - 1]);
+  }
+  for (std::size_t pos = 0; pos < count; ++pos)
+  {
+    shapes_[index + pos] = std::move(items[pos]);
+  }
+  size_ += count;
 }
 
 void teplikov::Composite::add(std::size_t index, const Shape& shape)
@@ -54,7 +94,7 @@ void teplikov::Composite::add(std::size_t index, pointer shape)
   {
     throw std::out_of_range("Invalid insertion index or empty shape");
   }
-  shapes_.insert(shapes_.begin() + index, std::move(shape));
+  insert(index, &shape, 1);
 }
 
 void teplikov::Composite::append(pointer shape)
@@ -95,8 +135,8 @@ void teplikov::Composite::add(std::size_t index, Composite&& other)
     add(index, std::move(copy));
     return;
   }
-  shapes_.insert(shapes_.begin() + index, other.shapes_.begin(), other.shapes_.end());
-  other.clear();
+  insert(index, other.shapes_.get(), other.size());
+  other.size_ = 0;
 }
 
 void teplikov::Composite::append(Composite&& other)
@@ -177,16 +217,22 @@ teplikov::Composite teplikov::Composite::preappend(Composite&& other) const
   return add(0, std::move(other));
 }
 
-teplikov::Composite::pointer teplikov::Composite::selectShape(const Shape& shape) const
+std::size_t teplikov::Composite::findShape(const Shape& shape) const noexcept
 {
-  for (const pointer& item : shapes_)
+  for (std::size_t index = 0; index < size_; ++index)
   {
-    if (item.get() == &shape)
+    if (shapes_[index].get() == &shape)
     {
-      return item;
+      return index;
     }
   }
-  return pointer(shape.clone());
+  return size_;
+}
+
+teplikov::Composite::pointer teplikov::Composite::selectShape(const Shape& shape) const
+{
+  const std::size_t index = findShape(shape);
+  return index == size_ ? pointer(shape.clone()) : shapes_[index];
 }
 
 teplikov::Composite::MergeResult teplikov::Composite::collectUnique(std::size_t index, const Composite& other) const
@@ -201,9 +247,9 @@ teplikov::Composite::MergeResult teplikov::Composite::collectUnique(std::size_t 
   for (std::size_t position = 0; position < size(); ++position)
   {
     const pointer& item = shapes_[position];
-    if (std::find(result.shapes_.begin(), result.shapes_.end(), item) == result.shapes_.end())
+    if (result.findShape(*item) == result.size())
     {
-      result.shapes_.push_back(item);
+      result.append(item);
       if (position < index)
       {
         ++insertion;
@@ -211,11 +257,12 @@ teplikov::Composite::MergeResult teplikov::Composite::collectUnique(std::size_t 
     }
   }
 
-  for (const pointer& item : other.shapes_)
+  for (std::size_t position = 0; position < other.size(); ++position)
   {
-    if (std::find(result.shapes_.begin(), result.shapes_.end(), item) == result.shapes_.end())
+    const pointer& item = other.shapes_[position];
+    if (result.findShape(*item) == result.size())
     {
-      result.shapes_.insert(result.shapes_.begin() + insertion, item);
+      result.add(insertion, item);
       ++insertion;
     }
   }
@@ -227,7 +274,7 @@ teplikov::Composite::MergeResult teplikov::Composite::collectUnique(std::size_t 
 std::size_t teplikov::Composite::mergeAt(std::size_t index, const Composite& other)
 {
   MergeResult result = collectUnique(index, other);
-  shapes_.swap(result.first.shapes_);
+  swap(result.first);
   return result.second;
 }
 
@@ -250,9 +297,10 @@ teplikov::Composite::MergeResult teplikov::Composite::mergeAt(std::size_t index,
 teplikov::Composite::MergeResult teplikov::Composite::mergeAt(std::size_t index, Composite&& other) const
 {
   MergeResult result = collectUnique(index, other);
-  for (pointer& item : result.first.shapes_)
+  for (std::size_t pos = 0; pos < result.first.size(); ++pos)
   {
-    if (std::find(shapes_.begin(), shapes_.end(), item) != shapes_.end())
+    pointer& item = result.first.shapes_[pos];
+    if (findShape(*item) != size_)
     {
       item = pointer(item->clone());
     }
@@ -408,12 +456,20 @@ teplikov::Composite::MergeResult teplikov::Composite::mergeAt() const
 
 teplikov::Shape& teplikov::Composite::at(std::size_t index)
 {
-  return *shapes_.at(index);
+  if (index >= size_)
+  {
+    throw std::out_of_range("Invalid shape index");
+  }
+  return *shapes_[index];
 }
 
 const teplikov::Shape& teplikov::Composite::at(std::size_t index) const
 {
-  return *shapes_.at(index);
+  if (index >= size_)
+  {
+    throw std::out_of_range("Invalid shape index");
+  }
+  return *shapes_[index];
 }
 
 teplikov::Shape& teplikov::Composite::get(std::size_t index)
@@ -452,7 +508,11 @@ void teplikov::Composite::remove(std::size_t index)
   {
     throw std::out_of_range("Invalid removal index");
   }
-  shapes_.erase(shapes_.begin() + index);
+  for (std::size_t pos = index + 1; pos < size_; ++pos)
+  {
+    shapes_[pos - 1] = std::move(shapes_[pos]);
+  }
+  shapes_[--size_].reset();
 }
 
 void teplikov::Composite::dropFirst()
@@ -467,30 +527,54 @@ void teplikov::Composite::dropLast()
 
 void teplikov::Composite::clear() noexcept
 {
-  shapes_.clear();
+  while (size_ != 0)
+  {
+    shapes_[--size_].reset();
+  }
 }
 
 std::size_t teplikov::Composite::size() const noexcept
 {
-  return shapes_.size();
+  return size_;
 }
 
 bool teplikov::Composite::empty() const noexcept
 {
-  return shapes_.empty();
+  return size_ == 0;
 }
 
 void teplikov::Composite::reserve(std::size_t capacity)
 {
-  shapes_.reserve(capacity);
+  if (capacity > capacity_)
+  {
+    reallocate(capacity);
+  }
 }
 
 void teplikov::Composite::shrink()
 {
-  shapes_.shrink_to_fit();
+  if (size_ < capacity_)
+  {
+    reallocate(size_);
+  }
+}
+
+void teplikov::Composite::reallocate(std::size_t capacity)
+{
+  std::unique_ptr< pointer[] > storage;
+  if (capacity != 0)
+  {
+    storage = std::make_unique< pointer[] >(capacity);
+  }
+  for (std::size_t index = 0; index < size_; ++index)
+  {
+    storage[index] = std::move(shapes_[index]);
+  }
+  shapes_.swap(storage);
+  capacity_ = capacity;
 }
 
 std::size_t teplikov::Composite::capacity() const noexcept
 {
-  return shapes_.capacity();
+  return capacity_;
 }

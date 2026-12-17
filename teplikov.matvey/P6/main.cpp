@@ -1,3 +1,4 @@
+#include <cctype>
 #include <cmath>
 #include <exception>
 #include <iostream>
@@ -11,6 +12,7 @@
 
 namespace teplikov
 {
+  bool readNumber(std::istream&, double&);
   void printShapes(const Composite&);
   void scaleShapes(Composite&, const point_t&, double);
 }
@@ -41,8 +43,8 @@ int main()
     std::cout << "Enter pivot x, pivot y and a positive scale factor:\n";
     teplikov::point_t pivot{};
     double factor = 0.0;
-    if (!(std::cin >> pivot.x >> pivot.y >> factor) || !std::isfinite(pivot.x) || !std::isfinite(pivot.y)
-        || !std::isfinite(factor) || (factor <= 0.0))
+    if (!teplikov::readNumber(std::cin, pivot.x) || !teplikov::readNumber(std::cin, pivot.y)
+        || !teplikov::readNumber(std::cin, factor) || (factor <= 0.0))
     {
       std::cerr << "Invalid scaling parameters\n";
       return 1;
@@ -57,6 +59,16 @@ int main()
     return 2;
   }
   return 0;
+}
+
+bool teplikov::readNumber(std::istream& input, double& value)
+{
+  if (!(input >> value) || !std::isfinite(value))
+  {
+    return false;
+  }
+  const int next = input.peek();
+  return next == std::char_traits< char >::eof() || std::isspace(static_cast< unsigned char >(next));
 }
 
 void teplikov::printShapes(const Composite& shapes)
