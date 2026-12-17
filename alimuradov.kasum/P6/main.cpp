@@ -93,8 +93,8 @@ int main()
     return 1;
   }
   std::cout << "Enter scaling coefficient: ";
-  std::string kToken;
-  if (!(std::cin >> kToken))
+  std::string k_token;
+  if (!(std::cin >> k_token))
   {
     std::cerr << "Error: invalid input for coefficient\n";
     return 1;
@@ -102,14 +102,14 @@ int main()
   std::size_t parsed = 0;
   try
   {
-    k = std::stod(kToken, &parsed);
+    k = std::stod(k_token, &parsed);
   }
   catch (...)
   {
     std::cerr << "Error: invalid input for coefficient\n";
     return 1;
   }
-  if (parsed != kToken.size() || !std::isfinite(k) || k <= 0.0)
+  if (parsed != k_token.size() || !std::isfinite(k) || k <= 0.0)
   {
     std::cerr << "Error: scaling coefficient must be a positive finite number\n";
     return 1;
