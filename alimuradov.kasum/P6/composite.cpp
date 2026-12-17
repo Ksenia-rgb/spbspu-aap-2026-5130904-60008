@@ -171,7 +171,7 @@ namespace alimuradov
       throw std::out_of_range("Composite::add: index out of range");
     }
     growIfNeeded();
-    Shape *copy = shape.clone();
+    Shape *const copy = shape.clone();
     for (std::size_t i = size_; i > index; --i)
     {
       items_[i] = items_[i - 1];
