@@ -110,7 +110,7 @@ int main()
         Rectangle rect(rectWidth, rectHeight, rectCenter);
         Square sq(squareSide, squareCenter);
         Diamond dia(diamondHorizDiag, diamondVertDiag, diamondCenter);
-        
+
         Shape* shapes[] = { &rect, &sq, &dia };
         const std::size_t count = sizeof(shapes) / sizeof(shapes[0]);
 
