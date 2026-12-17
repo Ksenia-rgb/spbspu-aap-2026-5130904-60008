@@ -7,16 +7,16 @@ namespace alimuradov
 {
   constexpr double two = 2.0;
 
-  Composite::Composite() :
-    items_(nullptr),
-    size_(0),
-    capacity_(0)
+  Composite::Composite()
+      : items_(nullptr),
+        size_(0),
+        capacity_(0)
   {}
 
-  Composite::Composite(const Composite &other) :
-    items_(nullptr),
-    size_(0),
-    capacity_(other.size_)
+  Composite::Composite(const Composite &other)
+      : items_(nullptr),
+        size_(0),
+        capacity_(other.size_)
   {
     if (capacity_ > 0)
     {
@@ -38,10 +38,10 @@ namespace alimuradov
     }
   }
 
-  Composite::Composite(Composite &&other) noexcept :
-    items_(other.items_),
-    size_(other.size_),
-    capacity_(other.capacity_)
+  Composite::Composite(Composite &&other) noexcept
+      : items_(other.items_),
+        size_(other.size_),
+        capacity_(other.capacity_)
   {
     other.items_ = nullptr;
     other.size_ = 0;
