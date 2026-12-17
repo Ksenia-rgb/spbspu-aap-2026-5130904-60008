@@ -41,6 +41,7 @@ namespace bulgakov
     }
 
     const rectangle_t first = shapes[0]->getFrameRect();
+
     double left = first.pos.x - first.width / kTwo;
     double right = first.pos.x + first.width / kTwo;
     double bottom = first.pos.y - first.height / kTwo;
@@ -56,11 +57,7 @@ namespace bulgakov
       top = std::max(top, frame.pos.y + frame.height / kTwo);
     }
 
-    return rectangle_t{
-      right - left,
-      top - bottom,
-      point_t{(left + right) / kTwo, (bottom + top) / kTwo}
-    };
+    return rectangle_t{right - left, top - bottom, point_t{(left + right) / kTwo, (bottom + top) / kTwo}};
   }
 
   void scaleAbout(Shape &shape, point_t pivot, double k)
@@ -69,10 +66,7 @@ namespace bulgakov
     requirePositive(k, "Scale must be positive and finite");
 
     const point_t before = shape.getFrameRect().pos;
-    const point_t target{
-      pivot.x + k * (before.x - pivot.x),
-      pivot.y + k * (before.y - pivot.y)
-    };
+    const point_t target{pivot.x + k * (before.x - pivot.x), pivot.y + k * (before.y - pivot.y)};
 
     shape.scale(k);
 
@@ -90,29 +84,24 @@ namespace bulgakov
 
   void printFrame(rectangle_t frame)
   {
-    std::cout << '('
-    << frame.width << ", "
-    << frame.height << ", "
-    << frame.pos.x << ", "
-    << frame.pos.y
-    << ')';
+    std::cout << '(' << frame.width << ", " << frame.height << ", " << frame.pos.x << ", " << frame.pos.y << ')';
   }
 
   void printShapes(Shape *shapes[], std::size_t count)
   {
-    double totalArea = 0.0;
+    double total_area = 0.0;
 
     for (std::size_t i = 0; i < count; ++i)
     {
       const double area = shapes[i]->getArea();
-      totalArea += area;
+      total_area += area;
 
       std::cout << i + 1 << ": area=" << area << " frame=";
       printFrame(shapes[i]->getFrameRect());
       std::cout << '\n';
     }
 
-    std::cout << "TOTAL area=" << totalArea << " frame=";
+    std::cout << "TOTAL area=" << total_area << " frame=";
     printFrame(getTotalFrame(shapes, count));
     std::cout << '\n';
   }
@@ -120,34 +109,34 @@ namespace bulgakov
 
 int main()
 {
+  constexpr int kOutputPrecision = 2;
+
+  constexpr double kRectangleWidth = 4.0;
+  constexpr double kRectangleHeight = 2.0;
+
+  constexpr double kDiamondHorizontalDiagonal = 6.0;
+  constexpr double kDiamondVerticalDiagonal = 4.0;
+  constexpr double kDiamondX = 2.0;
+  constexpr double kDiamondY = 1.0;
+
+  constexpr double kQuareSide = 3.0;
+  constexpr double kQuareX = -1.0;
+  constexpr double kQuareY = 0.5;
+
   try
   {
-    bulgakov::Rectangle rectangle(
-      4.0,
-      2.0,
-      bulgakov::point_t{0.0, 0.0}
-    );
+    bulgakov::Rectangle rectangle(kRectangleWidth, kRectangleHeight, bulgakov::point_t{0.0, 0.0});
 
     bulgakov::Diamond diamond(
-      6.0,
-      4.0,
-      bulgakov::point_t{2.0, 1.0}
-    );
+        kDiamondHorizontalDiagonal, kDiamondVerticalDiagonal, bulgakov::point_t{kDiamondX, kDiamondY});
 
-    bulgakov::Quare quare(
-      3.0,
-      bulgakov::point_t{-1.0, 0.5}
-    );
+    bulgakov::Quare quare(kQuareSide, bulgakov::point_t{kQuareX, kQuareY});
 
-    bulgakov::Shape *shapes[] = {
-      &rectangle,
-      &diamond,
-      &quare
-    };
+    bulgakov::Shape *shapes[] = {&rectangle, &diamond, &quare};
 
     const std::size_t count = sizeof(shapes) / sizeof(shapes[0]);
 
-    std::cout << std::fixed << std::setprecision(2);
+    std::cout << std::fixed << std::setprecision(kOutputPrecision);
     std::cout << "BEFORE\n";
     bulgakov::printShapes(shapes, count);
 
@@ -164,7 +153,7 @@ int main()
 
     while (std::cin.get(tail) && tail != '\n')
     {
-      if (!std::isspace(static_cast<unsigned char>(tail)))
+      if (!std::isspace(static_cast< unsigned char >(tail)))
       {
         throw std::invalid_argument("Unexpected characters after scale");
       }

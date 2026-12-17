@@ -26,23 +26,13 @@ namespace bulgakov
     }
   }
 
-  Diamond::Diamond(
-    double horizontal_diagonal,
-    double vertical_diagonal,
-    point_t center
-  ):
-  horizontal_diagonal_(horizontal_diagonal),
-  vertical_diagonal_(vertical_diagonal),
-  center_(center)
+  Diamond::Diamond(double horizontal_diagonal, double vertical_diagonal, point_t center):
+    horizontal_diagonal_(horizontal_diagonal),
+    vertical_diagonal_(vertical_diagonal),
+    center_(center)
   {
-    requirePositive(
-      horizontal_diagonal_,
-      "Horizontal diagonal must be positive and finite"
-    );
-    requirePositive(
-      vertical_diagonal_,
-      "Vertical diagonal must be positive and finite"
-    );
+    requirePositive(horizontal_diagonal_, "Horizontal diagonal must be positive and finite");
+    requirePositive(vertical_diagonal_, "Vertical diagonal must be positive and finite");
     requireFinitePoint(center_);
   }
 

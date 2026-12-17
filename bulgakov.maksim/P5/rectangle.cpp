@@ -6,9 +6,9 @@
 namespace bulgakov
 {
   Rectangle::Rectangle(double width, double height, point_t center):
-  width_(width),
-  height_(height),
-  center_(center)
+    width_(width),
+    height_(height),
+    center_(center)
   {
     if (!std::isfinite(width) || !std::isfinite(height) || width <= 0.0 || height <= 0.0)
     {

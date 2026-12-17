@@ -25,8 +25,8 @@ namespace bulgakov
   }
 
   Quare::Quare(double side, point_t center):
-  side_(side),
-  center_(center)
+    side_(side),
+    center_(center)
   {
     requirePositive(side_, "Side must be positive and finite");
     requireFinitePoint(center_);
