@@ -16,8 +16,7 @@ double shapes::Xquare::getArea() const
   return (side_ * side_);
 }
 
-shapes::rectangle_t
-shapes::xquare::getFrameRect() const
+shapes::rectangle_t shapes::Xquare::getFrameRect() const
 {
   double diagonal = side_ * std::sqrt(2.0);
   return { diagonal, diagonal, pos_ };
