@@ -6,6 +6,7 @@
 #include <stdexcept>
 
 #include "base-types.hpp"
+#include "shape.hpp"
 
 namespace hedeya
 {
@@ -55,6 +56,11 @@ void hedeya::Circle::scale(double factor)
     throw std::invalid_argument("Circle scale factor must be positive");
   }
   radius_ *= factor;
+}
+
+hedeya::Shape* hedeya::Circle::clone() const
+{
+  return new Circle(*this);
 }
 
 #endif

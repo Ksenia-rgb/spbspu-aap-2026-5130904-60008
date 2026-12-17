@@ -6,6 +6,7 @@
 #include <stdexcept>
 
 #include "base-types.hpp"
+#include "shape.hpp"
 
 hedeya::Rectangle::Rectangle(const point_t& position, double width, double height):
   center_(position),
@@ -51,6 +52,11 @@ void hedeya::Rectangle::scale(double factor)
   }
   width_ *= factor;
   height_ *= factor;
+}
+
+hedeya::Shape* hedeya::Rectangle::clone() const
+{
+  return new Rectangle(*this);
 }
 
 #endif

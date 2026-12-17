@@ -9,6 +9,7 @@
 #include <stdexcept>
 
 #include "base-types.hpp"
+#include "shape.hpp"
 
 namespace hedeya
 {
@@ -75,6 +76,11 @@ void hedeya::Triangle::scale(double factor)
     vertices_[i].x = center_.x + (vertices_[i].x - center_.x) * factor;
     vertices_[i].y = center_.y + (vertices_[i].y - center_.y) * factor;
   }
+}
+
+hedeya::Shape* hedeya::Triangle::clone() const
+{
+  return new Triangle(*this);
 }
 
 #endif
