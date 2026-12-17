@@ -4,8 +4,8 @@
 #include <cstddef>
 #include <iosfwd>
 
-#include "base-types.hpp"
-#include "shape.hpp"
+#include "../common/base-types.hpp"
+#include "../common/shape.hpp"
 
 namespace hedeya
 {

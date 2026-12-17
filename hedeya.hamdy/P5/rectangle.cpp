@@ -5,7 +5,7 @@
 
 #include <stdexcept>
 
-#include "base-types.hpp"
+#include "../common/base-types.hpp"
 
 hedeya::Rectangle::Rectangle(const point_t& position, double width, double height):
   center_(position),

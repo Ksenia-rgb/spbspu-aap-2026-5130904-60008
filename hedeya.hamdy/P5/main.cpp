@@ -8,12 +8,12 @@
 #include <iomanip>
 #include <iostream>
 
-#include "base-types.hpp"
+#include "../common/base-types.hpp"
 #include "circle.hpp"
 #include "rectangle.hpp"
 #include "shape-output.hpp"
 #include "shape-transform.hpp"
-#include "shape.hpp"
+#include "../common/shape.hpp"
 #include "triangle.hpp"
 
 namespace hedeya

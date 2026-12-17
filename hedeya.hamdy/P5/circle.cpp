@@ -5,7 +5,7 @@
 
 #include <stdexcept>
 
-#include "base-types.hpp"
+#include "../common/base-types.hpp"
 
 namespace hedeya
 {

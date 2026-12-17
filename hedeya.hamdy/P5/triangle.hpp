@@ -1,8 +1,8 @@
 #ifndef TRIANGLE_HPP
 #define TRIANGLE_HPP
 
-#include "base-types.hpp"
-#include "shape.hpp"
+#include "../common/base-types.hpp"
+#include "../common/shape.hpp"
 
 namespace hedeya
 {
