@@ -6,12 +6,12 @@ namespace alimuradov
   constexpr double pi = 3.14159265358979323846;
   constexpr double two = 2.0;
 
-  Circle::Circle(double radius)
-      : Circle({0.0, 0.0}, radius)
+  Circle::Circle(double radius):
+    Circle({0.0, 0.0}, radius)
   {}
 
-  Circle::Circle(const point_t &pos, double radius)
-      : data_{radius, pos}
+  Circle::Circle(const point_t &pos, double radius):
+    data_{radius, pos}
   {
     if (radius <= 0.0)
     {
@@ -19,8 +19,8 @@ namespace alimuradov
     }
   }
 
-  Circle::Circle(double x, double y, double radius)
-      : Circle({x, y}, radius)
+  Circle::Circle(double x, double y, double radius):
+    Circle({x, y}, radius)
   {}
 
   double Circle::getArea() const
