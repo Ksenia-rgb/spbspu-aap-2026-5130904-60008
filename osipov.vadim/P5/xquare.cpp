@@ -40,4 +40,3 @@ void shapes::Xquare::scale(double coefficient)
   }
   side_ *= coefficient;
 }
-
