@@ -48,3 +48,8 @@ void kovalev::Square::scale(double k)
   }
   side_ *= k;
 }
+
+kovalev::Shape* kovalev::Square::clone() const
+{
+  return new Square(*this);
+}

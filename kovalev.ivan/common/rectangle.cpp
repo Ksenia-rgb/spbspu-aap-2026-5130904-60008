@@ -52,3 +52,8 @@ void kovalev::Rectangle::scale(double k)
   data_.width *= k;
   data_.height *= k;
 }
+
+kovalev::Shape* kovalev::Rectangle::clone() const
+{
+  return new Rectangle(*this);
+}

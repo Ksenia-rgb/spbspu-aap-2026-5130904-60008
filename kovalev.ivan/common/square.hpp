@@ -1,20 +1,22 @@
-#ifndef DIAMOND_HPP
-#define DIAMOND_HPP
-#include "shape.hpp"
+#ifndef SQUARE_HPP
+#define SQUARE_HPP
 
+#include "shape.hpp"
 namespace kovalev
 {
-  class Diamond: public Shape
+  class Square: public Shape
   {
   public:
-    Diamond(double width, double height, point_t center);
+    Square(double side, point_t center);
     double getArea() const override;
     rectangle_t getFrameRect() const override;
     void move(point_t position) override;
     void move(double dx, double dy) override;
     void scale(double k) override;
+    Shape* clone() const override;
   private:
-    rectangle_t data_;
+    double side_;
+    point_t center_;
   };
 }
 

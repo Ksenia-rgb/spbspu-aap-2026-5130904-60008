@@ -57,3 +57,8 @@ void kovalev::Diamond::scale(double k)
   data_.width *= k;
   data_.height *= k;
 }
+
+kovalev::Shape* kovalev::Diamond::clone() const
+{
+  return new Diamond(*this);
+}
