@@ -7,12 +7,16 @@ namespace alimuradov
 {
   constexpr double two = 2.0;
 
-  Composite::Composite()
-    : items_(nullptr), size_(0), capacity_(0)
+  Composite::Composite() :
+    items_(nullptr),
+    size_(0),
+    capacity_(0)
   {}
 
-  Composite::Composite(const Composite & other)
-    : items_(nullptr), size_(0), capacity_(other.size_)
+  Composite::Composite(const Composite &other) :
+    items_(nullptr),
+    size_(0),
+    capacity_(other.size_)
   {
     if (capacity_ > 0)
     {
@@ -34,15 +38,17 @@ namespace alimuradov
     }
   }
 
-  Composite::Composite(Composite && other) noexcept
-    : items_(other.items_), size_(other.size_), capacity_(other.capacity_)
+  Composite::Composite(Composite &&other) noexcept :
+    items_(other.items_),
+    size_(other.size_),
+    capacity_(other.capacity_)
   {
     other.items_ = nullptr;
     other.size_ = 0;
     other.capacity_ = 0;
   }
 
-  Composite & Composite::operator=(const Composite & other)
+  Composite &Composite::operator=(const Composite &other)
   {
     if (this != &other)
     {
@@ -52,7 +58,7 @@ namespace alimuradov
     return *this;
   }
 
-  Composite & Composite::operator=(Composite && other) noexcept
+  Composite &Composite::operator=(Composite &&other) noexcept
   {
     if (this != &other)
     {
@@ -89,7 +95,7 @@ namespace alimuradov
     {
       return;
     }
-    Shape ** const new_items = new Shape *[new_cap];
+    Shape **const new_items = new Shape *[new_cap];
     for (std::size_t i = 0; i < size_; ++i)
     {
       new_items[i] = items_[i];
@@ -112,7 +118,7 @@ namespace alimuradov
       capacity_ = 0;
       return;
     }
-    Shape ** const new_items = new Shape *[size_];
+    Shape **const new_items = new Shape *[size_];
     for (std::size_t i = 0; i < size_; ++i)
     {
       new_items[i] = items_[i];
@@ -146,17 +152,17 @@ namespace alimuradov
     size_ = 0;
   }
 
-  void Composite::preappend(const Shape & shape)
+  void Composite::preappend(const Shape &shape)
   {
     add(shape, 0);
   }
 
-  void Composite::append(const Shape & shape)
+  void Composite::append(const Shape &shape)
   {
     add(shape, size_);
   }
 
-  void Composite::add(const Shape & shape, std::size_t index)
+  void Composite::add(const Shape &shape, std::size_t index)
   {
     if (index > size_)
     {
@@ -171,7 +177,7 @@ namespace alimuradov
     ++size_;
   }
 
-  const Shape & Composite::first() const
+  const Shape &Composite::first() const
   {
     if (empty())
     {
@@ -180,7 +186,7 @@ namespace alimuradov
     return *items_[0];
   }
 
-  Shape & Composite::first()
+  Shape &Composite::first()
   {
     if (empty())
     {
@@ -189,7 +195,7 @@ namespace alimuradov
     return *items_[0];
   }
 
-  const Shape & Composite::last() const
+  const Shape &Composite::last() const
   {
     if (empty())
     {
@@ -198,7 +204,7 @@ namespace alimuradov
     return *items_[size_ - 1];
   }
 
-  Shape & Composite::last()
+  Shape &Composite::last()
   {
     if (empty())
     {
@@ -207,7 +213,7 @@ namespace alimuradov
     return *items_[size_ - 1];
   }
 
-  const Shape & Composite::at(std::size_t index) const
+  const Shape &Composite::at(std::size_t index) const
   {
     if (index >= size_)
     {
@@ -216,135 +222,4 @@ namespace alimuradov
     return *items_[index];
   }
 
-  Shape & Composite::at(std::size_t index)
-  {
-    if (index >= size_)
-    {
-      throw std::out_of_range("Composite::at: index out of range");
-    }
-    return *items_[index];
-  }
-
-  const Shape & Composite::get(std::size_t index) const
-  {
-    return *items_[index];
-  }
-
-  Shape & Composite::get(std::size_t index)
-  {
-    return *items_[index];
-  }
-
-  void Composite::remove(std::size_t index)
-  {
-    if (index >= size_)
-    {
-      return;
-    }
-    delete items_[index];
-    for (std::size_t i = index; i + 1 < size_; ++i)
-    {
-      items_[i] = items_[i + 1];
-    }
-    --size_;
-  }
-
-  void Composite::dropFirst()
-  {
-    if (!empty())
-    {
-      remove(0);
-    }
-  }
-
-  void Composite::dropLast()
-  {
-    if (!empty())
-    {
-      remove(size_ - 1);
-    }
-  }
-
-  double Composite::getArea() const
-  {
-    double total = 0.0;
-    for (std::size_t i = 0; i < size_; ++i)
-    {
-      total += items_[i]->getArea();
-    }
-    return total;
-  }
-
-  rectangle_t Composite::getFrameRect() const
-  {
-    if (empty())
-    {
-      return {0.0, 0.0, {0.0, 0.0}};
-    }
-    const rectangle_t firstRect = items_[0]->getFrameRect();
-    double min_x = firstRect.pos.x - firstRect.width / two;
-    double max_x = firstRect.pos.x + firstRect.width / two;
-    double min_y = firstRect.pos.y - firstRect.height / two;
-    double max_y = firstRect.pos.y + firstRect.height / two;
-    for (std::size_t i = 1; i < size_; ++i)
-    {
-      const rectangle_t fr = items_[i]->getFrameRect();
-      const double left = fr.pos.x - fr.width / two;
-      const double right = fr.pos.x + fr.width / two;
-      const double bottom = fr.pos.y - fr.height / two;
-      const double top = fr.pos.y + fr.height / two;
-      if (left < min_x)
-      {
-        min_x = left;
-      }
-      if (right > max_x)
-      {
-        max_x = right;
-      }
-      if (bottom < min_y)
-      {
-        min_y = bottom;
-      }
-      if (top > max_y)
-      {
-        max_y = top;
-      }
-    }
-    return {max_x - min_x, max_y - min_y, {(min_x + max_x) / two, (min_y + max_y) / two}};
-  }
-
-  void Composite::move(const point_t & pos)
-  {
-    const rectangle_t fr = getFrameRect();
-    move(pos.x - fr.pos.x, pos.y - fr.pos.y);
-  }
-
-  void Composite::move(double dx, double dy)
-  {
-    for (std::size_t i = 0; i < size_; ++i)
-    {
-      items_[i]->move(dx, dy);
-    }
-  }
-
-  void Composite::scale(double k)
-  {
-    if (!std::isfinite(k) || k <= 0.0)
-    {
-      throw std::invalid_argument("Composite::scale: k must be positive");
-    }
-    const point_t center = getFrameRect().pos;
-    for (std::size_t i = 0; i < size_; ++i)
-    {
-      const rectangle_t fr = items_[i]->getFrameRect();
-      const point_t target = {center.x + k * (fr.pos.x - center.x), center.y + k * (fr.pos.y - center.y)};
-      items_[i]->scale(k);
-      items_[i]->move(target);
-    }
-  }
-
-  Shape * Composite::clone() const
-  {
-    return new Composite(*this);
-  }
-}
+  Shape &
