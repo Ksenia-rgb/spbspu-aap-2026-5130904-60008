@@ -5,17 +5,17 @@
 
 namespace alimuradov
 {
-  class Bubble : public Shape
+  class Bubble: public Shape
   {
   public:
-    Bubble(const point_t & center, double radius, const point_t & inner);
+    Bubble(const point_t &center, double radius, const point_t &inner);
 
     double getArea() const override;
     rectangle_t getFrameRect() const override;
-    void move(const point_t & pos) override;
+    void move(const point_t &pos) override;
     void move(double dx, double dy) override;
     void scale(double k) override;
-    Shape * clone() const override;
+    Shape *clone() const override;
 
   private:
     bubble_t data_;
