@@ -24,7 +24,8 @@ namespace alimuradov
   {
     const rectangle_t fr = shape.getFrameRect();
     os << "  area      = " << shape.getArea() << "\n"
-       << "  frameRect = { w = " << fr.width << ", h = " << fr.height
+       << "  frameRect = { w = " << fr.width
+       << ", h = " << fr.height
        << ", pos = (" << fr.pos.x << "; " << fr.pos.y << ") }\n";
   }
 
@@ -38,7 +39,8 @@ namespace alimuradov
     }
     os << "  TOTAL area     = " << c.getArea() << "\n";
     const rectangle_t fr = c.getFrameRect();
-    os << "  Common frameRect = { w = " << fr.width << ", h = " << fr.height
+    os << "  Common frameRect = { w = " << fr.width
+       << ", h = " << fr.height
        << ", pos = (" << fr.pos.x << "; " << fr.pos.y << ") }\n";
   }
 
