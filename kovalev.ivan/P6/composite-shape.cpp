@@ -21,7 +21,7 @@ kovalev::CompositeShape::CompositeShape(const CompositeShape& other):
   {
     return;
   }
-  Shape** copy = new Shape*[other.size_];
+  Shape** const copy = new Shape*[other.size_];
   std::size_t copied = 0;
   try
   {
@@ -301,7 +301,7 @@ void kovalev::CompositeShape::remove(std::size_t index)
     throw std::out_of_range("index is out of range");
   }
   const std::size_t newSize = size_ - 1;
-  Shape** shrunk = (newSize > 0) ? new Shape*[newSize] : nullptr;
+  Shape** const shrunk = (newSize > 0) ? new Shape*[newSize] : nullptr;
   for (std::size_t i = 0; i < index; ++i)
   {
     shrunk[i] = shapes_[i];
