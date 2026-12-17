@@ -3,6 +3,7 @@
 #include "../common/rectangle.hpp"
 #include "../common/xquare.hpp"
 
+#include <cctype>
 #include <cmath>
 #include <cstddef>
 #include <cstdlib>
@@ -24,6 +25,7 @@ namespace koltsov
   constexpr const char* INVALID_INPUT = "invalid scaling parameters";
 
   PolyComposite makeFigures();
+  bool atEndOfInputLine(std::istream& input);
   void printFrame(const rectangle_t& frame);
   void printFigures(const PolyComposite& figures);
   void scaleFigures(Shape& figures, point_t position, double coefficient);
@@ -40,9 +42,10 @@ int main()
 
     koltsov::point_t position = {0.0, 0.0};
     double coefficient = 0.0;
-    if (!(std::cin >> position.x >> position.y >> coefficient) || !std::isfinite(position.x)
+    if (!(std::cin >> position.x) || !std::isspace(std::cin.peek()) || !(std::cin >> position.y)
+        || !std::isspace(std::cin.peek()) || !(std::cin >> coefficient) || !std::isfinite(position.x)
         || !std::isfinite(position.y) || !std::isfinite(coefficient) || coefficient <= 0.0
-        || !((std::cin >> std::ws).eof()))
+        || !koltsov::atEndOfInputLine(std::cin))
     {
       throw std::invalid_argument(koltsov::INVALID_INPUT);
     }
@@ -85,6 +88,17 @@ namespace koltsov
     figures.append(XQUARE);
     figures.append(static_cast< const Shape& >(outer));
     return figures;
+  }
+
+  bool atEndOfInputLine(std::istream& input)
+  {
+    auto next = input.peek();
+    while (next != '\n' && std::isspace(next))
+    {
+      input.get();
+      next = input.peek();
+    }
+    return next == '\n' || input.eof();
   }
 
   void printFrame(const rectangle_t& frame)
