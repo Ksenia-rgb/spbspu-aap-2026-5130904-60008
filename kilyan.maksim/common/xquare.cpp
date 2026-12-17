@@ -62,4 +62,9 @@ namespace kilyan
     }
     side_ = new_side;
   }
+
+  Shape* Xquare::clone() const
+  {
+    return new Xquare(*this);
+  }
 }

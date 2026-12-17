@@ -62,4 +62,9 @@ namespace kilyan
     width_ = new_w;
     height_ = new_h;
   }
+
+  Shape* Rectangle::clone() const
+  {
+    return new Rectangle(*this);
+  }
 }
