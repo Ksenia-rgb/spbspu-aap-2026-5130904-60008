@@ -104,6 +104,11 @@ hedeya::CompositeShape& hedeya::CompositeShape::operator=(CompositeShape&& other
   return *this;
 }
 
+void hedeya::CompositeShape::preappend(const Shape& shape)
+{
+  add(0, shape);
+}
+
 void hedeya::CompositeShape::append(const Shape& shape)
 {
   add(size_, shape);
@@ -128,6 +133,42 @@ void hedeya::CompositeShape::add(std::size_t index, const Shape& shape)
   ++size_;
 }
 
+hedeya::Shape& hedeya::CompositeShape::first()
+{
+  if (empty())
+  {
+    throw std::out_of_range("Composite shape is empty");
+  }
+  return *shapes_[0];
+}
+
+const hedeya::Shape& hedeya::CompositeShape::first() const
+{
+  if (empty())
+  {
+    throw std::out_of_range("Composite shape is empty");
+  }
+  return *shapes_[0];
+}
+
+hedeya::Shape& hedeya::CompositeShape::last()
+{
+  if (empty())
+  {
+    throw std::out_of_range("Composite shape is empty");
+  }
+  return *shapes_[size_ - 1];
+}
+
+const hedeya::Shape& hedeya::CompositeShape::last() const
+{
+  if (empty())
+  {
+    throw std::out_of_range("Composite shape is empty");
+  }
+  return *shapes_[size_ - 1];
+}
+
 hedeya::Shape& hedeya::CompositeShape::at(std::size_t index)
 {
   if (index >= size_)
@@ -144,6 +185,48 @@ const hedeya::Shape& hedeya::CompositeShape::at(std::size_t index) const
     throw std::out_of_range("Composite shape index is out of range");
   }
   return *shapes_[index];
+}
+
+hedeya::Shape& hedeya::CompositeShape::get(std::size_t index)
+{
+  return at(index);
+}
+
+const hedeya::Shape& hedeya::CompositeShape::get(std::size_t index) const
+{
+  return at(index);
+}
+
+void hedeya::CompositeShape::remove(std::size_t index)
+{
+  if (index >= size_)
+  {
+    throw std::out_of_range("Composite shape index is out of range");
+  }
+
+  delete shapes_[index];
+  for (std::size_t i = index; i + 1 < size_; ++i)
+  {
+    shapes_[i] = shapes_[i + 1];
+  }
+  --size_;
+  shapes_[size_] = nullptr;
+}
+
+void hedeya::CompositeShape::dropFirst()
+{
+  if (!empty())
+  {
+    remove(0);
+  }
+}
+
+void hedeya::CompositeShape::dropLast()
+{
+  if (!empty())
+  {
+    remove(size_ - 1);
+  }
 }
 
 void hedeya::CompositeShape::clear()
@@ -181,6 +264,37 @@ void hedeya::CompositeShape::reserve(std::size_t capacity)
   delete[] shapes_;
   shapes_ = new_shapes;
   capacity_ = capacity;
+}
+
+void hedeya::CompositeShape::shrink()
+{
+  if (capacity_ == size_)
+  {
+    return;
+  }
+
+  if (size_ == 0)
+  {
+    delete[] shapes_;
+    shapes_ = nullptr;
+    capacity_ = 0;
+    return;
+  }
+
+  Shape** const new_shapes = new Shape*[size_];
+  for (std::size_t i = 0; i < size_; ++i)
+  {
+    new_shapes[i] = shapes_[i];
+  }
+
+  delete[] shapes_;
+  shapes_ = new_shapes;
+  capacity_ = size_;
+}
+
+std::size_t hedeya::CompositeShape::capacity() const noexcept
+{
+  return capacity_;
 }
 
 double hedeya::CompositeShape::getArea() const
