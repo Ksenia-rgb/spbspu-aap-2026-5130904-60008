@@ -108,9 +108,7 @@ void kovalev::scaleAll(Shape* const* shapes, std::size_t count, point_t pivot, d
   for (std::size_t i = 0; i < count; ++i)
   {
     const point_t before = shapes[i]->getFrameRect().pos;
-    const point_t target = {
-      pivot.x + k * (before.x - pivot.x),
-      pivot.y + k * (before.y - pivot.y)};
+    const point_t target = {pivot.x + k * (before.x - pivot.x), pivot.y + k * (before.y - pivot.y)};
     shapes[i]->scale(k);
     const point_t after = shapes[i]->getFrameRect().pos;
     shapes[i]->move(target.x - after.x, target.y - after.y);
