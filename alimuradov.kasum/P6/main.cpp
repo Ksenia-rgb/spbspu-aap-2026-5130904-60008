@@ -1,11 +1,13 @@
 #include "../common/bubble.hpp"
 #include "../common/circle.hpp"
+#include "../common/rectangle.hpp"
 #include "../common/shape.hpp"
 #include "composite.hpp"
 #include <cmath>
 #include <iomanip>
 #include <iostream>
 #include <stdexcept>
+#include <string>
 
 namespace alimuradov
 {
@@ -19,6 +21,9 @@ namespace alimuradov
   constexpr point_t bubble2_center = {-8.0, -6.0};
   constexpr double bubble2_radius = 2.0;
   constexpr point_t bubble2_inner = {-7.5, -6.0};
+  constexpr point_t rect_pos = {3.0, 4.0};
+  constexpr double rect_width = 4.0;
+  constexpr double rect_height = 2.0;
 
   void printShapeInfo(const Shape &shape, std::ostream &os)
   {
@@ -48,9 +53,11 @@ namespace alimuradov
     {
       Shape &s = c.at(i);
       const rectangle_t before = s.getFrameRect();
-      const point_t target = {p.x + k * (before.pos.x - p.x), p.y + k * (before.pos.y - p.y)};
+      const point_t center_before = before.pos;
       s.scale(k);
-      s.move(target);
+      const rectangle_t after = s.getFrameRect();
+      const point_t target = {p.x + k * (center_before.x - p.x), p.y + k * (center_before.y - p.y)};
+      s.move(target.x - after.pos.x, target.y - after.pos.y);
     }
   }
 }
@@ -63,12 +70,14 @@ int main()
   const Circle c2(circle2_pos, circle2_radius);
   const Bubble b1(bubble1_center, bubble1_radius, bubble1_inner);
   const Bubble b2(bubble2_center, bubble2_radius, bubble2_inner);
+  const Rectangle r1(rect_width, rect_height, rect_pos);
 
   Composite comp;
   comp.append(c1);
   comp.append(c2);
   comp.preappend(b1);
   comp.append(b2);
+  comp.add(r1, 2);
   comp.add(Circle(1.0), 2);
 
   std::cout << std::fixed << std::setprecision(4);
@@ -84,14 +93,25 @@ int main()
     return 1;
   }
   std::cout << "Enter scaling coefficient: ";
-  if (!(std::cin >> k))
+  std::string kToken;
+  if (!(std::cin >> kToken))
   {
     std::cerr << "Error: invalid input for coefficient\n";
     return 1;
   }
-  if (!std::isfinite(k) || k <= 0.0)
+  std::size_t parsed = 0;
+  try
   {
-    std::cerr << "Error: scaling coefficient must be positive\n";
+    k = std::stod(kToken, &parsed);
+  }
+  catch (...)
+  {
+    std::cerr << "Error: invalid input for coefficient\n";
+    return 1;
+  }
+  if (parsed != kToken.size() || !std::isfinite(k) || k <= 0.0)
+  {
+    std::cerr << "Error: scaling coefficient must be a positive finite number\n";
     return 1;
   }
 
