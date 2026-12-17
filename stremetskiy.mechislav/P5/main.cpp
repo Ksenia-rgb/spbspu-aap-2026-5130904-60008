@@ -4,11 +4,11 @@
 #include <iomanip>
 #include <cctype>
 
-#include "base-types.hpp"
-#include "shape.hpp"
-#include "rectangle.hpp"
-#include "circle.hpp"
-#include "bubble.hpp"
+#include "../common/base-types.hpp"
+#include "../common/shape.hpp"
+#include "../common/rectangle.hpp"
+#include "../common/circle.hpp"
+#include "../common/bubble.hpp"
 
 namespace stremetskiy
 {
@@ -130,10 +130,10 @@ namespace stremetskiy
     const rectangle_t frame = shape->getFrameRect();
     const point_t initial_center = frame.pos;
 
-    const double new_x = scale_p.x + k * (initial_center.x - scale_p.x);
-    const double new_y = scale_p.y + k * (initial_center.y - scale_p.y);
-    shape->move({new_x, new_y});
+    const double dx = initial_center.x - scale_p.x;
+    const double dy = initial_center.y - scale_p.y;
 
+    shape->move(dx * (k - 1.0), dy * (k - 1.0));
     shape->scale(k);
   }
 

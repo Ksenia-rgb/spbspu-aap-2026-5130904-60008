@@ -4,9 +4,9 @@
 #include <iostream>
 #include <stdexcept>
 
-#include "diamond.hpp"
-#include "rectangle.hpp"
-#include "square.hpp"
+#include "../common/diamond.hpp"
+#include "../common/rectangle.hpp"
+#include "../common/square.hpp"
 
 namespace kovalev
 {
