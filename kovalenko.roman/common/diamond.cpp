@@ -2,8 +2,7 @@
 #include "base-types.hpp"
 #include <stdexcept>
 
-namespace kovalenko
-{
+namespace kovalenko {
   constexpr double half = 0.5;
 
   Diamond::Diamond(double diag_h, double diag_v, const point_t& pos):
@@ -11,10 +10,14 @@ namespace kovalenko
     diag_v_(diag_v),
     center_(pos)
   {
-    if (diag_h <= 0.0 || diag_v <= 0.0)
-    {
+    if (diag_h <= 0.0 || diag_v <= 0.0) {
       throw std::invalid_argument("Diamond diagonals must be positive");
     }
+  }
+
+  Shape* Diamond::clone() const
+  {
+    return new Diamond(*this);
   }
 
   double Diamond::getArea() const
@@ -40,8 +43,7 @@ namespace kovalenko
 
   void Diamond::scale(double k)
   {
-    if (k <= 0.0)
-    {
+    if (k <= 0.0) {
       throw std::invalid_argument("Scale factor must be positive");
     }
     diag_h_ *= k;

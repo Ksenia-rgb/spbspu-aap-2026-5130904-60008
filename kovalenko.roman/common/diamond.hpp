@@ -3,14 +3,13 @@
 
 #include "shape.hpp"
 
-namespace kovalenko
-{
+namespace kovalenko {
 
-  class Diamond: public Shape
-  {
+  class Diamond: public Shape {
   public:
     Diamond(double diag_h, double diag_v, const point_t& pos);
 
+    Shape* clone() const override;
     double getArea() const override;
     rectangle_t getFrameRect() const override;
     void move(const point_t& pos) override;
