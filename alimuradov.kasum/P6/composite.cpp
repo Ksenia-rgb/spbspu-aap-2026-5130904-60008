@@ -52,8 +52,10 @@ namespace alimuradov
   {
     if (this != &other)
     {
-      const Composite tmp(other);
-      *this = std::move(tmp);
+      Composite tmp(other);
+      std::swap(items_, tmp.items_);
+      std::swap(size_, tmp.size_);
+      std::swap(capacity_, tmp.capacity_);
     }
     return *this;
   }
@@ -169,11 +171,12 @@ namespace alimuradov
       throw std::out_of_range("Composite::add: index out of range");
     }
     growIfNeeded();
+    Shape *copy = shape.clone();
     for (std::size_t i = size_; i > index; --i)
     {
       items_[i] = items_[i - 1];
     }
-    items_[index] = shape.clone();
+    items_[index] = copy;
     ++size_;
   }
 
@@ -342,10 +345,12 @@ namespace alimuradov
     const point_t center = getFrameRect().pos;
     for (std::size_t i = 0; i < size_; ++i)
     {
-      const rectangle_t fr = items_[i]->getFrameRect();
-      const point_t target = {center.x + k * (fr.pos.x - center.x), center.y + k * (fr.pos.y - center.y)};
+      const rectangle_t before = items_[i]->getFrameRect();
+      const point_t center_before = before.pos;
       items_[i]->scale(k);
-      items_[i]->move(target);
+      const rectangle_t after = items_[i]->getFrameRect();
+      const point_t target = {center.x + k * (center_before.x - center.x), center.y + k * (center_before.y - center.y)};
+      items_[i]->move(target.x - after.pos.x, target.y - after.pos.y);
     }
   }
 
