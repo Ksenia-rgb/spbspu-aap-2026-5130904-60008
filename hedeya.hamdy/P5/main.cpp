@@ -12,7 +12,7 @@
 #include "../common/circle.hpp"
 #include "../common/rectangle.hpp"
 #include "shape-output.hpp"
-#include "shape-transform.hpp"
+#include "../common/shape-transform.hpp"
 #include "../common/shape.hpp"
 #include "../common/triangle.hpp"
 
