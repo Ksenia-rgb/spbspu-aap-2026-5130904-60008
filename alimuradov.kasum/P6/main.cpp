@@ -1,7 +1,7 @@
-#include "bubble.hpp"
-#include "circle.hpp"
+#include "../common/bubble.hpp"
+#include "../common/circle.hpp"
+#include "../common/shape.hpp"
 #include "composite.hpp"
-#include "shape.hpp"
 #include <cmath>
 #include <iomanip>
 #include <iostream>
@@ -24,15 +24,13 @@ namespace alimuradov
   {
     const rectangle_t fr = shape.getFrameRect();
     os << "  area      = " << shape.getArea() << "\n"
-       << "  frameRect = { w = " << fr.width
-       << ", h = " << fr.height
-       << ", pos = (" << fr.pos.x << "; " << fr.pos.y << ") }\n";
+       << "  frameRect = { w = " << fr.width << ", h = " << fr.height << ", pos = (" << fr.pos.x << "; "
+       << fr.pos.y << ") }\n";
   }
 
   void printComposite(const Composite & c, std::ostream & os)
   {
-    os << "Composite size = " << c.size()
-       << ", capacity = " << c.capacity() << "\n";
+    os << "Composite size = " << c.size() << ", capacity = " << c.capacity() << "\n";
     for (std::size_t i = 0; i < c.size(); ++i)
     {
       os << "  #" << (i + 1) << ":\n";
@@ -40,9 +38,8 @@ namespace alimuradov
     }
     os << "  TOTAL area     = " << c.getArea() << "\n";
     const rectangle_t fr = c.getFrameRect();
-    os << "  Common frameRect = { w = " << fr.width
-       << ", h = " << fr.height
-       << ", pos = (" << fr.pos.x << "; " << fr.pos.y << ") }\n";
+    os << "  Common frameRect = { w = " << fr.width << ", h = " << fr.height << ", pos = (" << fr.pos.x << "; "
+       << fr.pos.y << ") }\n";
   }
 
   void scaleAll(Composite & c, const point_t & p, double k)
@@ -51,10 +48,7 @@ namespace alimuradov
     {
       Shape & s = c.at(i);
       const rectangle_t before = s.getFrameRect();
-      const point_t target = {
-          p.x + k * (before.pos.x - p.x),
-          p.y + k * (before.pos.y - p.y)
-      };
+      const point_t target = {p.x + k * (before.pos.x - p.x), p.y + k * (before.pos.y - p.y)};
       s.scale(k);
       s.move(target);
     }
