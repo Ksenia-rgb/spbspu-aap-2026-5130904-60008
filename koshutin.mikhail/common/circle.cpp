@@ -68,4 +68,9 @@ namespace koshutin
     }
     radius_ = new_radius;
   }
+
+  Shape *Circle::clone() const
+  {
+    return new Circle(*this);
+  }
 }

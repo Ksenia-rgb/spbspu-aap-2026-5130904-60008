@@ -6,11 +6,11 @@
 #include <string>
 #include <sstream>
 
-#include "base-types.hpp"
-#include "shape.hpp"
-#include "rectangle.hpp"
-#include "bubble.hpp"
-#include "circle.hpp"
+#include "../common/base-types.hpp"
+#include "../common/shape.hpp"
+#include "../common/rectangle.hpp"
+#include "../common/bubble.hpp"
+#include "../common/circle.hpp"
 
 namespace koshutin
 {
@@ -26,7 +26,6 @@ namespace koshutin
   const point_t bubble_pos = {1.0, 1.0};
 
   void scaleFromPoint(Shape &, point_t, double);
-  void printFrame(const Shape &);
   void printTotalFrame(const Shape *const *, std::size_t);
   void scaleAll(Shape **, std::size_t, point_t, double);
 }
@@ -136,16 +135,6 @@ namespace koshutin
     }
   }
 
-  void printFrame(const Shape &shape)
-  {
-    const rectangle_t frame = shape.getFrameRect();
-
-    std::cout << "width = " << frame.width;
-    std::cout << ", height = " << frame.height;
-    std::cout << ", pos_x = " << frame.pos.x;
-    std::cout << ", pos_y = " << frame.pos.y << "\n";
-  }
-
   void printTotalFrame(const Shape *const *shapes, std::size_t count)
   {
     rectangle_t frame = shapes[0]->getFrameRect();
@@ -175,4 +164,3 @@ namespace koshutin
     std::cout << ", pos_y = " << (min_y + max_y) / two << "\n";
   }
 }
-

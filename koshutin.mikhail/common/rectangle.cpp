@@ -1,6 +1,7 @@
 #include "rectangle.hpp"
 #include <cmath>
 #include <stdexcept>
+#include <iostream>
 
 namespace koshutin
 {
@@ -68,4 +69,19 @@ namespace koshutin
     width_ = new_width;
     height_ = new_height;
   }
+
+  Shape *Rectangle::clone() const
+  {
+    return new Rectangle(*this);
+  }
+}
+
+void koshutin::printFrame(const Shape &shape)
+{
+  const rectangle_t frame = shape.getFrameRect();
+
+  std::cout << "width = " << frame.width;
+  std::cout << ", height = " << frame.height;
+  std::cout << ", pos_x = " << frame.pos.x;
+  std::cout << ", pos_y = " << frame.pos.y << "\n";
 }
