@@ -7,8 +7,8 @@ namespace alimuradov
   constexpr double pi = 3.14159265358979323846;
   constexpr double two = 2.0;
 
-  Bubble::Bubble(const point_t & center, double radius, const point_t & inner)
-    : data_{radius, center, inner}
+  Bubble::Bubble(const point_t &center, double radius, const point_t &inner) :
+    data_{radius, center, inner}
   {
     if (radius <= 0.0)
     {
@@ -33,7 +33,7 @@ namespace alimuradov
     return {two * data_.radius, two * data_.radius, data_.center};
   }
 
-  void Bubble::move(const point_t & pos)
+  void Bubble::move(const point_t &pos)
   {
     move(pos.x - data_.pos.x, pos.y - data_.pos.y);
   }
@@ -57,7 +57,7 @@ namespace alimuradov
     data_.radius *= k;
   }
 
-  Shape * Bubble::clone() const
+  Shape *Bubble::clone() const
   {
     return new Bubble(*this);
   }
