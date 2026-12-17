@@ -3,8 +3,8 @@
 
 namespace stremetskiy
 {
-  const char* const INVALID_SIZE = "Invalid width or height of rectangle";
-  const char* const INVALID_K = "Invalid coefficient for scale";
+  const char *const INVALID_SIZE = "Invalid width or height of rectangle";
+  const char *const INVALID_K = "Invalid coefficient for scale";
 
   Rectangle::Rectangle(double w, double h, point_t p):
     width_(w),
@@ -33,7 +33,7 @@ namespace stremetskiy
     pos_.y += dy;
   }
 
-  void Rectangle::move(const point_t& p)
+  void Rectangle::move(const point_t &p)
   {
     pos_ = p;
   }
@@ -46,5 +46,10 @@ namespace stremetskiy
     }
     width_ *= k;
     height_ *= k;
+  }
+
+  Shape *Rectangle::clone() const
+  {
+    return new Rectangle(*this);
   }
 }

@@ -4,9 +4,9 @@
 
 namespace stremetskiy
 {
-  const char* const INVALID_R = "Invalid radius of bubble";
-  const char* const INVALID_K = "Invalid coefficient of scale";
-  const char* const INVALID_CENTER_POS = "Invalid position center of mass";
+  const char *const INVALID_R = "Invalid radius of bubble";
+  const char *const INVALID_K = "Invalid coefficient of scale";
+  const char *const INVALID_CENTER_POS = "Invalid position center of mass";
   const double PI = std::acos(-1.0);
   const double TWO = 2.0;
 
@@ -46,7 +46,7 @@ namespace stremetskiy
     center_.y += dy;
   }
 
-  void Bubble::move(const point_t& p)
+  void Bubble::move(const point_t &p)
   {
     const double dx = p.x - pos_.x;
     const double dy = p.y - pos_.y;
@@ -63,5 +63,10 @@ namespace stremetskiy
 
     center_.x = pos_.x + (center_.x - pos_.x) * k;
     center_.y = pos_.y + (center_.y - pos_.y) * k;
+  }
+
+  Shape *Bubble::clone() const
+  {
+    return new Bubble(*this);
   }
 }
