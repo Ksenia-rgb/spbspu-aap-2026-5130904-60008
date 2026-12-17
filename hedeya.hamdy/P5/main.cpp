@@ -10,7 +10,7 @@
 
 #include "../common/base-types.hpp"
 #include "../common/circle.hpp"
-#include "rectangle.hpp"
+#include "../common/rectangle.hpp"
 #include "shape-output.hpp"
 #include "shape-transform.hpp"
 #include "../common/shape.hpp"
