@@ -1,6 +1,6 @@
-#include "rectangle.hpp"
-#include "shape-utils.hpp"
-#include "xquare.hpp"
+#include "../common/rectangle.hpp"
+#include "../common/shape-utils.hpp"
+#include "../common/xquare.hpp"
 #include <cctype>
 #include <cstddef>
 #include <exception>
