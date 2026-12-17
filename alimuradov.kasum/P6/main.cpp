@@ -20,7 +20,7 @@ namespace alimuradov
   constexpr double bubble2_radius = 2.0;
   constexpr point_t bubble2_inner = {-7.5, -6.0};
 
-  void printShapeInfo(const Shape & shape, std::ostream & os)
+  void printShapeInfo(const Shape &shape, std::ostream &os)
   {
     const rectangle_t fr = shape.getFrameRect();
     os << "  area      = " << shape.getArea() << "\n"
@@ -30,7 +30,7 @@ namespace alimuradov
        << fr.pos.y << ") }\n";
   }
 
-  void printComposite(const Composite & c, std::ostream & os)
+  void printComposite(const Composite &c, std::ostream &os)
   {
     os << "Composite size = " << c.size()
        << ", capacity = " << c.capacity() << "\n";
@@ -47,11 +47,11 @@ namespace alimuradov
        << fr.pos.y << ") }\n";
   }
 
-  void scaleAll(Composite & c, const point_t & p, double k)
+  void scaleAll(Composite &c, const point_t &p, double k)
   {
     for (std::size_t i = 0; i < c.size(); ++i)
     {
-      Shape & s = c.at(i);
+      Shape &s = c.at(i);
       const rectangle_t before = s.getFrameRect();
       const point_t target = {p.x + k * (before.pos.x - p.x), p.y + k * (before.pos.y - p.y)};
       s.scale(k);
@@ -104,7 +104,7 @@ int main()
   {
     scaleAll(comp, p, k);
   }
-  catch (const std::exception & e)
+  catch (const std::exception &e)
   {
     std::cerr << "Error during scaling: " << e.what() << "\n";
     return 1;
