@@ -28,12 +28,12 @@ namespace alimuradov
     void add(const Shape & shape, std::size_t index);
 
     const Shape & first() const;
-    Shape & first() const;
+    Shape & first();
     const Shape & last() const;
-    Shape & last() const;
+    Shape & last();
 
     const Shape & at(std::size_t index) const;
-    Shape & at(std::size_t index) const;
+    Shape & at(std::size_t index);
 
     const Shape & get(std::size_t index) const;
     Shape & get(std::size_t index);
