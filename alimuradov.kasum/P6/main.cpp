@@ -23,7 +23,8 @@ namespace alimuradov
   void printShapeInfo(const Shape &shape, std::ostream &os)
   {
     const rectangle_t fr = shape.getFrameRect();
-    os << "  area      = " << shape.getArea() << "\n"
+    os << "  area      = " << shape.getArea()
+       << "\n"
        << "  frameRect = { w = " << fr.width
        << ", h = " << fr.height
        << ", pos = (" << fr.pos.x << "; "
@@ -33,13 +34,15 @@ namespace alimuradov
   void printComposite(const Composite &c, std::ostream &os)
   {
     os << "Composite size = " << c.size()
-       << ", capacity = " << c.capacity() << "\n";
+       << ", capacity = " << c.capacity()
+       << "\n";
     for (std::size_t i = 0; i < c.size(); ++i)
     {
       os << "  #" << (i + 1) << ":\n";
       printShapeInfo(c.at(i), os);
     }
-    os << "  TOTAL area     = " << c.getArea() << "\n";
+    os << "  TOTAL area     = " << c.getArea()
+       << "\n";
     const rectangle_t fr = c.getFrameRect();
     os << "  Common frameRect = { w = " << fr.width
        << ", h = " << fr.height
