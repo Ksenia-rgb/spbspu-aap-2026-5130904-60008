@@ -180,7 +180,7 @@ namespace alimuradov
     return *items_[0];
   }
 
-  Shape & Composite::first() const
+  Shape & Composite::first()
   {
     if (empty())
     {
@@ -198,7 +198,7 @@ namespace alimuradov
     return *items_[size_ - 1];
   }
 
-  Shape & Composite::last() const
+  Shape & Composite::last()
   {
     if (empty())
     {
@@ -216,7 +216,7 @@ namespace alimuradov
     return *items_[index];
   }
 
-  Shape & Composite::at(std::size_t index) const
+  Shape & Composite::at(std::size_t index)
   {
     if (index >= size_)
     {
