@@ -25,6 +25,11 @@ namespace hedeya
   constexpr hedeya::point_t TRIANGLE_FIRST{-6.0, -2.0};
   constexpr hedeya::point_t TRIANGLE_SECOND{-2.0, -2.0};
   constexpr hedeya::point_t TRIANGLE_THIRD{-4.0, 2.0};
+  constexpr hedeya::point_t INNER_RECTANGLE_CENTER{8.0, 0.0};
+  constexpr double INNER_RECTANGLE_WIDTH = 2.0;
+  constexpr double INNER_RECTANGLE_HEIGHT = 2.0;
+  constexpr hedeya::point_t INNER_CIRCLE_CENTER{8.0, 4.0};
+  constexpr double INNER_CIRCLE_RADIUS = 1.0;
   constexpr int OUTPUT_PRECISION = 2;
 
   void printComposite(const hedeya::CompositeShape& composite, const char* title)
@@ -51,6 +56,11 @@ int main()
   shapes.append(hedeya::Rectangle(RECTANGLE_CENTER, RECTANGLE_WIDTH, RECTANGLE_HEIGHT));
   shapes.append(hedeya::Circle(CIRCLE_CENTER, CIRCLE_RADIUS));
   shapes.add(1, hedeya::Triangle(TRIANGLE_FIRST, TRIANGLE_SECOND, TRIANGLE_THIRD));
+
+  hedeya::CompositeShape inner;
+  inner.append(hedeya::Rectangle(INNER_RECTANGLE_CENTER, INNER_RECTANGLE_WIDTH, INNER_RECTANGLE_HEIGHT));
+  inner.append(hedeya::Circle(INNER_CIRCLE_CENTER, INNER_CIRCLE_RADIUS));
+  shapes.append(inner);
 
   std::cout << std::fixed << std::setprecision(OUTPUT_PRECISION);
   printComposite(shapes, "Composite shape before scaling:");
