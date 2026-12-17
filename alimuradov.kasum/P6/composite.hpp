@@ -1,7 +1,7 @@
 #ifndef COMPOSITE_HPP
 #define COMPOSITE_HPP
 
-#include "shape.hpp"
+#include "../common/shape.hpp"
 #include <cstddef>
 
 namespace alimuradov
@@ -28,12 +28,12 @@ namespace alimuradov
     void add(const Shape & shape, std::size_t index);
 
     const Shape & first() const;
-    Shape & first();
+    Shape & first() const;
     const Shape & last() const;
-    Shape & last();
+    Shape & last() const;
 
     const Shape & at(std::size_t index) const;
-    Shape & at(std::size_t index);
+    Shape & at(std::size_t index) const;
 
     const Shape & get(std::size_t index) const;
     Shape & get(std::size_t index);
@@ -46,7 +46,7 @@ namespace alimuradov
     std::size_t size() const noexcept;
     bool empty() const noexcept;
 
-    void reserve(std::size_t newCap);
+    void reserve(std::size_t new_cap);
     void shrink();
     std::size_t capacity() const noexcept;
 
