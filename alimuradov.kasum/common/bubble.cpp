@@ -7,8 +7,8 @@ namespace alimuradov
   constexpr double pi = 3.14159265358979323846;
   constexpr double two = 2.0;
 
-  Bubble::Bubble(const point_t &center, double radius, const point_t &inner)
-      : data_{radius, center, inner}
+  Bubble::Bubble(const point_t &center, double radius, const point_t &inner):
+    data_{radius, center, inner}
   {
     if (radius <= 0.0)
     {
