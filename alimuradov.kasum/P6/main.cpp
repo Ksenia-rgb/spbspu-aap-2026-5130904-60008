@@ -24,13 +24,16 @@ namespace alimuradov
   {
     const rectangle_t fr = shape.getFrameRect();
     os << "  area      = " << shape.getArea() << "\n"
-       << "  frameRect = { w = " << fr.width << ", h = " << fr.height << ", pos = (" << fr.pos.x << "; "
+       << "  frameRect = { w = " << fr.width
+       << ", h = " << fr.height
+       << ", pos = (" << fr.pos.x << "; "
        << fr.pos.y << ") }\n";
   }
 
   void printComposite(const Composite & c, std::ostream & os)
   {
-    os << "Composite size = " << c.size() << ", capacity = " << c.capacity() << "\n";
+    os << "Composite size = " << c.size()
+       << ", capacity = " << c.capacity() << "\n";
     for (std::size_t i = 0; i < c.size(); ++i)
     {
       os << "  #" << (i + 1) << ":\n";
@@ -38,7 +41,9 @@ namespace alimuradov
     }
     os << "  TOTAL area     = " << c.getArea() << "\n";
     const rectangle_t fr = c.getFrameRect();
-    os << "  Common frameRect = { w = " << fr.width << ", h = " << fr.height << ", pos = (" << fr.pos.x << "; "
+    os << "  Common frameRect = { w = " << fr.width
+       << ", h = " << fr.height
+       << ", pos = (" << fr.pos.x << "; "
        << fr.pos.y << ") }\n";
   }
 
@@ -59,10 +64,10 @@ int main()
 {
   using namespace alimuradov;
 
-  Circle c1(circle1_radius);
-  Circle c2(circle2_pos, circle2_radius);
-  Bubble b1(bubble1_center, bubble1_radius, bubble1_inner);
-  Bubble b2(bubble2_center, bubble2_radius, bubble2_inner);
+  const Circle c1(circle1_radius);
+  const Circle c2(circle2_pos, circle2_radius);
+  const Bubble b1(bubble1_center, bubble1_radius, bubble1_inner);
+  const Bubble b2(bubble2_center, bubble2_radius, bubble2_inner);
 
   Composite comp;
   comp.append(c1);
