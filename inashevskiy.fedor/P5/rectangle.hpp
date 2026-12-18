@@ -3,24 +3,22 @@
 
 #include "shape.hpp"
 
-namespace inashevskiy
-{
+namespace inashevskiy {
 
-    class Rectangle : public Shape
-    {
-    public:
-        Rectangle(double width, double height, const point_t& pos);
+class Rectangle : public Shape {
+public:
+  Rectangle(double width, double height, const point_t &pos);
 
-        double getArea() const override;
-        rectangle_t getFrameRect() const override;
-        void move(const point_t& pos) override;
-        void move(double dx, double dy) override;
-        void scale(double k) override;
+  double getArea() const override;
+  rectangle_t getFrameRect() const override;
+  void move(const point_t &pos) override;
+  void move(double dx, double dy) override;
+  void scale(double k) override;
 
-    private:
-        double width_, height_;
-        point_t center_;
-    };
+private:
+  double width_, height_;
+  point_t center_;
+};
 
 }
 
