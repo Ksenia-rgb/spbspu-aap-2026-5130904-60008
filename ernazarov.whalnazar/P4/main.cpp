@@ -1,7 +1,7 @@
-#include <cstdio>
 #include <cstdlib>
 #include <cstring>
 #include <iostream>
+#include <new>
 
 namespace ernazarov
 {
@@ -21,30 +21,59 @@ namespace ernazarov
 
 int main()
 {
-  const int MAX_LENGTH = 1024;
-  char text[MAX_LENGTH] = {};
-  int length = 0;
-  int symbol = std::getchar();
+  const std::size_t INITIAL_CAPACITY = 16;
+  std::size_t capacity = INITIAL_CAPACITY;
+  std::size_t length = 0;
+  char* text = new (std::nothrow) char[capacity];
 
-  if (symbol == EOF)
+  if (text == nullptr)
   {
+    std::cerr << "error: failed to allocate memory\n";
+    return EXIT_FAILURE;
+  }
+
+  std::cin >> std::noskipws;
+
+  char symbol = '\0';
+  if (!(std::cin >> symbol))
+  {
+    delete[] text;
     std::cerr << "error: the input string is empty\n";
     return EXIT_FAILURE;
   }
 
-  while (symbol != '\n' && symbol != EOF)
+  while (symbol != '\n')
   {
-    if (length == MAX_LENGTH - 1)
+    if (length + 2 > capacity)
     {
-      std::cerr << "error: the input string does not fit into the buffer\n";
-      return EXIT_FAILURE;
+      const std::size_t new_capacity = capacity * 2;
+      char* new_text = new (std::nothrow) char[new_capacity];
+
+      if (new_text == nullptr)
+      {
+        delete[] text;
+        std::cerr << "error: failed to allocate memory\n";
+        return EXIT_FAILURE;
+      }
+
+      std::memcpy(new_text, text, length);
+      delete[] text;
+      text = new_text;
+      capacity = new_capacity;
     }
 
-    text[length] = static_cast< char >(symbol);
+    text[length] = symbol;
     ++length;
-    symbol = std::getchar();
+
+    if (!(std::cin >> symbol))
+    {
+      break;
+    }
   }
 
+  text[length] = '\0';
+
   std::cout << ernazarov::hasCommonCharacters(text, "abs") << '\n';
+  delete[] text;
   return EXIT_SUCCESS;
 }
