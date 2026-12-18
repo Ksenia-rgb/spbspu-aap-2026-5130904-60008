@@ -3,26 +3,25 @@
 #include "xquare.hpp"
 #include "rectangle.hpp"
 
-void printShapes(shapes::Shape * shapes[], int count)
+void printShapes(shapes::Shape* shapes[], int count)
 {
   for (int i = 0; i < count; ++i)
   {
     shapes::rectangle_t frame = shapes[i]->getFrameRect();
     std::cout << "Shape " << (i + 1) << ":\n";
     std::cout << "  Area: " << shapes[i]->getArea() << "\n";
-    std::cout << "  Frame: width=" << frame.width
-              << ", height=" << frame.height
-              << ", center=(" << frame.pos.x << ", " << frame.pos.y << ")\n";
+    std::cout << "  Frame: width=" << frame.width << ", height=" << frame.height << ", center=(" << frame.pos.x << ", "
+              << frame.pos.y << ")\n";
   }
 }
 
-void printOverallInfo(shapes::Shape * shapes[], int count)
+void printOverallInfo(shapes::Shape* shapes[], int count)
 {
   double totalArea = 0.0;
-  double minX = std::numeric_limits<double>::max();
-  double maxX = std::numeric_limits<double>::lowest();
-  double minY = std::numeric_limits<double>::max();
-  double maxY = std::numeric_limits<double>::lowest();
+  double minX = std::numeric_limits< double >::max();
+  double maxX = std::numeric_limits< double >::lowest();
+  double minY = std::numeric_limits< double >::max();
+  double maxY = std::numeric_limits< double >::lowest();
 
   for (int i = 0; i < count; ++i)
   {
@@ -34,7 +33,7 @@ void printOverallInfo(shapes::Shape * shapes[], int count)
     double bottom = frame.pos.y - (frame.height / 2.0);
     double top = frame.pos.y + (frame.height / 2.0);
 
-   if (left < minX)
+    if (left < minX)
     {
       minX = left;
     }
@@ -52,13 +51,11 @@ void printOverallInfo(shapes::Shape * shapes[], int count)
     }
   }
   std::cout << "Overall total area: " << totalArea << "\n";
-  std::cout << "Overall frame: width=" << (maxX - minX)
-            << ", height=" << (maxY - minY)
-            << ", center=(" << ((maxX + minX) / 2.0)
-            << ", " << ((maxY + minY) / 2.0) << ")\n\n";
+  std::cout << "Overall frame: width=" << (maxX - minX) << ", height=" << (maxY - minY) << ", center=("
+            << ((maxX + minX) / 2.0) << ", " << ((maxY + minY) / 2.0) << ")\n\n";
 }
 
-void scaleShapes(shapes::Shape * shapes[], int count, const shapes::point_t & center, double coefficient)
+void scaleShapes(shapes::Shape* shapes[], int count, const shapes::point_t& center, double coefficient)
 {
   for (int i = 0; i < count; ++i)
   {
@@ -72,7 +69,7 @@ void scaleShapes(shapes::Shape * shapes[], int count, const shapes::point_t & ce
   }
 }
 
-void cleanup(shapes::Shape * shapes[], int count)
+void cleanup(shapes::Shape* shapes[], int count)
 {
   for (int i = 0; i < count; ++i)
   {
@@ -83,7 +80,7 @@ void cleanup(shapes::Shape * shapes[], int count)
 int main()
 {
   const int shapeCount = 3;
-  shapes::Shape * shapes[shapeCount];
+  shapes::Shape* shapes[shapeCount];
 
   try
   {
@@ -91,7 +88,7 @@ int main()
     shapes[1] = new shapes::Xquare(4.0, {5.0, 5.0});
     shapes[2] = new shapes::Rectangle(8.0, 6.0, {2.0, 2.0});
   }
-  catch (const std::exception & e)
+  catch (const std::exception& e)
   {
     std::cerr << "Error creating shapes: " << e.what() << "\n";
     return 1;
