@@ -128,7 +128,7 @@ int main()
     bulgakov::Rectangle rectangle(kRectangleWidth, kRectangleHeight, bulgakov::point_t{0.0, 0.0});
 
     bulgakov::Diamond diamond(
-        kDiamondHorizontalDiagonal, kDiamondVerticalDiagonal, bulgakov::point_t{kDiamondX, kDiamondY});
+      kDiamondHorizontalDiagonal, kDiamondVerticalDiagonal, bulgakov::point_t{kDiamondX, kDiamondY});
 
     bulgakov::Quare quare(kQuareSide, bulgakov::point_t{kQuareX, kQuareY});
 
