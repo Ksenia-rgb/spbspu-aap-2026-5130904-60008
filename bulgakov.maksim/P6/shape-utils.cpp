@@ -26,6 +26,15 @@ namespace bulgakov
         throw std::invalid_argument("Coordinates must be finite");
       }
     }
+
+    double calculateTotalArea(const CompositeShape &shapes, std::size_t index)
+    {
+      if (index == shapes.size())
+      {
+        return 0.0;
+      }
+      return shapes.get(index).getArea() + calculateTotalArea(shapes, index + 1);
+    }
   }
 
   rectangle_t getTotalFrame(const CompositeShape &shapes)
@@ -50,7 +59,11 @@ namespace bulgakov
       top = std::max(top, frame.pos.y + frame.height / kTwo);
     }
 
-    return rectangle_t{right - left, top - bottom, point_t{(left + right) / kTwo, (bottom + top) / kTwo}};
+    return rectangle_t{
+      right - left,
+      top - bottom,
+      point_t{(left + right) / kTwo, (bottom + top) / kTwo}
+    };
   }
 
   void scaleAbout(Shape &shape, point_t pivot, double coefficient)
@@ -59,7 +72,10 @@ namespace bulgakov
     requirePositive(coefficient, "Scale coefficient must be positive and finite");
 
     const point_t before = shape.getFrameRect().pos;
-    const point_t target{pivot.x + coefficient * (before.x - pivot.x), pivot.y + coefficient * (before.y - pivot.y)};
+    const point_t target{
+      pivot.x + coefficient * (before.x - pivot.x),
+      pivot.y + coefficient * (before.y - pivot.y)
+    };
     requirePoint(target);
 
     shape.scale(coefficient);
@@ -79,22 +95,22 @@ namespace bulgakov
 
   void printFrame(std::ostream &out, rectangle_t frame)
   {
-    out << '(' << frame.width << ", " << frame.height << ", " << frame.pos.x << ", " << frame.pos.y << ')';
+    out << '(' << frame.width << ", " << frame.height << ", "
+        << frame.pos.x << ", " << frame.pos.y << ')';
   }
 
   void printShapes(std::ostream &out, const CompositeShape &shapes)
   {
-    double total_area = 0.0;
     for (std::size_t i = 0; i < shapes.size(); ++i)
     {
       const Shape &shape = shapes.get(i);
       const double area = shape.getArea();
-      total_area += area;
       out << i + 1 << ": area=" << area << " frame=";
       printFrame(out, shape.getFrameRect());
       out << '\n';
     }
 
+    const double total_area = calculateTotalArea(shapes, 0);
     out << "TOTAL area=" << total_area << " frame=";
     printFrame(out, getTotalFrame(shapes));
     out << '\n';

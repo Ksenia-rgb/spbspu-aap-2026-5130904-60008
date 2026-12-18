@@ -9,9 +9,9 @@
 #include "polymorphic-composite-shape.hpp"
 #include "shape-utils.hpp"
 
-#include "diamond.hpp"
-#include "rectangle.hpp"
-#include "square.hpp"
+#include "../common/diamond.hpp"
+#include "../common/rectangle.hpp"
+#include "../common/square.hpp"
 
 int main()
 {
@@ -35,11 +35,11 @@ int main()
 
     bulgakov::CompositeShape middle_items;
     middle_items.append(square);
-    middle_items.append(static_cast< const bulgakov::Shape & >(inner_composite));
+    middle_items.append(static_cast<const bulgakov::Shape &>(inner_composite));
     bulgakov::PolymorphicCompositeShape middle_composite(std::move(middle_items));
 
     bulgakov::CompositeShape shapes;
-    shapes.append(static_cast< const bulgakov::Shape & >(middle_composite));
+    shapes.append(static_cast<const bulgakov::Shape &>(middle_composite));
     shapes.append(rectangle);
 
     std::cout << std::fixed << std::setprecision(kPrecision);
@@ -53,8 +53,12 @@ int main()
       std::cerr << "ERROR: enter three numbers: x y k\n";
       return 1;
     }
-    std::string trailing_input;
-    std::getline(std::cin, trailing_input);
+    const std::string trailing_input = []()
+    {
+      std::string input;
+      std::getline(std::cin, input);
+      return input;
+    }();
     if (trailing_input.find_first_not_of(" \t\r") != std::string::npos)
     {
       throw std::invalid_argument("Unexpected characters after scale parameters");

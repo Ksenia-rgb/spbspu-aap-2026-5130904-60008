@@ -4,7 +4,7 @@
 #include <iosfwd>
 
 #include "composite-shape.hpp"
-#include "shape.hpp"
+#include "../common/shape.hpp"
 
 namespace bulgakov
 {

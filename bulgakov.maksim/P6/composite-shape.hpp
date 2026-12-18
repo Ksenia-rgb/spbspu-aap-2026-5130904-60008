@@ -2,7 +2,7 @@
 #define COMPOSITE_SHAPE_HPP
 
 #include <cstddef>
-#include "shape.hpp"
+#include "../common/shape.hpp"
 
 namespace bulgakov
 {
@@ -85,6 +85,7 @@ namespace bulgakov
     std::size_t capacity_;
 
     bool containsAddress(const Shape *shape) const noexcept;
+    void reserveForAdditional(std::size_t count);
     void insertClones(std::size_t index, Shape *const *items, std::size_t count);
     void insertOwned(std::size_t index, Shape *const *items, std::size_t count);
     std::size_t mergeClonesAt(std::size_t index, Shape *const *items, std::size_t count);

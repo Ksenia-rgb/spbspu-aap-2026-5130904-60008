@@ -1,6 +1,7 @@
 #include "composite-shape.hpp"
 
 #include <limits>
+#include <memory>
 #include <stdexcept>
 #include <utility>
 
@@ -178,6 +179,15 @@ namespace bulgakov
     return capacity_;
   }
 
+  void CompositeShape::reserveForAdditional(std::size_t count)
+  {
+    if (count > std::numeric_limits<std::size_t>::max() - size_)
+    {
+      throw std::length_error("CompositeShape is too large");
+    }
+    reserve(size_ + count);
+  }
+
   void CompositeShape::insertOwned(std::size_t index, Shape *const *items, std::size_t count)
   {
     if (index > size_)
@@ -188,7 +198,7 @@ namespace bulgakov
     {
       return;
     }
-    if (count > std::numeric_limits< std::size_t >::max() - size_)
+    if (count > std::numeric_limits<std::size_t>::max() - size_)
     {
       throw std::length_error("CompositeShape is too large");
     }
@@ -305,16 +315,11 @@ namespace bulgakov
     {
       throw std::out_of_range("Insertion index is out of range");
     }
-    Shape *copy = shape.clone();
-    try
-    {
-      insertOwned(index, &copy, 1);
-    }
-    catch (...)
-    {
-      delete copy;
-      throw;
-    }
+    std::unique_ptr<Shape> copy(shape.clone());
+    reserveForAdditional(1);
+    Shape *owned_shape = copy.get();
+    insertOwned(index, &owned_shape, 1);
+    copy.release();
   }
 
   void CompositeShape::add(std::size_t index, Shape *shape)
@@ -331,7 +336,11 @@ namespace bulgakov
     {
       throw std::invalid_argument("CompositeShape already owns this shape");
     }
-    insertOwned(index, &shape, 1);
+    std::unique_ptr<Shape> owned_shape(shape);
+    reserveForAdditional(1);
+    Shape *stored_shape = owned_shape.get();
+    insertOwned(index, &stored_shape, 1);
+    owned_shape.release();
   }
 
   void CompositeShape::add(std::size_t index, const CompositeShape &other)
@@ -344,6 +353,7 @@ namespace bulgakov
     {
       return;
     }
+    reserveForAdditional(other.size_);
     insertClones(index, other.shapes_, other.size_);
   }
 
@@ -360,8 +370,8 @@ namespace bulgakov
 
     for (std::size_t i = 0; i < other.size_; ++i)
     {
-      if (other.shapes_[i] == nullptr || containsAddress(other.shapes_[i])
-          || appearsBefore(other.shapes_, i, other.shapes_[i]))
+      if (other.shapes_[i] == nullptr || containsAddress(other.shapes_[i]) ||
+          appearsBefore(other.shapes_, i, other.shapes_[i]))
       {
         throw std::invalid_argument("Cannot transfer repeated or null shape pointers with add");
       }
@@ -415,6 +425,7 @@ namespace bulgakov
         copies[copied] = candidate->clone();
         ++copied;
       }
+      reserveForAdditional(copied);
       insertOwned(index, copies, copied);
       delete[] copies;
       return duplicates;
@@ -453,6 +464,7 @@ namespace bulgakov
         unique_items[unique_count++] = candidate;
       }
 
+      reserveForAdditional(unique_count);
       insertOwned(index, unique_items, unique_count);
       delete[] unique_items;
       delete[] other.shapes_;
@@ -490,7 +502,6 @@ namespace bulgakov
 
   std::size_t CompositeShape::merge()
   {
-    std::size_t write_index = 0;
     std::size_t duplicates = 0;
     for (std::size_t read_index = 0; read_index < size_; ++read_index)
     {
@@ -500,10 +511,10 @@ namespace bulgakov
       }
       else
       {
-        shapes_[write_index++] = shapes_[read_index];
+        shapes_[read_index - duplicates] = shapes_[read_index];
       }
     }
-    size_ = write_index;
+    size_ -= duplicates;
     return duplicates;
   }
 
@@ -568,7 +579,11 @@ namespace bulgakov
     {
       return 1;
     }
-    insertOwned(index, &shape, 1);
+    std::unique_ptr<Shape> owned_shape(shape);
+    reserveForAdditional(1);
+    Shape *stored_shape = owned_shape.get();
+    insertOwned(index, &stored_shape, 1);
+    owned_shape.release();
     return 0;
   }
 
@@ -614,7 +629,7 @@ namespace bulgakov
     {
       throw std::out_of_range("CompositeShape is empty");
     }
-    return *shapes_[size_ - 1];
+    return at(size_ - 1);
   }
 
   const Shape &CompositeShape::last() const
@@ -642,7 +657,7 @@ namespace bulgakov
     {
       throw std::out_of_range("CompositeShape index is out of range");
     }
-    return *shapes_[index];
+    return get(index);
   }
 
   const Shape &CompositeShape::at(std::size_t index) const

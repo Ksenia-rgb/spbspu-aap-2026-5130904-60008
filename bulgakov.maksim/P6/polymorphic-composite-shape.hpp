@@ -2,7 +2,7 @@
 #define POLYMORPHIC_COMPOSITE_SHAPE_HPP
 
 #include "composite-shape.hpp"
-#include "shape.hpp"
+#include "../common/shape.hpp"
 
 namespace bulgakov
 {

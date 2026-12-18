@@ -40,7 +40,8 @@ namespace bulgakov
 
   void Square::move(double dx, double dy)
   {
-    if (!std::isfinite(dx) || !std::isfinite(dy) || !std::isfinite(center_.x + dx) || !std::isfinite(center_.y + dy))
+    if (!std::isfinite(dx) || !std::isfinite(dy) ||
+        !std::isfinite(center_.x + dx) || !std::isfinite(center_.y + dy))
     {
       throw std::invalid_argument("Square offset must be finite");
     }
