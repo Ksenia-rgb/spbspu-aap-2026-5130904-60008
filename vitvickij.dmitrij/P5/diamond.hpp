@@ -3,7 +3,7 @@
 
 #include "shape.hpp"
 
-namespace dmitrij
+namespace vitvickij
 {
   class Diamond: public Shape
   {

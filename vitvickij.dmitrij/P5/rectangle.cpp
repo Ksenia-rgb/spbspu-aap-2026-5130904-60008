@@ -3,30 +3,29 @@
 #include <cmath>
 #include <stdexcept>
 
-namespace
+namespace vitvickij
 {
-  const double zero = 0.0;
-  const double half = 2.0;
-
-  void validateDimension(double value)
+  namespace
   {
-    if (!std::isfinite(value) || value <= zero)
+    const double zero = 0.0;
+
+    void validateDimension(double value)
     {
-      throw std::invalid_argument("Rectangle dimensions must be positive and finite");
+      if (!std::isfinite(value) || value <= zero)
+      {
+        throw std::invalid_argument("Rectangle dimensions must be positive and finite");
+      }
+    }
+
+    void validateFactor(double factor)
+    {
+      if (!std::isfinite(factor) || factor <= zero)
+      {
+        throw std::invalid_argument("Scale factor must be positive and finite");
+      }
     }
   }
 
-  void validateFactor(double factor)
-  {
-    if (!std::isfinite(factor) || factor <= zero)
-    {
-      throw std::invalid_argument("Scale factor must be positive and finite");
-    }
-  }
-}
-
-namespace dmitrij
-{
   Rectangle::Rectangle(const point_t & center, double width, double height):
     center_(center),
     width_(width),

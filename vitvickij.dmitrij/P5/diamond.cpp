@@ -3,22 +3,22 @@
 #include <cmath>
 #include <stdexcept>
 
-namespace
+namespace vitvickij
 {
-  constexpr double zero = 0.0;
-  constexpr double half = 0.5;
-
-  void validatePositive(double value, const char* message)
+  namespace
   {
-    if (!std::isfinite(value) || value <= zero)
+    constexpr double zero = 0.0;
+    constexpr double half = 0.5;
+
+    void validatePositive(double value, const char* message)
     {
-      throw std::invalid_argument(message);
+      if (!std::isfinite(value) || value <= zero)
+      {
+        throw std::invalid_argument(message);
+      }
     }
   }
-}
 
-namespace dmitrij
-{
   Diamond::Diamond(const point_t& center, double horizontal_diagonal, double vertical_diagonal):
     center_(center),
     horizontal_diagonal_(horizontal_diagonal),

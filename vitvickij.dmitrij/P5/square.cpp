@@ -3,21 +3,21 @@
 #include <cmath>
 #include <stdexcept>
 
-namespace
+namespace vitvickij
 {
-  constexpr double zero = 0.0;
-
-  void validatePositive(double value, const char* message)
+  namespace
   {
-    if (!std::isfinite(value) || value <= zero)
+    constexpr double zero = 0.0;
+
+    void validatePositive(double value, const char* message)
     {
-      throw std::invalid_argument(message);
+      if (!std::isfinite(value) || value <= zero)
+      {
+        throw std::invalid_argument(message);
+      }
     }
   }
-}
 
-namespace dmitrij
-{
   Square::Square(const point_t& center, double side):
     center_(center),
     side_(side)

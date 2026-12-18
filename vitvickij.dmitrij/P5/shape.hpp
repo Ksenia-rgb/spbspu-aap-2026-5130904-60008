@@ -3,7 +3,7 @@
 
 #include "base-types.hpp"
 
-namespace dmitrij
+namespace vitvickij
 {
   class Shape
   {

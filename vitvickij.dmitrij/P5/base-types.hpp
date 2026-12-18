@@ -1,7 +1,7 @@
 #ifndef BASE_TYPES_HPP
 #define BASE_TYPES_HPP
 
-namespace dmitrij
+namespace vitvickij
 {
   struct point_t
   {
