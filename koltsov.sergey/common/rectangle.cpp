@@ -67,3 +67,8 @@ void koltsov::Rectangle::scale(double k)
   data_.height *= k;
 }
 
+koltsov::Shape* koltsov::Rectangle::clone() const
+{
+  return new Rectangle(*this);
+}
+

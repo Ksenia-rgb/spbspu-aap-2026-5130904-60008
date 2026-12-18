@@ -19,6 +19,8 @@ namespace koltsov
     virtual void move(double dx, double dy) = 0;
 
     virtual void scale(double k) = 0;
+
+    virtual Shape* clone() const = 0;
   };
 }
 
