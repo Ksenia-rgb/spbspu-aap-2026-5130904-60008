@@ -1,5 +1,6 @@
 #include "composite-shape.hpp"
 
+#include <limits>
 #include <stdexcept>
 #include <utility>
 
@@ -20,11 +21,11 @@ namespace bulgakov
       delete[] shapes;
     }
 
-    bool hasAddressInRange(Shape *const *arr, std::size_t count, const Shape *target) noexcept
+    bool appearsBefore(Shape *const *items, std::size_t index, const Shape *shape) noexcept
     {
-      for (std::size_t i = 0; i < count; ++i)
+      for (std::size_t i = 0; i < index; ++i)
       {
-        if (arr[i] == target)
+        if (items[i] == shape)
         {
           return true;
         }
@@ -34,43 +35,54 @@ namespace bulgakov
   }
 
   CompositeShape::CompositeShape():
-  shapes_(nullptr),
-  size_(0),
-  capacity_(0)
+    shapes_(nullptr),
+    size_(0),
+    capacity_(0)
   {}
 
   CompositeShape::CompositeShape(const CompositeShape &other):
-  shapes_(nullptr),
-  size_(0),
-  capacity_(0)
+    shapes_(nullptr),
+    size_(0),
+    capacity_(0)
   {
     if (other.size_ == 0)
     {
       return;
     }
-    Shape **newShapes = new Shape *[other.size_]();
-    std::size_t cloned = 0;
+
+    Shape **copies = new Shape *[other.size_]();
+    std::size_t copied = 0;
     try
     {
-      for (; cloned < other.size_; ++cloned)
+      for (std::size_t i = 0; i < other.size_; ++i)
       {
-        newShapes[cloned] = other.shapes_[cloned]->clone();
+        if (other.shapes_[i] == nullptr)
+        {
+          throw std::logic_error("CompositeShape contains a null pointer");
+        }
+        if (appearsBefore(other.shapes_, i, other.shapes_[i]))
+        {
+          continue;
+        }
+        copies[copied] = other.shapes_[i]->clone();
+        ++copied;
       }
     }
     catch (...)
     {
-      deleteShapesArray(newShapes, cloned);
+      deleteShapesArray(copies, copied);
       throw;
     }
-    shapes_ = newShapes;
-    size_ = other.size_;
+
+    shapes_ = copies;
+    size_ = copied;
     capacity_ = other.size_;
   }
 
   CompositeShape::CompositeShape(CompositeShape &&other) noexcept:
-  shapes_(other.shapes_),
-  size_(other.size_),
-  capacity_(other.capacity_)
+    shapes_(other.shapes_),
+    size_(other.size_),
+    capacity_(other.capacity_)
   {
     other.shapes_ = nullptr;
     other.size_ = 0;
@@ -86,8 +98,8 @@ namespace bulgakov
   {
     if (this != &other)
     {
-      CompositeShape temp(other);
-      swap(temp);
+      CompositeShape copy(other);
+      swap(copy);
     }
     return *this;
   }
@@ -96,8 +108,8 @@ namespace bulgakov
   {
     if (this != &other)
     {
-      CompositeShape temp(std::move(other));
-      swap(temp);
+      CompositeShape moved(std::move(other));
+      swap(moved);
     }
     return *this;
   }
@@ -109,25 +121,32 @@ namespace bulgakov
     std::swap(capacity_, other.capacity_);
   }
 
-  bool CompositeShape::containsAddress(const Shape *ptr) const noexcept
+  bool CompositeShape::containsAddress(const Shape *shape) const noexcept
   {
-    return hasAddressInRange(shapes_, size_, ptr);
+    for (std::size_t i = 0; i < size_; ++i)
+    {
+      if (shapes_[i] == shape)
+      {
+        return true;
+      }
+    }
+    return false;
   }
 
-  void CompositeShape::reserve(std::size_t newCapacity)
+  void CompositeShape::reserve(std::size_t new_capacity)
   {
-    if (newCapacity <= capacity_)
+    if (new_capacity <= capacity_)
     {
       return;
     }
-    Shape **newShapes = new Shape *[newCapacity]();
+    Shape **new_shapes = new Shape *[new_capacity]();
     for (std::size_t i = 0; i < size_; ++i)
     {
-      newShapes[i] = shapes_[i];
+      new_shapes[i] = shapes_[i];
     }
     delete[] shapes_;
-    shapes_ = newShapes;
-    capacity_ = newCapacity;
+    shapes_ = new_shapes;
+    capacity_ = new_capacity;
   }
 
   void CompositeShape::shrink()
@@ -143,13 +162,14 @@ namespace bulgakov
       capacity_ = 0;
       return;
     }
-    Shape **newShapes = new Shape *[size_]();
+
+    Shape **new_shapes = new Shape *[size_]();
     for (std::size_t i = 0; i < size_; ++i)
     {
-      newShapes[i] = shapes_[i];
+      new_shapes[i] = shapes_[i];
     }
     delete[] shapes_;
-    shapes_ = newShapes;
+    shapes_ = new_shapes;
     capacity_ = size_;
   }
 
@@ -158,7 +178,7 @@ namespace bulgakov
     return capacity_;
   }
 
-  void CompositeShape::insertClones(std::size_t index, Shape *const *items, std::size_t count)
+  void CompositeShape::insertOwned(std::size_t index, Shape *const *items, std::size_t count)
   {
     if (index > size_)
     {
@@ -168,49 +188,20 @@ namespace bulgakov
     {
       return;
     }
-
-    Shape **clones = new Shape *[count]();
-    std::size_t created = 0;
-    try
+    if (count > std::numeric_limits<std::size_t>::max() - size_)
     {
-      for (; created < count; ++created)
-      {
-        if (items[created] == nullptr)
-        {
-          throw std::invalid_argument("Cannot insert null shape");
-        }
-        clones[created] = items[created]->clone();
-      }
-      insertOwned(index, clones, count);
-      delete[] clones;
-    }
-    catch (...)
-    {
-      deleteShapesArray(clones, created);
-      throw;
-    }
-  }
-
-  void CompositeShape::insertOwned(std::size_t index, Shape **items, std::size_t count)
-  {
-    if (index > size_)
-    {
-      throw std::out_of_range("Insertion index is out of range");
-    }
-    if (count == 0)
-    {
-      return;
+      throw std::length_error("CompositeShape is too large");
     }
 
     const std::size_t required = size_ + count;
     if (required > capacity_)
     {
-      std::size_t nextCap = (capacity_ == 0) ? 2 : capacity_ + capacity_ / 2 + 1;
-      if (nextCap < required)
+      std::size_t next_capacity = capacity_ == 0 ? 2 : capacity_ + capacity_ / 2 + 1;
+      if (next_capacity < required)
       {
-        nextCap = required;
+        next_capacity = required;
       }
-      reserve(nextCap);
+      reserve(next_capacity);
     }
 
     for (std::size_t i = size_; i > index; --i)
@@ -221,109 +212,33 @@ namespace bulgakov
     {
       shapes_[index + i] = items[i];
     }
-    size_ += count;
+    size_ = required;
   }
 
-  std::size_t CompositeShape::mergeClonesAt(std::size_t index, Shape *const *items, std::size_t count)
+  void CompositeShape::insertClones(std::size_t index, Shape *const *items, std::size_t count)
   {
-    if (index > size_)
-    {
-      throw std::out_of_range("Merge index is out of range");
-    }
-    if (count == 0)
-    {
-      return 0;
-    }
-
-    Shape **uniqueClones = new Shape *[count]();
-    Shape **seenSources = new Shape *[count]();
-    std::size_t uniqueCount = 0;
-    std::size_t duplicates = 0;
-
+    Shape **copies = new Shape *[count]();
+    std::size_t copied = 0;
     try
     {
-      for (std::size_t i = 0; i < count; ++i)
+      for (; copied < count; ++copied)
       {
-        Shape *candidate = items[i];
-        if (candidate == nullptr)
+        if (items[copied] == nullptr)
         {
-          throw std::invalid_argument("Cannot merge null shape");
+          throw std::invalid_argument("Cannot insert a null shape");
         }
-        if (containsAddress(candidate) || hasAddressInRange(seenSources, uniqueCount, candidate))
-        {
-          ++duplicates;
-        }
-        else
-        {
-          seenSources[uniqueCount] = candidate;
-          uniqueClones[uniqueCount] = candidate->clone();
-          ++uniqueCount;
-        }
+        copies[copied] = items[copied]->clone();
       }
-      insertOwned(index, uniqueClones, uniqueCount);
-      delete[] uniqueClones;
-      delete[] seenSources;
-      return duplicates;
+      insertOwned(index, copies, count);
+      delete[] copies;
     }
     catch (...)
     {
-      deleteShapesArray(uniqueClones, uniqueCount);
-      delete[] seenSources;
+      deleteShapesArray(copies, copied);
       throw;
     }
   }
 
-  std::size_t CompositeShape::mergeOwnedAt(
-    std::size_t index, Shape **items, std::size_t count, bool deleteDuplicates)
-  {
-    if (index > size_)
-    {
-      throw std::out_of_range("Merge index is out of range");
-    }
-    if (count == 0)
-    {
-      return 0;
-    }
-
-    Shape **uniqueItems = new Shape *[count]();
-    std::size_t uniqueCount = 0;
-    std::size_t duplicates = 0;
-
-    try
-    {
-      for (std::size_t i = 0; i < count; ++i)
-      {
-        Shape *candidate = items[i];
-        if (candidate == nullptr)
-        {
-          throw std::invalid_argument("Cannot merge null shape");
-        }
-        if (containsAddress(candidate) || hasAddressInRange(uniqueItems, uniqueCount, candidate))
-        {
-          ++duplicates;
-          if (deleteDuplicates)
-          {
-            delete candidate;
-            items[i] = nullptr;
-          }
-        }
-        else
-        {
-          uniqueItems[uniqueCount++] = candidate;
-        }
-      }
-      insertOwned(index, uniqueItems, uniqueCount);
-      delete[] uniqueItems;
-      return duplicates;
-    }
-    catch (...)
-    {
-      delete[] uniqueItems;
-      throw;
-    }
-  }
-
-  // --- append (6 overloads) ---
   void CompositeShape::append(const Shape &shape)
   {
     add(size_, shape);
@@ -354,7 +269,6 @@ namespace bulgakov
     return add(size_, other);
   }
 
-  // --- preappend (6 overloads) ---
   void CompositeShape::preappend(const Shape &shape)
   {
     add(0, shape);
@@ -385,21 +299,20 @@ namespace bulgakov
     return add(0, other);
   }
 
-  // --- add (6 overloads) ---
   void CompositeShape::add(std::size_t index, const Shape &shape)
   {
     if (index > size_)
     {
-      throw std::out_of_range("Index is out of range");
+      throw std::out_of_range("Insertion index is out of range");
     }
-    Shape *cloned = shape.clone();
+    Shape *copy = shape.clone();
     try
     {
-      insertOwned(index, &cloned, 1);
+      insertOwned(index, &copy, 1);
     }
     catch (...)
     {
-      delete cloned;
+      delete copy;
       throw;
     }
   }
@@ -412,35 +325,23 @@ namespace bulgakov
     }
     if (index > size_)
     {
-      delete shape;
-      throw std::out_of_range("Index is out of range");
+      throw std::out_of_range("Insertion index is out of range");
     }
     if (containsAddress(shape))
     {
-      throw std::invalid_argument("Cannot transfer ownership of an already owned pointer");
+      throw std::invalid_argument("CompositeShape already owns this shape");
     }
-    try
-    {
-      insertOwned(index, &shape, 1);
-    }
-    catch (...)
-    {
-      delete shape;
-      throw;
-    }
+    insertOwned(index, &shape, 1);
   }
 
   void CompositeShape::add(std::size_t index, const CompositeShape &other)
   {
     if (index > size_)
     {
-      throw std::out_of_range("Index is out of range");
+      throw std::out_of_range("Insertion index is out of range");
     }
-    if (this == &other)
+    if (other.empty())
     {
-      CompositeShape copy(other);
-      insertOwned(index, copy.shapes_, copy.size_);
-      copy.size_ = 0;
       return;
     }
     insertClones(index, other.shapes_, other.size_);
@@ -450,12 +351,22 @@ namespace bulgakov
   {
     if (index > size_)
     {
-      throw std::out_of_range("Index is out of range");
+      throw std::out_of_range("Insertion index is out of range");
     }
-    if (this == &other || other.size_ == 0)
+    if (this == &other || other.empty())
     {
       return;
     }
+
+    for (std::size_t i = 0; i < other.size_; ++i)
+    {
+      if (other.shapes_[i] == nullptr || containsAddress(other.shapes_[i]) ||
+          appearsBefore(other.shapes_, i, other.shapes_[i]))
+      {
+        throw std::invalid_argument("Cannot transfer repeated or null shape pointers with add");
+      }
+    }
+
     insertOwned(index, other.shapes_, other.size_);
     delete[] other.shapes_;
     other.shapes_ = nullptr;
@@ -465,10 +376,6 @@ namespace bulgakov
 
   CompositeShape CompositeShape::add(std::size_t index, const Shape &shape) const
   {
-    if (index > size_)
-    {
-      throw std::out_of_range("Index is out of range");
-    }
     CompositeShape result(*this);
     result.add(index, shape);
     return result;
@@ -476,16 +383,91 @@ namespace bulgakov
 
   CompositeShape CompositeShape::add(std::size_t index, const CompositeShape &other) const
   {
-    if (index > size_)
-    {
-      throw std::out_of_range("Index is out of range");
-    }
     CompositeShape result(*this);
     result.add(index, other);
     return result;
   }
 
-  // --- merge (6 overloads + 2 parameterless) ---
+  std::size_t CompositeShape::mergeClonesAt(std::size_t index, Shape *const *items, std::size_t count)
+  {
+    if (index > size_)
+    {
+      throw std::out_of_range("Merge index is out of range");
+    }
+    Shape **copies = new Shape *[count]();
+    std::size_t copied = 0;
+    std::size_t duplicates = 0;
+
+    try
+    {
+      for (std::size_t i = 0; i < count; ++i)
+      {
+        Shape *candidate = items[i];
+        if (candidate == nullptr)
+        {
+          throw std::invalid_argument("Cannot merge a null shape");
+        }
+        if (containsAddress(candidate) || appearsBefore(items, i, candidate))
+        {
+          ++duplicates;
+          continue;
+        }
+        copies[copied] = candidate->clone();
+        ++copied;
+      }
+      insertOwned(index, copies, copied);
+      delete[] copies;
+      return duplicates;
+    }
+    catch (...)
+    {
+      deleteShapesArray(copies, copied);
+      throw;
+    }
+  }
+
+  std::size_t CompositeShape::mergeOwnedAt(std::size_t index, CompositeShape &other)
+  {
+    if (index > size_)
+    {
+      throw std::out_of_range("Merge index is out of range");
+    }
+    Shape **unique_items = new Shape *[other.size_]();
+    std::size_t unique_count = 0;
+    std::size_t duplicates = 0;
+
+    try
+    {
+      for (std::size_t i = 0; i < other.size_; ++i)
+      {
+        Shape *candidate = other.shapes_[i];
+        if (candidate == nullptr)
+        {
+          throw std::invalid_argument("Cannot merge a null shape");
+        }
+        if (containsAddress(candidate) || appearsBefore(other.shapes_, i, candidate))
+        {
+          ++duplicates;
+          continue;
+        }
+        unique_items[unique_count++] = candidate;
+      }
+
+      insertOwned(index, unique_items, unique_count);
+      delete[] unique_items;
+      delete[] other.shapes_;
+      other.shapes_ = nullptr;
+      other.size_ = 0;
+      other.capacity_ = 0;
+      return duplicates;
+    }
+    catch (...)
+    {
+      delete[] unique_items;
+      throw;
+    }
+  }
+
   std::size_t CompositeShape::merge(const Shape &shape)
   {
     return mergeAt(size_, shape);
@@ -506,17 +488,38 @@ namespace bulgakov
     return mergeAt(size_, std::move(other));
   }
 
-  CompositeShape CompositeShape::merge(const Shape &shape, std::size_t *removed) const
+  std::size_t CompositeShape::merge()
   {
-    return mergeAt(size_, shape, removed);
+    std::size_t write_index = 0;
+    std::size_t duplicates = 0;
+    for (std::size_t read_index = 0; read_index < size_; ++read_index)
+    {
+      if (appearsBefore(shapes_, read_index, shapes_[read_index]))
+      {
+        ++duplicates;
+      }
+      else
+      {
+        shapes_[write_index++] = shapes_[read_index];
+      }
+    }
+    size_ = write_index;
+    return duplicates;
   }
 
-  CompositeShape CompositeShape::merge(const CompositeShape &other, std::size_t *removed) const
+  std::size_t CompositeShape::merge() const
   {
-    return mergeAt(size_, other, removed);
+    std::size_t duplicates = 0;
+    for (std::size_t i = 0; i < size_; ++i)
+    {
+      if (appearsBefore(shapes_, i, shapes_[i]))
+      {
+        ++duplicates;
+      }
+    }
+    return duplicates;
   }
 
-  // --- premerge (6 overloads) ---
   std::size_t CompositeShape::premerge(const Shape &shape)
   {
     return mergeAt(0, shape);
@@ -537,22 +540,11 @@ namespace bulgakov
     return mergeAt(0, std::move(other));
   }
 
-  CompositeShape CompositeShape::premerge(const Shape &shape, std::size_t *removed) const
-  {
-    return mergeAt(0, shape, removed);
-  }
-
-  CompositeShape CompositeShape::premerge(const CompositeShape &other, std::size_t *removed) const
-  {
-    return mergeAt(0, other, removed);
-  }
-
-  // --- mergeAt (6 overloads) ---
   std::size_t CompositeShape::mergeAt(std::size_t index, const Shape &shape)
   {
     if (index > size_)
     {
-      throw std::out_of_range("Index is out of range");
+      throw std::out_of_range("Merge index is out of range");
     }
     if (containsAddress(&shape))
     {
@@ -570,25 +562,13 @@ namespace bulgakov
     }
     if (index > size_)
     {
-      if (!containsAddress(shape))
-      {
-        delete shape;
-      }
-      throw std::out_of_range("Index is out of range");
+      throw std::out_of_range("Merge index is out of range");
     }
     if (containsAddress(shape))
     {
       return 1;
     }
-    try
-    {
-      insertOwned(index, &shape, 1);
-    }
-    catch (...)
-    {
-      delete shape;
-      throw;
-    }
+    insertOwned(index, &shape, 1);
     return 0;
   }
 
@@ -596,7 +576,7 @@ namespace bulgakov
   {
     if (index > size_)
     {
-      throw std::out_of_range("Index is out of range");
+      throw std::out_of_range("Merge index is out of range");
     }
     if (this == &other)
     {
@@ -609,213 +589,124 @@ namespace bulgakov
   {
     if (index > size_)
     {
-      throw std::out_of_range("Index is out of range");
+      throw std::out_of_range("Merge index is out of range");
     }
     if (this == &other)
     {
       return other.size_;
     }
-    if (other.size_ == 0)
-    {
-      return 0;
-    }
-    const std::size_t removed = mergeOwnedAt(index, other.shapes_, other.size_, true);
-    delete[] other.shapes_;
-    other.shapes_ = nullptr;
-    other.size_ = 0;
-    other.capacity_ = 0;
-    return removed;
+    return mergeOwnedAt(index, other);
   }
 
-  CompositeShape CompositeShape::mergeAt(
-    std::size_t index, const Shape &shape, std::size_t *removed) const
+  Shape &CompositeShape::first()
+  {
+    return at(0);
+  }
+
+  const Shape &CompositeShape::first() const
+  {
+    return at(0);
+  }
+
+  Shape &CompositeShape::last()
+  {
+    if (empty())
     {
-      if (index > size_)
-      {
-        throw std::out_of_range("Index is out of range");
-      }
-      CompositeShape result(*this);
-      const std::size_t count = containsAddress(&shape) ? 1 : 0;
-      if (count == 0)
-      {
-        result.add(index, shape);
-      }
-      if (removed != nullptr)
-      {
-        *removed = count;
-      }
-      return result;
+      throw std::out_of_range("CompositeShape is empty");
     }
+    return *shapes_[size_ - 1];
+  }
 
-    CompositeShape CompositeShape::mergeAt(
-      std::size_t index, const CompositeShape &other, std::size_t *removed) const
-      {
-        if (index > size_)
-        {
-          throw std::out_of_range("Index is out of range");
-        }
-        CompositeShape result(*this);
-        std::size_t count = 0;
-        if (this == &other)
-        {
-          count = other.size_;
-        }
-        else
-        {
-          for (std::size_t i = 0; i < other.size_; ++i)
-          {
-            if (containsAddress(other.shapes_[i]))
-            {
-              ++count;
-            }
-          }
-          count += result.mergeClonesAt(index, other.shapes_, other.size_);
-        }
-        if (removed != nullptr)
-        {
-          *removed = count;
-        }
-        return result;
-      }
+  const Shape &CompositeShape::last() const
+  {
+    if (empty())
+    {
+      throw std::out_of_range("CompositeShape is empty");
+    }
+    return *shapes_[size_ - 1];
+  }
 
-      std::size_t CompositeShape::merge()
-      {
-        std::size_t writeIdx = 0;
-        std::size_t removed = 0;
-        for (std::size_t readIdx = 0; readIdx < size_; ++readIdx)
-        {
-          if (hasAddressInRange(shapes_, writeIdx, shapes_[readIdx]))
-          {
-            ++removed;
-          }
-          else
-          {
-            shapes_[writeIdx++] = shapes_[readIdx];
-          }
-        }
-        size_ = writeIdx;
-        return removed;
-      }
+  Shape &CompositeShape::get(std::size_t index) noexcept
+  {
+    return *shapes_[index];
+  }
 
-      CompositeShape CompositeShape::merge(std::size_t *removed) const
-      {
-        CompositeShape result(*this);
-        if (removed != nullptr)
-        {
-          *removed = 0;
-        }
-        return result;
-      }
+  const Shape &CompositeShape::get(std::size_t index) const noexcept
+  {
+    return *shapes_[index];
+  }
 
-      Shape &CompositeShape::first()
-      {
-        return at(0);
-      }
+  Shape &CompositeShape::at(std::size_t index)
+  {
+    if (index >= size_)
+    {
+      throw std::out_of_range("CompositeShape index is out of range");
+    }
+    return *shapes_[index];
+  }
 
-      const Shape &CompositeShape::first() const
-      {
-        return at(0);
-      }
+  const Shape &CompositeShape::at(std::size_t index) const
+  {
+    if (index >= size_)
+    {
+      throw std::out_of_range("CompositeShape index is out of range");
+    }
+    return *shapes_[index];
+  }
 
-      Shape &CompositeShape::last()
-      {
-        if (empty())
-        {
-          throw std::out_of_range("CompositeShape is empty");
-        }
-        return *shapes_[size_ - 1];
-      }
+  void CompositeShape::remove(std::size_t index)
+  {
+    if (index >= size_)
+    {
+      throw std::out_of_range("CompositeShape index is out of range");
+    }
+    delete shapes_[index];
+    for (std::size_t i = index; i + 1 < size_; ++i)
+    {
+      shapes_[i] = shapes_[i + 1];
+    }
+    --size_;
+  }
 
-      const Shape &CompositeShape::last() const
-      {
-        if (empty())
-        {
-          throw std::out_of_range("CompositeShape is empty");
-        }
-        return *shapes_[size_ - 1];
-      }
+  void CompositeShape::dropFirst()
+  {
+    if (empty())
+    {
+      throw std::out_of_range("Cannot dropFirst from an empty CompositeShape");
+    }
+    remove(0);
+  }
 
-      Shape &CompositeShape::get(std::size_t index) noexcept
-      {
-        return *shapes_[index];
-      }
+  void CompositeShape::dropLast()
+  {
+    if (empty())
+    {
+      throw std::out_of_range("Cannot dropLast from an empty CompositeShape");
+    }
+    remove(size_ - 1);
+  }
 
-      const Shape &CompositeShape::get(std::size_t index) const noexcept
-      {
-        return *shapes_[index];
-      }
+  void CompositeShape::clear() noexcept
+  {
+    for (std::size_t i = 0; i < size_; ++i)
+    {
+      delete shapes_[i];
+    }
+    size_ = 0;
+  }
 
-      Shape &CompositeShape::at(std::size_t index)
-      {
-        if (index >= size_)
-        {
-          throw std::out_of_range("CompositeShape index is out of range");
-        }
-        return *shapes_[index];
-      }
+  std::size_t CompositeShape::size() const noexcept
+  {
+    return size_;
+  }
 
-      const Shape &CompositeShape::at(std::size_t index) const
-      {
-        if (index >= size_)
-        {
-          throw std::out_of_range("CompositeShape index is out of range");
-        }
-        return *shapes_[index];
-      }
+  bool CompositeShape::empty() const noexcept
+  {
+    return size_ == 0;
+  }
 
-      void CompositeShape::remove(std::size_t index)
-      {
-        if (index >= size_)
-        {
-          throw std::out_of_range("CompositeShape index is out of range");
-        }
-        delete shapes_[index];
-        for (std::size_t i = index; i + 1 < size_; ++i)
-        {
-          shapes_[i] = shapes_[i + 1];
-        }
-        --size_;
-      }
-
-      void CompositeShape::dropFirst()
-      {
-        if (empty())
-        {
-          throw std::out_of_range("Cannot dropFirst from empty CompositeShape");
-        }
-        remove(0);
-      }
-
-      void CompositeShape::dropLast()
-      {
-        if (empty())
-        {
-          throw std::out_of_range("Cannot dropLast from empty CompositeShape");
-        }
-        remove(size_ - 1);
-      }
-
-      void CompositeShape::clear() noexcept
-      {
-        for (std::size_t i = 0; i < size_; ++i)
-        {
-          delete shapes_[i];
-        }
-        size_ = 0;
-      }
-
-      std::size_t CompositeShape::size() const noexcept
-      {
-        return size_;
-      }
-
-      bool CompositeShape::empty() const noexcept
-      {
-        return size_ == 0;
-      }
-
-      Shape *CompositeShape::getPtr(std::size_t index) const noexcept
-      {
-        return shapes_[index];
-      }
+  Shape *CompositeShape::getPtr(std::size_t index) const noexcept
+  {
+    return shapes_[index];
+  }
 }

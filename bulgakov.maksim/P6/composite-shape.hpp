@@ -16,7 +16,6 @@ namespace bulgakov
 
     CompositeShape &operator=(const CompositeShape &other);
     CompositeShape &operator=(CompositeShape &&other) noexcept;
-
     void swap(CompositeShape &other) noexcept;
 
     void append(const Shape &shape);
@@ -44,31 +43,23 @@ namespace bulgakov
     std::size_t merge(Shape *shape);
     std::size_t merge(const CompositeShape &other);
     std::size_t merge(CompositeShape &&other);
-    CompositeShape merge(const Shape &shape, std::size_t *removed = nullptr) const;
-    CompositeShape merge(const CompositeShape &other, std::size_t *removed = nullptr) const;
+    std::size_t merge();
+    std::size_t merge() const;
 
     std::size_t premerge(const Shape &shape);
     std::size_t premerge(Shape *shape);
     std::size_t premerge(const CompositeShape &other);
     std::size_t premerge(CompositeShape &&other);
-    CompositeShape premerge(const Shape &shape, std::size_t *removed = nullptr) const;
-    CompositeShape premerge(const CompositeShape &other, std::size_t *removed = nullptr) const;
 
     std::size_t mergeAt(std::size_t index, const Shape &shape);
     std::size_t mergeAt(std::size_t index, Shape *shape);
     std::size_t mergeAt(std::size_t index, const CompositeShape &other);
     std::size_t mergeAt(std::size_t index, CompositeShape &&other);
-    CompositeShape mergeAt(std::size_t index, const Shape &shape, std::size_t *removed = nullptr) const;
-    CompositeShape mergeAt(std::size_t index, const CompositeShape &other, std::size_t *removed = nullptr) const;
-
-    std::size_t merge();
-    CompositeShape merge(std::size_t *removed) const;
 
     Shape &first();
     const Shape &first() const;
     Shape &last();
     const Shape &last() const;
-
     Shape &get(std::size_t index) noexcept;
     const Shape &get(std::size_t index) const noexcept;
     Shape &at(std::size_t index);
@@ -81,8 +72,7 @@ namespace bulgakov
 
     std::size_t size() const noexcept;
     bool empty() const noexcept;
-
-    void reserve(std::size_t newCapacity);
+    void reserve(std::size_t new_capacity);
     void shrink();
     std::size_t capacity() const noexcept;
 
@@ -94,11 +84,11 @@ namespace bulgakov
     std::size_t size_;
     std::size_t capacity_;
 
-    bool containsAddress(const Shape *ptr) const noexcept;
+    bool containsAddress(const Shape *shape) const noexcept;
     void insertClones(std::size_t index, Shape *const *items, std::size_t count);
-    void insertOwned(std::size_t index, Shape **items, std::size_t count);
+    void insertOwned(std::size_t index, Shape *const *items, std::size_t count);
     std::size_t mergeClonesAt(std::size_t index, Shape *const *items, std::size_t count);
-    std::size_t mergeOwnedAt(std::size_t index, Shape **items, std::size_t count, bool deleteDuplicates);
+    std::size_t mergeOwnedAt(std::size_t index, CompositeShape &other);
   };
 }
 

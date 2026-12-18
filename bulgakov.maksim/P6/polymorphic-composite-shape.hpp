@@ -6,7 +6,7 @@
 
 namespace bulgakov
 {
-  class PolymorphicCompositeShape : public CompositeShape, public Shape
+  class PolymorphicCompositeShape final: public CompositeShape, public Shape
   {
   public:
     PolymorphicCompositeShape() = default;
