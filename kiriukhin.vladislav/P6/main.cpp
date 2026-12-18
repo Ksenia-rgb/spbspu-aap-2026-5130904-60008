@@ -6,7 +6,7 @@
 
 #include "composite-shape.hpp"
 
-namespace kiriukhin{
+namespace kiriukhin {
   kiriukhin::CompositeShape makeShapes()
   {
     const kiriukhin::DemoShapes sample;
@@ -29,11 +29,11 @@ namespace kiriukhin{
 int main()
 {
   try {
-    kiriukhin::CompositeShape shapes = makeShapes();
-    printInfo(shapes);
+    kiriukhin::CompositeShape shapes = kiriukhin::makeShapes();
+    kiriukhin::printInfo(shapes);
     const kiriukhin::ScaleInput input = kiriukhin::readScale();
     kiriukhin::scaleAbout(shapes, input.center, input.factor);
-    printInfo(shapes);
+    kiriukhin::printInfo(shapes);
   } catch (const std::exception & e) {
     std::cerr << "Error: " << e.what() << '\n';
     return 1;
