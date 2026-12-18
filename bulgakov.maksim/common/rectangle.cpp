@@ -41,8 +41,7 @@ namespace bulgakov
 
   void Rectangle::move(double dx, double dy)
   {
-    if (!std::isfinite(dx) || !std::isfinite(dy) ||
-        !std::isfinite(center_.x + dx) || !std::isfinite(center_.y + dy))
+    if (!std::isfinite(dx) || !std::isfinite(dy) || !std::isfinite(center_.x + dx) || !std::isfinite(center_.y + dy))
     {
       throw std::invalid_argument("Rectangle offset must be finite");
     }
@@ -52,8 +51,8 @@ namespace bulgakov
 
   void Rectangle::scale(double coefficient)
   {
-    if (!std::isfinite(coefficient) || coefficient <= 0.0 ||
-        !std::isfinite(width_ * coefficient) || !std::isfinite(height_ * coefficient))
+    if (!std::isfinite(coefficient) || coefficient <= 0.0 || !std::isfinite(width_ * coefficient)
+        || !std::isfinite(height_ * coefficient))
     {
       throw std::invalid_argument("Scale coefficient must be positive and finite");
     }

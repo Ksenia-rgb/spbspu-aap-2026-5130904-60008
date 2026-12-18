@@ -188,7 +188,7 @@ namespace bulgakov
     {
       return;
     }
-    if (count > std::numeric_limits<std::size_t>::max() - size_)
+    if (count > std::numeric_limits< std::size_t >::max() - size_)
     {
       throw std::length_error("CompositeShape is too large");
     }
@@ -360,8 +360,8 @@ namespace bulgakov
 
     for (std::size_t i = 0; i < other.size_; ++i)
     {
-      if (other.shapes_[i] == nullptr || containsAddress(other.shapes_[i]) ||
-          appearsBefore(other.shapes_, i, other.shapes_[i]))
+      if (other.shapes_[i] == nullptr || containsAddress(other.shapes_[i])
+          || appearsBefore(other.shapes_, i, other.shapes_[i]))
       {
         throw std::invalid_argument("Cannot transfer repeated or null shape pointers with add");
       }
