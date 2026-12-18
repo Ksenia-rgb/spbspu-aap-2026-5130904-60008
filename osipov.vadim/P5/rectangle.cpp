@@ -19,8 +19,7 @@ double shapes::Rectangle::getArea() const
 
 shapes::rectangle_t shapes::Rectangle::getFrameRect() const
 {
-  return
-{width_, height_, pos_};
+  return {width_, height_, pos_};
 }
 
 void shapes::Rectangle::move(const point_t& pos)

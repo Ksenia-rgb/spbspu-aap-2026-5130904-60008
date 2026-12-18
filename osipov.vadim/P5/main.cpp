@@ -7,7 +7,7 @@ void printShapes(shapes::Shape* shapes[], int count)
 {
   for (int i = 0; i < count; ++i)
   {
-    shapes::rectangle_t frame = shapes[i]->getFrameRect();
+    const shapes::rectangle_t frame = shapes[i]->getFrameRect();
     std::cout << "Shape " << (i + 1) << ":\n";
     std::cout << "  Area: " << shapes[i]->getArea() << "\n";
     std::cout << "  Frame: width=" << frame.width << ", height=" << frame.height << ", center=(" << frame.pos.x << ", "
@@ -17,54 +17,55 @@ void printShapes(shapes::Shape* shapes[], int count)
 
 void printOverallInfo(shapes::Shape* shapes[], int count)
 {
-  double totalArea = 0.0;
-  double minX = std::numeric_limits< double >::max();
-  double maxX = std::numeric_limits< double >::lowest();
-  double minY = std::numeric_limits< double >::max();
-  double maxY = std::numeric_limits< double >::lowest();
+  const double half_divisor = 2.0;
+  double total_area = 0.0;
+  double min_x = std::numeric_limits< double >::max();
+  double max_x = std::numeric_limits< double >::lowest();
+  double min_y = std::numeric_limits< double >::max();
+  double max_y = std::numeric_limits< double >::lowest();
 
   for (int i = 0; i < count; ++i)
   {
-    totalArea += shapes[i]->getArea();
-    shapes::rectangle_t frame = shapes[i]->getFrameRect();
+    total_area += shapes[i]->getArea();
+    const shapes::rectangle_t frame = shapes[i]->getFrameRect();
 
-    double left = frame.pos.x - (frame.width / 2.0);
-    double right = frame.pos.x + (frame.width / 2.0);
-    double bottom = frame.pos.y - (frame.height / 2.0);
-    double top = frame.pos.y + (frame.height / 2.0);
+    const double left = frame.pos.x - (frame.width / half_divisor);
+    const double right = frame.pos.x + (frame.width / half_divisor);
+    const double bottom = frame.pos.y - (frame.height / half_divisor);
+    const double top = frame.pos.y + (frame.height / half_divisor);
 
-    if (left < minX)
+    if (left < min_x)
     {
-      minX = left;
+      min_x = left;
     }
-    if (right > maxX)
+    if (right > max_x)
     {
-      maxX = right;
+      max_x = right;
     }
-    if (bottom < minY)
+    if (bottom < min_y)
     {
-      minY = bottom;
+      min_y = bottom;
     }
-    if (top > maxY)
+    if (top > max_y)
     {
-      maxY = top;
+      max_y = top;
     }
   }
-  std::cout << "Overall total area: " << totalArea << "\n";
-  std::cout << "Overall frame: width=" << (maxX - minX) << ", height=" << (maxY - minY) << ", center=("
-            << ((maxX + minX) / 2.0) << ", " << ((maxY + minY) / 2.0) << ")\n\n";
+  std::cout << "Overall total area: " << total_area << "\n";
+  std::cout << "Overall frame: width=" << (max_x - min_x) << ", height=" << (max_y - min_y) << ", center=("
+            << ((max_x + min_x) / half_divisor) << ", " << ((max_y + min_y) / half_divisor) << ")\n\n";
 }
 
 void scaleShapes(shapes::Shape* shapes[], int count, const shapes::point_t& center, double coefficient)
 {
   for (int i = 0; i < count; ++i)
   {
-    shapes::point_t pos = shapes[i]->getFrameRect().pos;
-    double newX = center.x + ((pos.x - center.x) * coefficient);
-    double newY = center.y + ((pos.y - center.y) * coefficient);
-    shapes::point_t newPos = {newX, newY};
+    const shapes::point_t pos = shapes[i]->getFrameRect().pos;
+    const double new_x = center.x + ((pos.x - center.x) * coefficient);
+    const double new_y = center.y + ((pos.y - center.y) * coefficient);
+    const shapes::point_t new_pos = {new_x, new_y};
 
-    shapes[i]->move(newPos);
+    shapes[i]->move(new_pos);
     shapes[i]->scale(coefficient);
   }
 }
@@ -79,14 +80,25 @@ void cleanup(shapes::Shape* shapes[], int count)
 
 int main()
 {
-  const int shapeCount = 3;
-  shapes::Shape* shapes[shapeCount];
+  const int shape_count = 3;
+  shapes::Shape* shapes[shape_count];
+
+  const double xquare_side_1 = 10.0;
+  const double xquare_pos_1_x = 0.0;
+  const double xquare_pos_1_y = 0.0;
+  const double xquare_side_2 = 4.0;
+  const double xquare_pos_2_x = 5.0;
+  const double xquare_pos_2_y = 5.0;
+  const double rect_width = 8.0;
+  const double rect_height = 6.0;
+  const double rect_pos_x = 2.0;
+  const double rect_pos_y = 2.0;
 
   try
   {
-    shapes[0] = new shapes::Xquare(10.0, {0.0, 0.0});
-    shapes[1] = new shapes::Xquare(4.0, {5.0, 5.0});
-    shapes[2] = new shapes::Rectangle(8.0, 6.0, {2.0, 2.0});
+    shapes[0] = new shapes::Xquare(xquare_side_1, {xquare_pos_1_x, xquare_pos_1_y});
+    shapes[1] = new shapes::Xquare(xquare_side_2, {xquare_pos_2_x, xquare_pos_2_y});
+    shapes[2] = new shapes::Rectangle(rect_width, rect_height, {rect_pos_x, rect_pos_y});
   }
   catch (const std::exception& e)
   {
@@ -95,8 +107,8 @@ int main()
   }
 
   std::cout << "--- Before scaling ---\n";
-  printShapes(shapes, shapeCount);
-  printOverallInfo(shapes, shapeCount);
+  printShapes(shapes, shape_count);
+  printOverallInfo(shapes, shape_count);
 
   shapes::point_t center = {0.0, 0.0};
   double coefficient = 0.0;
@@ -105,7 +117,7 @@ int main()
   if (!(std::cin >> center.x >> center.y))
   {
     std::cerr << "Invalid center input\n";
-    cleanup(shapes, shapeCount);
+    cleanup(shapes, shape_count);
     return 1;
   }
 
@@ -113,16 +125,16 @@ int main()
   if (!(std::cin >> coefficient) || coefficient <= 0.0)
   {
     std::cerr << "Invalid coefficient\n";
-    cleanup(shapes, shapeCount);
+    cleanup(shapes, shape_count);
     return 1;
   }
 
-  scaleShapes(shapes, shapeCount, center, coefficient);
+  scaleShapes(shapes, shape_count, center, coefficient);
 
   std::cout << "\n--- After scaling ---\n";
-  printShapes(shapes, shapeCount);
-  printOverallInfo(shapes, shapeCount);
+  printShapes(shapes, shape_count);
+  printOverallInfo(shapes, shape_count);
 
-  cleanup(shapes, shapeCount);
+  cleanup(shapes, shape_count);
   return 0;
 }

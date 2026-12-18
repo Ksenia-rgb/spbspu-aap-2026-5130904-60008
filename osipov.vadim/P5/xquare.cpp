@@ -1,3 +1,4 @@
+
 #include "xquare.hpp"
 #include <cmath>
 #include <stdexcept>
@@ -19,7 +20,8 @@ double shapes::Xquare::getArea() const
 
 shapes::rectangle_t shapes::Xquare::getFrameRect() const
 {
-  double diagonal = side_ * std::sqrt(2.0);
+  const double sqrtArg = 2.0;
+  const double diagonal = side_ * std::sqrt(sqrtArg);
   return {diagonal, diagonal, pos_};
 }
 
