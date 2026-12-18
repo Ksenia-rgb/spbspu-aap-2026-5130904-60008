@@ -1,5 +1,4 @@
 #include "circle.hpp"
-
 #include <stdexcept>
 
 namespace alimuradov
@@ -11,7 +10,7 @@ namespace alimuradov
     Circle({0.0, 0.0}, radius)
   {}
 
-  Circle::Circle(const point_t & pos, double radius):
+  Circle::Circle(const point_t &pos, double radius):
     data_{radius, pos}
   {
     if (radius <= 0.0)
@@ -34,7 +33,7 @@ namespace alimuradov
     return {two * data_.radius, two * data_.radius, data_.pos};
   }
 
-  void Circle::move(const point_t & pos)
+  void Circle::move(const point_t &pos)
   {
     data_.pos = pos;
   }
@@ -52,5 +51,10 @@ namespace alimuradov
       throw std::invalid_argument("Circle::scale: coefficient must be positive");
     }
     data_.radius *= k;
+  }
+
+  Shape *Circle::clone() const
+  {
+    return new Circle(*this);
   }
 }

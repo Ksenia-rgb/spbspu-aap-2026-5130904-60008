@@ -1,5 +1,4 @@
 #include "bubble.hpp"
-
 #include <cmath>
 #include <stdexcept>
 
@@ -8,13 +7,14 @@ namespace alimuradov
   constexpr double pi = 3.14159265358979323846;
   constexpr double two = 2.0;
 
-  Bubble::Bubble(const point_t & center, double radius, const point_t & inner):
+  Bubble::Bubble(const point_t &center, double radius, const point_t &inner):
     data_{radius, center, inner}
   {
     if (radius <= 0.0)
     {
       throw std::invalid_argument("Bubble: radius must be positive");
     }
+
     const double dx = data_.pos.x - data_.center.x;
     const double dy = data_.pos.y - data_.center.y;
     if (std::sqrt(dx * dx + dy * dy) >= data_.radius)
@@ -33,7 +33,7 @@ namespace alimuradov
     return {two * data_.radius, two * data_.radius, data_.center};
   }
 
-  void Bubble::move(const point_t & pos)
+  void Bubble::move(const point_t &pos)
   {
     move(pos.x - data_.pos.x, pos.y - data_.pos.y);
   }
@@ -55,5 +55,10 @@ namespace alimuradov
     data_.center.x = data_.pos.x + (data_.center.x - data_.pos.x) * k;
     data_.center.y = data_.pos.y + (data_.center.y - data_.pos.y) * k;
     data_.radius *= k;
+  }
+
+  Shape *Bubble::clone() const
+  {
+    return new Bubble(*this);
   }
 }

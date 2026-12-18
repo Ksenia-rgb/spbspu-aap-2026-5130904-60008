@@ -1,6 +1,6 @@
-#include "bubble.hpp"
-#include "circle.hpp"
-#include "shape.hpp"
+#include "../common/bubble.hpp"
+#include "../common/circle.hpp"
+#include "../common/shape.hpp"
 
 #include <cmath>
 #include <iomanip>
