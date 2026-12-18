@@ -21,22 +21,24 @@ int main()
   constexpr double kSquareSide = 3.0;
   constexpr double kDiamondHorizontalDiagonal = 6.0;
   constexpr double kDiamondVerticalDiagonal = 4.0;
+  constexpr double kSquareCenterX = -2.0;
+  constexpr double kDiamondCenterX = 3.0;
 
   try
   {
-    bulgakov::Rectangle rectangle(kRectangleWidth, kRectangleHeight, {0.0, 0.0});
-    bulgakov::Square square(kSquareSide, {-2.0, 1.0});
-    bulgakov::Diamond diamond(kDiamondHorizontalDiagonal, kDiamondVerticalDiagonal, {3.0, 1.0});
+    const bulgakov::Rectangle rectangle(kRectangleWidth, kRectangleHeight, {0.0, 0.0});
+    const bulgakov::Square square(kSquareSide, {kSquareCenterX, 1.0});
+    const bulgakov::Diamond diamond(kDiamondHorizontalDiagonal, kDiamondVerticalDiagonal, {kDiamondCenterX, 1.0});
 
     bulgakov::CompositeShape inner_items;
     inner_items.append(rectangle);
     inner_items.append(diamond);
-    bulgakov::PolymorphicCompositeShape inner_composite(std::move(inner_items));
+    const bulgakov::PolymorphicCompositeShape inner_composite(std::move(inner_items));
 
     bulgakov::CompositeShape middle_items;
     middle_items.append(square);
     middle_items.append(static_cast<const bulgakov::Shape &>(inner_composite));
-    bulgakov::PolymorphicCompositeShape middle_composite(std::move(middle_items));
+    const bulgakov::PolymorphicCompositeShape middle_composite(std::move(middle_items));
 
     bulgakov::CompositeShape shapes;
     shapes.append(static_cast<const bulgakov::Shape &>(middle_composite));

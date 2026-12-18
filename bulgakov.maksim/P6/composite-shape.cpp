@@ -51,7 +51,7 @@ namespace bulgakov
       return;
     }
 
-    Shape **copies = new Shape *[other.size_]();
+    Shape **const copies = new Shape *[other.size_]();
     std::size_t copied = 0;
     try
     {
@@ -140,7 +140,7 @@ namespace bulgakov
     {
       return;
     }
-    Shape **new_shapes = new Shape *[new_capacity]();
+    Shape **const new_shapes = new Shape *[new_capacity]();
     for (std::size_t i = 0; i < size_; ++i)
     {
       new_shapes[i] = shapes_[i];
@@ -164,7 +164,7 @@ namespace bulgakov
       return;
     }
 
-    Shape **new_shapes = new Shape *[size_]();
+    Shape **const new_shapes = new Shape *[size_]();
     for (std::size_t i = 0; i < size_; ++i)
     {
       new_shapes[i] = shapes_[i];
@@ -227,7 +227,7 @@ namespace bulgakov
 
   void CompositeShape::insertClones(std::size_t index, Shape *const *items, std::size_t count)
   {
-    Shape **copies = new Shape *[count]();
+    Shape **const copies = new Shape *[count]();
     std::size_t copied = 0;
     try
     {
@@ -317,7 +317,7 @@ namespace bulgakov
     }
     std::unique_ptr<Shape> copy(shape.clone());
     reserveForAdditional(1);
-    Shape *owned_shape = copy.get();
+    Shape *const owned_shape = copy.get();
     insertOwned(index, &owned_shape, 1);
     copy.release();
   }
@@ -338,7 +338,7 @@ namespace bulgakov
     }
     std::unique_ptr<Shape> owned_shape(shape);
     reserveForAdditional(1);
-    Shape *stored_shape = owned_shape.get();
+    Shape *const stored_shape = owned_shape.get();
     insertOwned(index, &stored_shape, 1);
     owned_shape.release();
   }
@@ -404,7 +404,7 @@ namespace bulgakov
     {
       throw std::out_of_range("Merge index is out of range");
     }
-    Shape **copies = new Shape *[count]();
+    Shape **const copies = new Shape *[count]();
     std::size_t copied = 0;
     std::size_t duplicates = 0;
 
@@ -412,7 +412,7 @@ namespace bulgakov
     {
       for (std::size_t i = 0; i < count; ++i)
       {
-        Shape *candidate = items[i];
+        Shape *const candidate = items[i];
         if (candidate == nullptr)
         {
           throw std::invalid_argument("Cannot merge a null shape");
@@ -443,7 +443,7 @@ namespace bulgakov
     {
       throw std::out_of_range("Merge index is out of range");
     }
-    Shape **unique_items = new Shape *[other.size_]();
+    Shape **const unique_items = new Shape *[other.size_]();
     std::size_t unique_count = 0;
     std::size_t duplicates = 0;
 
@@ -451,7 +451,7 @@ namespace bulgakov
     {
       for (std::size_t i = 0; i < other.size_; ++i)
       {
-        Shape *candidate = other.shapes_[i];
+        Shape *const candidate = other.shapes_[i];
         if (candidate == nullptr)
         {
           throw std::invalid_argument("Cannot merge a null shape");
@@ -581,7 +581,7 @@ namespace bulgakov
     }
     std::unique_ptr<Shape> owned_shape(shape);
     reserveForAdditional(1);
-    Shape *stored_shape = owned_shape.get();
+    Shape *const stored_shape = owned_shape.get();
     insertOwned(index, &stored_shape, 1);
     owned_shape.release();
     return 0;

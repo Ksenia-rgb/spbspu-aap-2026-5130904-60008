@@ -60,11 +60,7 @@ namespace bulgakov
       top = std::max(top, frame.pos.y + frame.height / kTwo);
     }
 
-    return rectangle_t{
-      right - left,
-      top - bottom,
-      point_t{(left + right) / kTwo, (bottom + top) / kTwo}
-    };
+    return rectangle_t{right - left, top - bottom, point_t{(left + right) / kTwo, (bottom + top) / kTwo}};
   }
 
   void PolymorphicCompositeShape::move(point_t point)
@@ -106,10 +102,7 @@ namespace bulgakov
     {
       Shape &shape = get(i);
       const point_t before = shape.getFrameRect().pos;
-      const point_t target{
-        pivot.x + coefficient * (before.x - pivot.x),
-        pivot.y + coefficient * (before.y - pivot.y)
-      };
+      const point_t target{pivot.x + coefficient * (before.x - pivot.x), pivot.y + coefficient * (before.y - pivot.y)};
       requireFinitePoint(target);
 
       shape.scale(coefficient);
