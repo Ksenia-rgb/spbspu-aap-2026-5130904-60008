@@ -13,26 +13,30 @@
 #include "../common/rectangle.hpp"
 #include "../common/shape.hpp"
 
-namespace bulgakov {
+namespace bulgakov
+{
   constexpr double kTwo = 2.0;
 
   void requirePositive(double value, const char *message)
   {
-    if (!std::isfinite(value) || value <= 0.0) {
+    if (!std::isfinite(value) || value <= 0.0)
+    {
       throw std::invalid_argument(message);
     }
   }
 
   void requirePoint(point_t point)
   {
-    if (!std::isfinite(point.x) || !std::isfinite(point.y)) {
+    if (!std::isfinite(point.x) || !std::isfinite(point.y))
+    {
       throw std::invalid_argument("Coordinates must be finite");
     }
   }
 
   rectangle_t getTotalFrame(Shape *shapes[], std::size_t count)
   {
-    if (count == 0) {
+    if (count == 0)
+    {
       throw std::invalid_argument("Cannot frame an empty collection");
     }
 
@@ -43,7 +47,8 @@ namespace bulgakov {
     double bottom = first.pos.y - first.height / kTwo;
     double top = first.pos.y + first.height / kTwo;
 
-    for (std::size_t i = 1; i < count; ++i) {
+    for (std::size_t i = 1; i < count; ++i)
+    {
       const rectangle_t frame = shapes[i]->getFrameRect();
 
       left = std::min(left, frame.pos.x - frame.width / kTwo);
@@ -71,7 +76,8 @@ namespace bulgakov {
 
   void scaleAll(Shape *shapes[], std::size_t count, point_t pivot, double k)
   {
-    for (std::size_t i = 0; i < count; ++i) {
+    for (std::size_t i = 0; i < count; ++i)
+    {
       scaleAbout(*shapes[i], pivot, k);
     }
   }
@@ -85,7 +91,8 @@ namespace bulgakov {
   {
     double total_area = 0.0;
 
-    for (std::size_t i = 0; i < count; ++i) {
+    for (std::size_t i = 0; i < count; ++i)
+    {
       const double area = shapes[i]->getArea();
       total_area += area;
 
@@ -116,7 +123,8 @@ int main()
   constexpr double kSquareX = -1.0;
   constexpr double kSquareY = 0.5;
 
-  try {
+  try
+  {
     bulgakov::Rectangle rectangle(kRectangleWidth, kRectangleHeight, bulgakov::point_t{0.0, 0.0});
 
     bulgakov::Diamond diamond(
@@ -135,15 +143,18 @@ int main()
     bulgakov::point_t pivot{};
     double k = 0.0;
 
-    if (!(std::cin >> pivot.x >> pivot.y >> k)) {
+    if (!(std::cin >> pivot.x >> pivot.y >> k))
+    {
       std::cerr << "ERROR: expected three numbers: x y k\n";
       return 1;
     }
 
     char tail = '\0';
 
-    while (std::cin.get(tail) && tail != '\n') {
-      if (!std::isspace(static_cast< unsigned char >(tail))) {
+    while (std::cin.get(tail) && tail != '\n')
+    {
+      if (!std::isspace(static_cast< unsigned char >(tail)))
+      {
         throw std::invalid_argument("Unexpected characters after scale");
       }
     }
@@ -152,7 +163,9 @@ int main()
 
     std::cout << "AFTER\n";
     bulgakov::printShapes(shapes, count);
-  } catch (const std::exception &error) {
+  }
+  catch (const std::exception &error)
+  {
     std::cerr << "ERROR: " << error.what() << '\n';
     return 1;
   }

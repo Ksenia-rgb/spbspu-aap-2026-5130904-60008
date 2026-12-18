@@ -6,8 +6,8 @@
 namespace bulgakov
 {
   Square::Square(double side, point_t center):
-  side_(side),
-  center_(center)
+    side_(side),
+    center_(center)
   {
     if (!std::isfinite(side_) || side_ <= 0.0)
     {
@@ -40,8 +40,7 @@ namespace bulgakov
 
   void Square::move(double dx, double dy)
   {
-    if (!std::isfinite(dx) || !std::isfinite(dy)
-      || !std::isfinite(center_.x + dx) || !std::isfinite(center_.y + dy))
+    if (!std::isfinite(dx) || !std::isfinite(dy) || !std::isfinite(center_.x + dx) || !std::isfinite(center_.y + dy))
     {
       throw std::invalid_argument("Square offset must be finite");
     }
