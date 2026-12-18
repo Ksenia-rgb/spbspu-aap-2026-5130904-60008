@@ -5,7 +5,10 @@
 namespace inashevskiy
 {
 
-  Square::Square(double side, const point_t &pos) : side_(side), center_(pos) {
+  Square::Square(double side, const point_t& pos):
+    side_(side),
+    center_(pos)
+  {
     if (side <= 0.0)
     {
       throw std::invalid_argument("Square side must be positive");
@@ -22,7 +25,7 @@ namespace inashevskiy
     return {side_, side_, center_};
   }
 
-  void Square::move(const point_t &pos)
+  void Square::move(const point_t& pos)
   {
     center_ = pos;
   }
