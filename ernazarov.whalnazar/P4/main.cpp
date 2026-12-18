@@ -47,7 +47,7 @@ int main()
     if (length + 2 > capacity)
     {
       const std::size_t new_capacity = capacity * 2;
-      char* new_text = new (std::nothrow) char[new_capacity];
+      char* const new_text = new (std::nothrow) char[new_capacity];
 
       if (new_text == nullptr)
       {
