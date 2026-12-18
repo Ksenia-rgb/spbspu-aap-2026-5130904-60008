@@ -37,11 +37,11 @@ int main()
 
     bulgakov::CompositeShape middle_items;
     middle_items.append(square);
-    middle_items.append(static_cast<const bulgakov::Shape &>(inner_composite));
+    middle_items.append(static_cast< const bulgakov::Shape & >(inner_composite));
     const bulgakov::PolymorphicCompositeShape middle_composite(std::move(middle_items));
 
     bulgakov::CompositeShape shapes;
-    shapes.append(static_cast<const bulgakov::Shape &>(middle_composite));
+    shapes.append(static_cast< const bulgakov::Shape & >(middle_composite));
     shapes.append(rectangle);
 
     std::cout << std::fixed << std::setprecision(kPrecision);

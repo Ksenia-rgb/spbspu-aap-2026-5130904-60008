@@ -181,7 +181,7 @@ namespace bulgakov
 
   void CompositeShape::reserveForAdditional(std::size_t count)
   {
-    if (count > std::numeric_limits<std::size_t>::max() - size_)
+    if (count > std::numeric_limits< std::size_t >::max() - size_)
     {
       throw std::length_error("CompositeShape is too large");
     }
@@ -198,7 +198,7 @@ namespace bulgakov
     {
       return;
     }
-    if (count > std::numeric_limits<std::size_t>::max() - size_)
+    if (count > std::numeric_limits< std::size_t >::max() - size_)
     {
       throw std::length_error("CompositeShape is too large");
     }
@@ -315,7 +315,7 @@ namespace bulgakov
     {
       throw std::out_of_range("Insertion index is out of range");
     }
-    std::unique_ptr<Shape> copy(shape.clone());
+    std::unique_ptr< Shape > copy(shape.clone());
     reserveForAdditional(1);
     Shape *const owned_shape = copy.get();
     insertOwned(index, &owned_shape, 1);
@@ -336,7 +336,7 @@ namespace bulgakov
     {
       throw std::invalid_argument("CompositeShape already owns this shape");
     }
-    std::unique_ptr<Shape> owned_shape(shape);
+    std::unique_ptr< Shape > owned_shape(shape);
     reserveForAdditional(1);
     Shape *const stored_shape = owned_shape.get();
     insertOwned(index, &stored_shape, 1);
@@ -370,8 +370,8 @@ namespace bulgakov
 
     for (std::size_t i = 0; i < other.size_; ++i)
     {
-      if (other.shapes_[i] == nullptr || containsAddress(other.shapes_[i]) ||
-          appearsBefore(other.shapes_, i, other.shapes_[i]))
+      if (other.shapes_[i] == nullptr || containsAddress(other.shapes_[i])
+          || appearsBefore(other.shapes_, i, other.shapes_[i]))
       {
         throw std::invalid_argument("Cannot transfer repeated or null shape pointers with add");
       }
@@ -579,7 +579,7 @@ namespace bulgakov
     {
       return 1;
     }
-    std::unique_ptr<Shape> owned_shape(shape);
+    std::unique_ptr< Shape > owned_shape(shape);
     reserveForAdditional(1);
     Shape *const stored_shape = owned_shape.get();
     insertOwned(index, &stored_shape, 1);
