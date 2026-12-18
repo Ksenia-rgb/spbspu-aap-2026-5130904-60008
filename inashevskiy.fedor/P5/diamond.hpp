@@ -3,10 +3,12 @@
 
 #include "shape.hpp"
 
-namespace inashevskiy {
+namespace inashevskiy
+{
 
-class Diamond : public Shape {
-public:
+ class Diamond : public Shape
+ {
+ public:
   Diamond(double diag_h, double diag_v, const point_t &pos);
 
   double getArea() const override;
@@ -15,10 +17,10 @@ public:
   void move(double dx, double dy) override;
   void scale(double k) override;
 
-private:
+ private:
   double diag_h_, diag_v_;
   point_t center_;
-};
+ };
 
 }
 
