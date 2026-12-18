@@ -62,3 +62,4 @@ namespace bulgakov
   {
     return new Square(*this);
   }
+}

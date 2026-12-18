@@ -66,3 +66,4 @@ namespace bulgakov
   {
     return new Rectangle(*this);
   }
+}
