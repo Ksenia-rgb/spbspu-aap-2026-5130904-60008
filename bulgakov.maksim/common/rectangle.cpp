@@ -10,12 +10,11 @@ namespace bulgakov
     height_(height),
     center_(center)
   {
-    if (!std::isfinite(width) || !std::isfinite(height) || width <= 0.0 || height <= 0.0)
+    if (!std::isfinite(width_) || !std::isfinite(height_) || width_ <= 0.0 || height_ <= 0.0)
     {
       throw std::invalid_argument("Rectangle dimensions must be positive and finite");
     }
-
-    if (!std::isfinite(center.x) || !std::isfinite(center.y))
+    if (!std::isfinite(center_.x) || !std::isfinite(center_.y))
     {
       throw std::invalid_argument("Rectangle center must be finite");
     }
@@ -37,29 +36,32 @@ namespace bulgakov
     {
       throw std::invalid_argument("Rectangle position must be finite");
     }
-
     center_ = point;
   }
 
   void Rectangle::move(double dx, double dy)
   {
-    if (!std::isfinite(dx) || !std::isfinite(dy))
+    if (!std::isfinite(dx) || !std::isfinite(dy) || !std::isfinite(center_.x + dx) || !std::isfinite(center_.y + dy))
     {
       throw std::invalid_argument("Rectangle offset must be finite");
     }
-
     center_.x += dx;
     center_.y += dy;
   }
 
   void Rectangle::scale(double coefficient)
   {
-    if (!std::isfinite(coefficient) || coefficient <= 0.0)
+    if (!std::isfinite(coefficient) || coefficient <= 0.0 || !std::isfinite(width_ * coefficient)
+        || !std::isfinite(height_ * coefficient))
     {
       throw std::invalid_argument("Scale coefficient must be positive and finite");
     }
-
     width_ *= coefficient;
     height_ *= coefficient;
+  }
+
+  Shape *Rectangle::clone() const
+  {
+    return new Rectangle(*this);
   }
 }

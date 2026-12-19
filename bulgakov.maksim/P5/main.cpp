@@ -7,11 +7,11 @@
 #include <iostream>
 #include <stdexcept>
 
-#include "base-types.hpp"
-#include "diamond.hpp"
-#include "quare.hpp"
-#include "rectangle.hpp"
-#include "shape.hpp"
+#include "../common/base-types.hpp"
+#include "../common/diamond.hpp"
+#include "../common/square.hpp"
+#include "../common/rectangle.hpp"
+#include "../common/shape.hpp"
 
 namespace bulgakov
 {
@@ -119,9 +119,9 @@ int main()
   constexpr double kDiamondX = 2.0;
   constexpr double kDiamondY = 1.0;
 
-  constexpr double kQuareSide = 3.0;
-  constexpr double kQuareX = -1.0;
-  constexpr double kQuareY = 0.5;
+  constexpr double kSquareSide = 3.0;
+  constexpr double kSquareX = -1.0;
+  constexpr double kSquareY = 0.5;
 
   try
   {
@@ -130,9 +130,9 @@ int main()
     bulgakov::Diamond diamond(
         kDiamondHorizontalDiagonal, kDiamondVerticalDiagonal, bulgakov::point_t{kDiamondX, kDiamondY});
 
-    bulgakov::Quare quare(kQuareSide, bulgakov::point_t{kQuareX, kQuareY});
+    bulgakov::Square square(kSquareSide, bulgakov::point_t{kSquareX, kSquareY});
 
-    bulgakov::Shape *shapes[] = {&rectangle, &diamond, &quare};
+    bulgakov::Shape *shapes[] = {&rectangle, &diamond, &square};
 
     const std::size_t count = sizeof(shapes) / sizeof(shapes[0]);
 
