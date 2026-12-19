@@ -1,4 +1,4 @@
-#include "rectangle.hpp"
+#include <rectangle.hpp>
 
 #include <stdexcept>
 
@@ -11,6 +11,11 @@ namespace kiriukhin {
     if (width_ <= 0 || height_ <= 0) {
       throw std::invalid_argument("Rectangle sides must be positive");
     }
+  }
+
+  std::unique_ptr< Shape > Rectangle::clone() const
+  {
+    return std::make_unique< Rectangle >(*this);
   }
 
   double Rectangle::getArea() const

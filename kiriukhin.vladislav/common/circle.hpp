@@ -1,12 +1,13 @@
-#ifndef RECTANGLE_HPP
-#define RECTANGLE_HPP
+#ifndef CIRCLE_HPP
+#define CIRCLE_HPP
 
-#include "shape.hpp"
+#include <shape.hpp>
 
 namespace kiriukhin {
-  class Rectangle: public Shape {
+  class Circle: public Shape {
   public:
-    Rectangle(point_t pos, double width, double height);
+    Circle(point_t pos, double radius);
+    std::unique_ptr< Shape > clone() const override;
     double getArea() const override;
     rectangle_t getFrameRect() const override;
     void move(point_t p) override;
@@ -15,8 +16,7 @@ namespace kiriukhin {
 
   private:
     point_t pos_;
-    double width_;
-    double height_;
+    double radius_;
   };
 }
 

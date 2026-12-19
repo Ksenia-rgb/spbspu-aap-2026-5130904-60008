@@ -1,4 +1,4 @@
-#include "bubble.hpp"
+#include <bubble.hpp>
 
 #include <stdexcept>
 
@@ -14,6 +14,11 @@ namespace kiriukhin {
     if (radius_ <= 0 || dist <= 0 || dist >= radius_ * radius_) {
       throw std::invalid_argument("Bubble center must be inside the circle and differ from its center");
     }
+  }
+
+  std::unique_ptr< Shape > Bubble::clone() const
+  {
+    return std::make_unique< Bubble >(*this);
   }
 
   double Bubble::getArea() const
