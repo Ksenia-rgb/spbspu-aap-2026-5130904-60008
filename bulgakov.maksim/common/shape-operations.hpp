@@ -3,10 +3,11 @@
 
 #include "shape.hpp"
 
-namespace bulgakov {
-void requirePositive(double value, const char *message);
-void requirePoint(point_t point);
-void scaleAbout(Shape &shape, point_t pivot, double coefficient);
-} // namespace bulgakov
+namespace bulgakov
+{
+  void requirePositive(double value, const char *message);
+  void requirePoint(point_t point);
+  void scaleAbout(Shape &shape, point_t pivot, double coefficient);
+}
 
 #endif
