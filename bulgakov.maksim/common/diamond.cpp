@@ -1,13 +1,11 @@
 #include "diamond.hpp"
-#include "shape-utils.hpp"
-
+#include "shape-operations.hpp"
 #include <cmath>
 #include <stdexcept>
 
 namespace bulgakov {
 namespace {
 constexpr double kTwo = 2.0;
-
 }
 
 Diamond::Diamond(double horizontal_diagonal, double vertical_diagonal,

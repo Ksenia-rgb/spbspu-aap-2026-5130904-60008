@@ -1,8 +1,5 @@
 #include "rectangle.hpp"
-#include "shape-utils.hpp"
-
-#include <cmath>
-#include <stdexcept>
+#include "shape-operations.hpp"
 
 namespace bulgakov {
 Rectangle::Rectangle(double width, double height, point_t center)
@@ -24,20 +21,18 @@ void Rectangle::move(point_t point) {
 }
 
 void Rectangle::move(double dx, double dy) {
-  if (!std::isfinite(dx) || !std::isfinite(dy) ||
-      !std::isfinite(center_.x + dx) || !std::isfinite(center_.y + dy)) {
-    throw std::invalid_argument("Rectangle offset must be finite");
-  }
-  center_.x += dx;
-  center_.y += dy;
+  requirePoint(point_t{dx, dy});
+  const point_t next{center_.x + dx, center_.y + dy};
+  requirePoint(next);
+  center_ = next;
 }
 
 void Rectangle::scale(double coefficient) {
   requirePositive(coefficient, "Scale coefficient must be positive and finite");
   requirePositive(width_ * coefficient,
-                  "Scale coefficient must be positive and finite");
+                  "Scaled rectangle width must be positive and finite");
   requirePositive(height_ * coefficient,
-                  "Scale coefficient must be positive and finite");
+                  "Scaled rectangle height must be positive and finite");
   width_ *= coefficient;
   height_ *= coefficient;
 }

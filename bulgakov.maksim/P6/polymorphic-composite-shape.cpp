@@ -1,6 +1,5 @@
 #include "polymorphic-composite-shape.hpp"
-#include "../common/shape-utils.hpp"
-
+#include "../common/shape-operations.hpp"
 #include <algorithm>
 #include <cmath>
 #include <stdexcept>
@@ -93,14 +92,7 @@ namespace bulgakov
     const point_t pivot = getFrameRect().pos;
     for (std::size_t i = 0; i < size(); ++i)
     {
-      Shape &shape = get(i);
-      const point_t before = shape.getFrameRect().pos;
-      const point_t target{pivot.x + coefficient * (before.x - pivot.x), pivot.y + coefficient * (before.y - pivot.y)};
-      requirePoint(target);
-
-      shape.scale(coefficient);
-      const point_t after = shape.getFrameRect().pos;
-      shape.move(target.x - after.x, target.y - after.y);
+      scaleAbout(get(i), pivot, coefficient);
     }
   }
 

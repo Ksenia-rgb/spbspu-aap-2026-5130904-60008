@@ -1,5 +1,4 @@
-#include "shape-utils.hpp"
-
+#include "shape-operations.hpp"
 #include <cmath>
 #include <stdexcept>
 
@@ -21,13 +20,15 @@ void scaleAbout(Shape &shape, point_t pivot, double coefficient) {
   requirePositive(coefficient, "Scale coefficient must be positive and finite");
 
   const point_t before = shape.getFrameRect().pos;
+  requirePoint(before);
   const point_t target{pivot.x + coefficient * (before.x - pivot.x),
                        pivot.y + coefficient * (before.y - pivot.y)};
-
   requirePoint(target);
-  shape.scale(coefficient);
 
-  const point_t after = shape.getFrameRect().pos;
-  shape.move(target.x - after.x, target.y - after.y);
+  const point_t offset{target.x - before.x, target.y - before.y};
+  requirePoint(offset);
+
+  shape.scale(coefficient);
+  shape.move(offset.x, offset.y);
 }
 } // namespace bulgakov

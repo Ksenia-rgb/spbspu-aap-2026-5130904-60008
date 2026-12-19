@@ -2,9 +2,8 @@
 #define SHAPE_UTILS_HPP
 
 #include <iosfwd>
-
 #include "composite-shape.hpp"
-#include "../common/shape-utils.hpp"
+#include "../common/shape-operations.hpp"
 
 namespace bulgakov
 {

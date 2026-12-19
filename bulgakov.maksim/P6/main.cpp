@@ -4,11 +4,9 @@
 #include <iostream>
 #include <stdexcept>
 #include <utility>
-
 #include "composite-shape.hpp"
 #include "polymorphic-composite-shape.hpp"
 #include "shape-utils.hpp"
-
 #include "../common/diamond.hpp"
 #include "../common/rectangle.hpp"
 #include "../common/square.hpp"
@@ -55,10 +53,10 @@ int main()
       std::cerr << "ERROR: enter three numbers: x y k\n";
       return 1;
     }
-    char tail = '\0';
-    while (std::cin.get(tail) && tail != '\n')
+    char trailing_character = '\0';
+    while (std::cin.get(trailing_character) && trailing_character != '\n')
     {
-      if (!std::isspace(static_cast< unsigned char >(tail)))
+      if (!std::isspace(static_cast< unsigned char >(trailing_character)))
       {
         throw std::invalid_argument("Unexpected characters after scale parameters");
       }

@@ -23,7 +23,6 @@ namespace bulgakov
     void append(const CompositeShape &other);
     void append(CompositeShape &&other);
     CompositeShape append(const Shape &shape) const;
-    CompositeShape append(Shape *shape) const;
     CompositeShape append(const CompositeShape &other) const;
     CompositeShape append(CompositeShape &&other) const;
 
@@ -32,7 +31,6 @@ namespace bulgakov
     void preappend(const CompositeShape &other);
     void preappend(CompositeShape &&other);
     CompositeShape preappend(const Shape &shape) const;
-    CompositeShape preappend(Shape *shape) const;
     CompositeShape preappend(const CompositeShape &other) const;
     CompositeShape preappend(CompositeShape &&other) const;
 
@@ -41,7 +39,6 @@ namespace bulgakov
     void add(std::size_t index, const CompositeShape &other);
     void add(std::size_t index, CompositeShape &&other);
     CompositeShape add(std::size_t index, const Shape &shape) const;
-    CompositeShape add(std::size_t index, Shape *shape) const;
     CompositeShape add(std::size_t index, const CompositeShape &other) const;
     CompositeShape add(std::size_t index, CompositeShape &&other) const;
 
@@ -49,36 +46,33 @@ namespace bulgakov
     std::size_t merge(Shape *shape);
     std::size_t merge(const CompositeShape &other);
     std::size_t merge(CompositeShape &&other);
-    std::size_t merge();
-
     CompositeShape merge(const Shape &shape) const;
     CompositeShape merge(Shape *shape) const;
     CompositeShape merge(const CompositeShape &other) const;
     CompositeShape merge(CompositeShape &&other) const;
+    std::size_t merge();
     std::size_t merge() const;
 
     std::size_t premerge(const Shape &shape);
     std::size_t premerge(Shape *shape);
     std::size_t premerge(const CompositeShape &other);
     std::size_t premerge(CompositeShape &&other);
-    std::size_t premerge();
-
     CompositeShape premerge(const Shape &shape) const;
     CompositeShape premerge(Shape *shape) const;
     CompositeShape premerge(const CompositeShape &other) const;
     CompositeShape premerge(CompositeShape &&other) const;
+    std::size_t premerge();
     std::size_t premerge() const;
 
     std::size_t mergeAt(std::size_t index, const Shape &shape);
     std::size_t mergeAt(std::size_t index, Shape *shape);
     std::size_t mergeAt(std::size_t index, const CompositeShape &other);
     std::size_t mergeAt(std::size_t index, CompositeShape &&other);
-    std::size_t mergeAt();
-
     CompositeShape mergeAt(std::size_t index, const Shape &shape) const;
     CompositeShape mergeAt(std::size_t index, Shape *shape) const;
     CompositeShape mergeAt(std::size_t index, const CompositeShape &other) const;
     CompositeShape mergeAt(std::size_t index, CompositeShape &&other) const;
+    std::size_t mergeAt();
     std::size_t mergeAt() const;
 
     Shape &first();
@@ -115,6 +109,8 @@ namespace bulgakov
     void insertOwned(std::size_t index, Shape *const *items, std::size_t count);
     std::size_t mergeClonesAt(std::size_t index, Shape *const *items, std::size_t count);
     std::size_t mergeOwnedAt(std::size_t index, CompositeShape &other);
+    CompositeShape mergeClonesAtConst(std::size_t index, const CompositeShape &other) const;
+    CompositeShape mergeOwnedAtConst(std::size_t index, CompositeShape &other) const;
   };
 }
 

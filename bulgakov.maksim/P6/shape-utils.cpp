@@ -1,8 +1,5 @@
 #include "shape-utils.hpp"
-#include "../common/shape-utils.hpp"
-
 #include <algorithm>
-#include <cmath>
 #include <ostream>
 #include <stdexcept>
 
@@ -12,13 +9,14 @@ namespace bulgakov
   {
     constexpr double kTwo = 2.0;
 
-    double calculateTotalArea(const CompositeShape &shapes, std::size_t index)
+    double calculateTotalArea(const CompositeShape &shapes)
     {
-      if (index == shapes.size())
+      double total_area = 0.0;
+      for (std::size_t i = 0; i < shapes.size(); ++i)
       {
-        return 0.0;
+        total_area += shapes.get(i).getArea();
       }
-      return shapes.get(index).getArea() + calculateTotalArea(shapes, index + 1);
+      return total_area;
     }
   }
 
@@ -73,7 +71,7 @@ namespace bulgakov
       out << '\n';
     }
 
-    const double total_area = calculateTotalArea(shapes, 0);
+    const double total_area = calculateTotalArea(shapes);
     out << "TOTAL area=" << total_area << " frame=";
     printFrame(out, getTotalFrame(shapes));
     out << '\n';

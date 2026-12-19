@@ -1,5 +1,4 @@
 #include "composite-shape.hpp"
-
 #include <limits>
 #include <memory>
 #include <stdexcept>
@@ -274,11 +273,6 @@ namespace bulgakov
     return add(size_, shape);
   }
 
-  CompositeShape CompositeShape::append(Shape *shape) const
-  {
-    return add(size_, shape);
-  }
-
   CompositeShape CompositeShape::append(const CompositeShape &other) const
   {
     return add(size_, other);
@@ -310,11 +304,6 @@ namespace bulgakov
   }
 
   CompositeShape CompositeShape::preappend(const Shape &shape) const
-  {
-    return add(0, shape);
-  }
-
-  CompositeShape CompositeShape::preappend(Shape *shape) const
   {
     return add(0, shape);
   }
@@ -411,13 +400,6 @@ namespace bulgakov
     return result;
   }
 
-  CompositeShape CompositeShape::add(std::size_t index, Shape *shape) const
-  {
-    CompositeShape result(*this);
-    result.add(index, shape);
-    return result;
-  }
-
   CompositeShape CompositeShape::add(std::size_t index, const CompositeShape &other) const
   {
     CompositeShape result(*this);
@@ -427,6 +409,22 @@ namespace bulgakov
 
   CompositeShape CompositeShape::add(std::size_t index, CompositeShape &&other) const
   {
+    if (index > size_)
+    {
+      throw std::out_of_range("Insertion index is out of range");
+    }
+    if (this == &other)
+    {
+      return CompositeShape(*this);
+    }
+    for (std::size_t i = 0; i < other.size_; ++i)
+    {
+      if (other.shapes_[i] == nullptr || containsAddress(other.shapes_[i]))
+      {
+        throw std::invalid_argument("Cannot transfer a null or already represented shape");
+      }
+    }
+
     CompositeShape result(*this);
     result.add(index, std::move(other));
     return result;
@@ -514,6 +512,85 @@ namespace bulgakov
     }
   }
 
+  CompositeShape CompositeShape::mergeClonesAtConst(std::size_t index, const CompositeShape &other) const
+  {
+    if (index > size_)
+    {
+      throw std::out_of_range("Merge index is out of range");
+    }
+
+    CompositeShape result(*this);
+    if (this == &other)
+    {
+      return result;
+    }
+
+    std::size_t insertion_index = index;
+    for (std::size_t i = 0; i < other.size_; ++i)
+    {
+      Shape *const candidate = other.shapes_[i];
+      if (candidate == nullptr)
+      {
+        throw std::invalid_argument("Cannot merge a null shape");
+      }
+      if (containsAddress(candidate) || appearsBefore(other.shapes_, i, candidate))
+      {
+        continue;
+      }
+      result.add(insertion_index, *candidate);
+      ++insertion_index;
+    }
+
+    return result;
+  }
+
+  CompositeShape CompositeShape::mergeOwnedAtConst(std::size_t index, CompositeShape &other) const
+  {
+    if (index > size_)
+    {
+      throw std::out_of_range("Merge index is out of range");
+    }
+    if (this == &other)
+    {
+      return CompositeShape(*this);
+    }
+
+    CompositeShape result(*this);
+    Shape **const unique_items = new Shape *[other.size_]();
+    std::size_t unique_count = 0;
+
+    try
+    {
+      for (std::size_t i = 0; i < other.size_; ++i)
+      {
+        Shape *const candidate = other.shapes_[i];
+        if (candidate == nullptr)
+        {
+          throw std::invalid_argument("Cannot merge a null shape");
+        }
+        if (containsAddress(candidate) || appearsBefore(other.shapes_, i, candidate))
+        {
+          continue;
+        }
+        unique_items[unique_count] = candidate;
+        ++unique_count;
+      }
+
+      result.insertOwned(index, unique_items, unique_count);
+      delete[] unique_items;
+      delete[] other.shapes_;
+      other.shapes_ = nullptr;
+      other.size_ = 0;
+      other.capacity_ = 0;
+      return result;
+    }
+    catch (...)
+    {
+      delete[] unique_items;
+      throw;
+    }
+  }
+
   std::size_t CompositeShape::merge(const Shape &shape)
   {
     return mergeAt(size_, shape);
@@ -534,6 +611,26 @@ namespace bulgakov
     return mergeAt(size_, std::move(other));
   }
 
+  CompositeShape CompositeShape::merge(const Shape &shape) const
+  {
+    return mergeAt(size_, shape);
+  }
+
+  CompositeShape CompositeShape::merge(Shape *shape) const
+  {
+    return mergeAt(size_, shape);
+  }
+
+  CompositeShape CompositeShape::merge(const CompositeShape &other) const
+  {
+    return mergeClonesAtConst(size_, other);
+  }
+
+  CompositeShape CompositeShape::merge(CompositeShape &&other) const
+  {
+    return mergeOwnedAtConst(size_, other);
+  }
+
   std::size_t CompositeShape::merge()
   {
     std::size_t duplicates = 0;
@@ -550,34 +647,6 @@ namespace bulgakov
     }
     size_ -= duplicates;
     return duplicates;
-  }
-
-  CompositeShape CompositeShape::merge(const Shape &shape) const
-  {
-    CompositeShape result(*this);
-    result.merge(shape);
-    return result;
-  }
-
-  CompositeShape CompositeShape::merge(Shape *shape) const
-  {
-    CompositeShape result(*this);
-    result.merge(shape);
-    return result;
-  }
-
-  CompositeShape CompositeShape::merge(const CompositeShape &other) const
-  {
-    CompositeShape result(*this);
-    result.merge(other);
-    return result;
-  }
-
-  CompositeShape CompositeShape::merge(CompositeShape &&other) const
-  {
-    CompositeShape result(*this);
-    result.merge(std::move(other));
-    return result;
   }
 
   std::size_t CompositeShape::merge() const
@@ -613,37 +682,29 @@ namespace bulgakov
     return mergeAt(0, std::move(other));
   }
 
-  std::size_t CompositeShape::premerge()
-  {
-    return merge();
-  }
-
   CompositeShape CompositeShape::premerge(const Shape &shape) const
   {
-    CompositeShape result(*this);
-    result.premerge(shape);
-    return result;
+    return mergeAt(0, shape);
   }
 
   CompositeShape CompositeShape::premerge(Shape *shape) const
   {
-    CompositeShape result(*this);
-    result.premerge(shape);
-    return result;
+    return mergeAt(0, shape);
   }
 
   CompositeShape CompositeShape::premerge(const CompositeShape &other) const
   {
-    CompositeShape result(*this);
-    result.premerge(other);
-    return result;
+    return mergeClonesAtConst(0, other);
   }
 
   CompositeShape CompositeShape::premerge(CompositeShape &&other) const
   {
-    CompositeShape result(*this);
-    result.premerge(std::move(other));
-    return result;
+    return mergeOwnedAtConst(0, other);
+  }
+
+  std::size_t CompositeShape::premerge()
+  {
+    return merge();
   }
 
   std::size_t CompositeShape::premerge() const
@@ -713,37 +774,58 @@ namespace bulgakov
     return mergeOwnedAt(index, other);
   }
 
-  std::size_t CompositeShape::mergeAt()
-  {
-    return merge();
-  }
-
   CompositeShape CompositeShape::mergeAt(std::size_t index, const Shape &shape) const
   {
+    if (index > size_)
+    {
+      throw std::out_of_range("Merge index is out of range");
+    }
+
     CompositeShape result(*this);
-    result.mergeAt(index, shape);
+    if (!containsAddress(&shape))
+    {
+      result.add(index, shape);
+    }
     return result;
   }
 
   CompositeShape CompositeShape::mergeAt(std::size_t index, Shape *shape) const
   {
+    if (shape == nullptr)
+    {
+      throw std::invalid_argument("Shape pointer cannot be null");
+    }
+    if (index > size_)
+    {
+      throw std::out_of_range("Merge index is out of range");
+    }
+
     CompositeShape result(*this);
-    result.mergeAt(index, shape);
+    if (containsAddress(shape))
+    {
+      return result;
+    }
+
+    std::unique_ptr< Shape > owned_shape(shape);
+    Shape *const stored_shape = owned_shape.get();
+    result.insertOwned(index, &stored_shape, 1);
+    owned_shape.release();
     return result;
   }
 
   CompositeShape CompositeShape::mergeAt(std::size_t index, const CompositeShape &other) const
   {
-    CompositeShape result(*this);
-    result.mergeAt(index, other);
-    return result;
+    return mergeClonesAtConst(index, other);
   }
 
   CompositeShape CompositeShape::mergeAt(std::size_t index, CompositeShape &&other) const
   {
-    CompositeShape result(*this);
-    result.mergeAt(index, std::move(other));
-    return result;
+    return mergeOwnedAtConst(index, other);
+  }
+
+  std::size_t CompositeShape::mergeAt()
+  {
+    return merge();
   }
 
   std::size_t CompositeShape::mergeAt() const

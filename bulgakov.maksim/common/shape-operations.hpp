@@ -1,5 +1,5 @@
-#ifndef COMMON_SHAPE_UTILS_HPP
-#define COMMON_SHAPE_UTILS_HPP
+#ifndef SHAPE_OPERATIONS_HPP
+#define SHAPE_OPERATIONS_HPP
 
 #include "shape.hpp"
 

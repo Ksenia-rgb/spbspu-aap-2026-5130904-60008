@@ -1,18 +1,16 @@
 #include <algorithm>
 #include <cctype>
-#include <cmath>
 #include <cstddef>
 #include <exception>
 #include <iomanip>
 #include <iostream>
 #include <stdexcept>
-
 #include "../common/base-types.hpp"
 #include "../common/diamond.hpp"
 #include "../common/square.hpp"
 #include "../common/rectangle.hpp"
 #include "../common/shape.hpp"
-#include "../common/shape-utils.hpp"
+#include "../common/shape-operations.hpp"
 
 namespace bulgakov
 {

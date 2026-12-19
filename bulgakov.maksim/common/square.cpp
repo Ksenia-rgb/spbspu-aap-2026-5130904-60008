@@ -1,8 +1,5 @@
 #include "square.hpp"
-#include "shape-utils.hpp"
-
-#include <cmath>
-#include <stdexcept>
+#include "shape-operations.hpp"
 
 namespace bulgakov {
 Square::Square(double side, point_t center) : side_(side), center_(center) {
@@ -22,17 +19,15 @@ void Square::move(point_t position) {
 }
 
 void Square::move(double dx, double dy) {
-  if (!std::isfinite(dx) || !std::isfinite(dy) ||
-      !std::isfinite(center_.x + dx) || !std::isfinite(center_.y + dy)) {
-    throw std::invalid_argument("Square offset must be finite");
-  }
-  center_.x += dx;
-  center_.y += dy;
+  requirePoint(point_t{dx, dy});
+  const point_t next{center_.x + dx, center_.y + dy};
+  requirePoint(next);
+  center_ = next;
 }
 
 void Square::scale(double k) {
   requirePositive(k, "Scale must be positive and finite");
-  requirePositive(side_ * k, "Scale must be positive and finite");
+  requirePositive(side_ * k, "Scaled square side must be positive and finite");
   side_ *= k;
 }
 
