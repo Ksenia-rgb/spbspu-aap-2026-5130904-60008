@@ -25,32 +25,32 @@ namespace babikov
     data_ = {width, height, center};
   }
 
-  double Rectangle::getArea() const
+  Shape* Rectangle::clone() const
+  {
+    return new Rectangle(*this);
+  }
+
+  double Rectangle::doGetArea() const
   {
     return data_.width * data_.height;
   }
 
-  rectangle_t Rectangle::getFrameRect() const
+  rectangle_t Rectangle::doGetFrameRect() const
   {
     return data_;
   }
 
-  void Rectangle::move(const point_t& position)
+  void Rectangle::doMove(const point_t& position)
   {
-    if (!std::isfinite(position.x) || !std::isfinite(position.y))
-    {
-      throw std::invalid_argument("Invalid destination point");
-    }
-
     data_.pos = position;
   }
 
-  void Rectangle::move(double dx, double dy)
+  void Rectangle::doMove(double dx, double dy)
   {
     const double new_x = data_.pos.x + dx;
     const double new_y = data_.pos.y + dy;
 
-    if (!std::isfinite(dx) || !std::isfinite(dy) || !std::isfinite(new_x) || !std::isfinite(new_y))
+    if (!std::isfinite(new_x) || !std::isfinite(new_y))
     {
       throw std::invalid_argument("Invalid displacement");
     }
@@ -58,12 +58,12 @@ namespace babikov
     data_.pos = {new_x, new_y};
   }
 
-  void Rectangle::scale(double coefficient)
+  void Rectangle::doScale(double coefficient)
   {
     const double new_width = data_.width * coefficient;
     const double new_height = data_.height * coefficient;
 
-    if (!std::isfinite(coefficient) || coefficient <= 0.0 || !std::isfinite(new_width) || !std::isfinite(new_height))
+    if (!std::isfinite(new_width) || !std::isfinite(new_height))
     {
       throw std::invalid_argument("Invalid rectangle scale coefficient");
     }
@@ -72,3 +72,4 @@ namespace babikov
     data_.height = new_height;
   }
 }
+
