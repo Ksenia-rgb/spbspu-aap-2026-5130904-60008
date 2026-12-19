@@ -1,14 +1,15 @@
-#ifndef RECTANGLE_HPP
-#define RECTANGLE_HPP
+#ifndef CIRCLE_HPP
+#define CIRCLE_HPP
 
 #include "shape.hpp"
 
 namespace teplikov
 {
-  class Rectangle: public Shape
+  class Circle: public Shape
   {
   public:
-    explicit Rectangle(const rectangle_t &);
+    Circle(const point_t &, double);
+    std::unique_ptr< Shape > clone() const override;
     double getArea() const override;
     rectangle_t getFrameRect() const override;
     void move(const point_t &) override;
@@ -16,7 +17,8 @@ namespace teplikov
     void scale(double) override;
 
   private:
-    rectangle_t rect_;
+    point_t pos_;
+    double radius_;
   };
 }
 
