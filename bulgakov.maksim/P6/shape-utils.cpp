@@ -1,4 +1,5 @@
 #include "shape-utils.hpp"
+#include "../common/shape-utils.hpp"
 
 #include <algorithm>
 #include <cmath>
@@ -10,22 +11,6 @@ namespace bulgakov
   namespace
   {
     constexpr double kTwo = 2.0;
-
-    void requirePositive(double value, const char *message)
-    {
-      if (!std::isfinite(value) || value <= 0.0)
-      {
-        throw std::invalid_argument(message);
-      }
-    }
-
-    void requirePoint(point_t point)
-    {
-      if (!std::isfinite(point.x) || !std::isfinite(point.y))
-      {
-        throw std::invalid_argument("Coordinates must be finite");
-      }
-    }
 
     double calculateTotalArea(const CompositeShape &shapes, std::size_t index)
     {
@@ -60,20 +45,6 @@ namespace bulgakov
     }
 
     return rectangle_t{right - left, top - bottom, point_t{(left + right) / kTwo, (bottom + top) / kTwo}};
-  }
-
-  void scaleAbout(Shape &shape, point_t pivot, double coefficient)
-  {
-    requirePoint(pivot);
-    requirePositive(coefficient, "Scale coefficient must be positive and finite");
-
-    const point_t before = shape.getFrameRect().pos;
-    const point_t target{pivot.x + coefficient * (before.x - pivot.x), pivot.y + coefficient * (before.y - pivot.y)};
-    requirePoint(target);
-
-    shape.scale(coefficient);
-    const point_t after = shape.getFrameRect().pos;
-    shape.move(target.x - after.x, target.y - after.y);
   }
 
   void scaleAll(CompositeShape &shapes, point_t pivot, double coefficient)

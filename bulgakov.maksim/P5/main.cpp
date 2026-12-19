@@ -12,26 +12,11 @@
 #include "../common/square.hpp"
 #include "../common/rectangle.hpp"
 #include "../common/shape.hpp"
+#include "../common/shape-utils.hpp"
 
 namespace bulgakov
 {
   constexpr double kTwo = 2.0;
-
-  void requirePositive(double value, const char *message)
-  {
-    if (!std::isfinite(value) || value <= 0.0)
-    {
-      throw std::invalid_argument(message);
-    }
-  }
-
-  void requirePoint(point_t point)
-  {
-    if (!std::isfinite(point.x) || !std::isfinite(point.y))
-    {
-      throw std::invalid_argument("Coordinates must be finite");
-    }
-  }
 
   rectangle_t getTotalFrame(Shape *shapes[], std::size_t count)
   {
@@ -58,20 +43,6 @@ namespace bulgakov
     }
 
     return rectangle_t{right - left, top - bottom, point_t{(left + right) / kTwo, (bottom + top) / kTwo}};
-  }
-
-  void scaleAbout(Shape &shape, point_t pivot, double k)
-  {
-    requirePoint(pivot);
-    requirePositive(k, "Scale must be positive and finite");
-
-    const point_t before = shape.getFrameRect().pos;
-    const point_t target{pivot.x + k * (before.x - pivot.x), pivot.y + k * (before.y - pivot.y)};
-
-    shape.scale(k);
-
-    const point_t after = shape.getFrameRect().pos;
-    shape.move(target.x - after.x, target.y - after.y);
   }
 
   void scaleAll(Shape *shapes[], std::size_t count, point_t pivot, double k)

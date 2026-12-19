@@ -274,9 +274,19 @@ namespace bulgakov
     return add(size_, shape);
   }
 
+  CompositeShape CompositeShape::append(Shape *shape) const
+  {
+    return add(size_, shape);
+  }
+
   CompositeShape CompositeShape::append(const CompositeShape &other) const
   {
     return add(size_, other);
+  }
+
+  CompositeShape CompositeShape::append(CompositeShape &&other) const
+  {
+    return add(size_, std::move(other));
   }
 
   void CompositeShape::preappend(const Shape &shape)
@@ -304,9 +314,19 @@ namespace bulgakov
     return add(0, shape);
   }
 
+  CompositeShape CompositeShape::preappend(Shape *shape) const
+  {
+    return add(0, shape);
+  }
+
   CompositeShape CompositeShape::preappend(const CompositeShape &other) const
   {
     return add(0, other);
+  }
+
+  CompositeShape CompositeShape::preappend(CompositeShape &&other) const
+  {
+    return add(0, std::move(other));
   }
 
   void CompositeShape::add(std::size_t index, const Shape &shape)
@@ -391,10 +411,24 @@ namespace bulgakov
     return result;
   }
 
+  CompositeShape CompositeShape::add(std::size_t index, Shape *shape) const
+  {
+    CompositeShape result(*this);
+    result.add(index, shape);
+    return result;
+  }
+
   CompositeShape CompositeShape::add(std::size_t index, const CompositeShape &other) const
   {
     CompositeShape result(*this);
     result.add(index, other);
+    return result;
+  }
+
+  CompositeShape CompositeShape::add(std::size_t index, CompositeShape &&other) const
+  {
+    CompositeShape result(*this);
+    result.add(index, std::move(other));
     return result;
   }
 
@@ -518,6 +552,34 @@ namespace bulgakov
     return duplicates;
   }
 
+  CompositeShape CompositeShape::merge(const Shape &shape) const
+  {
+    CompositeShape result(*this);
+    result.merge(shape);
+    return result;
+  }
+
+  CompositeShape CompositeShape::merge(Shape *shape) const
+  {
+    CompositeShape result(*this);
+    result.merge(shape);
+    return result;
+  }
+
+  CompositeShape CompositeShape::merge(const CompositeShape &other) const
+  {
+    CompositeShape result(*this);
+    result.merge(other);
+    return result;
+  }
+
+  CompositeShape CompositeShape::merge(CompositeShape &&other) const
+  {
+    CompositeShape result(*this);
+    result.merge(std::move(other));
+    return result;
+  }
+
   std::size_t CompositeShape::merge() const
   {
     std::size_t duplicates = 0;
@@ -549,6 +611,44 @@ namespace bulgakov
   std::size_t CompositeShape::premerge(CompositeShape &&other)
   {
     return mergeAt(0, std::move(other));
+  }
+
+  std::size_t CompositeShape::premerge()
+  {
+    return merge();
+  }
+
+  CompositeShape CompositeShape::premerge(const Shape &shape) const
+  {
+    CompositeShape result(*this);
+    result.premerge(shape);
+    return result;
+  }
+
+  CompositeShape CompositeShape::premerge(Shape *shape) const
+  {
+    CompositeShape result(*this);
+    result.premerge(shape);
+    return result;
+  }
+
+  CompositeShape CompositeShape::premerge(const CompositeShape &other) const
+  {
+    CompositeShape result(*this);
+    result.premerge(other);
+    return result;
+  }
+
+  CompositeShape CompositeShape::premerge(CompositeShape &&other) const
+  {
+    CompositeShape result(*this);
+    result.premerge(std::move(other));
+    return result;
+  }
+
+  std::size_t CompositeShape::premerge() const
+  {
+    return merge();
   }
 
   std::size_t CompositeShape::mergeAt(std::size_t index, const Shape &shape)
@@ -611,6 +711,44 @@ namespace bulgakov
       return other.size_;
     }
     return mergeOwnedAt(index, other);
+  }
+
+  std::size_t CompositeShape::mergeAt()
+  {
+    return merge();
+  }
+
+  CompositeShape CompositeShape::mergeAt(std::size_t index, const Shape &shape) const
+  {
+    CompositeShape result(*this);
+    result.mergeAt(index, shape);
+    return result;
+  }
+
+  CompositeShape CompositeShape::mergeAt(std::size_t index, Shape *shape) const
+  {
+    CompositeShape result(*this);
+    result.mergeAt(index, shape);
+    return result;
+  }
+
+  CompositeShape CompositeShape::mergeAt(std::size_t index, const CompositeShape &other) const
+  {
+    CompositeShape result(*this);
+    result.mergeAt(index, other);
+    return result;
+  }
+
+  CompositeShape CompositeShape::mergeAt(std::size_t index, CompositeShape &&other) const
+  {
+    CompositeShape result(*this);
+    result.mergeAt(index, std::move(other));
+    return result;
+  }
+
+  std::size_t CompositeShape::mergeAt() const
+  {
+    return merge();
   }
 
   Shape &CompositeShape::first()

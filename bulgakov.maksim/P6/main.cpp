@@ -1,8 +1,8 @@
+#include <cctype>
 #include <exception>
 #include <iomanip>
 #include <iostream>
 #include <stdexcept>
-#include <string>
 #include <utility>
 
 #include "composite-shape.hpp"
@@ -55,15 +55,13 @@ int main()
       std::cerr << "ERROR: enter three numbers: x y k\n";
       return 1;
     }
-    const std::string trailing_input = []()
+    char tail = '\0';
+    while (std::cin.get(tail) && tail != '\n')
     {
-      std::string input;
-      std::getline(std::cin, input);
-      return input;
-    }();
-    if (trailing_input.find_first_not_of(" \t\r") != std::string::npos)
-    {
-      throw std::invalid_argument("Unexpected characters after scale parameters");
+      if (!std::isspace(static_cast< unsigned char >(tail)))
+      {
+        throw std::invalid_argument("Unexpected characters after scale parameters");
+      }
     }
 
     bulgakov::scaleAll(shapes, pivot, coefficient);

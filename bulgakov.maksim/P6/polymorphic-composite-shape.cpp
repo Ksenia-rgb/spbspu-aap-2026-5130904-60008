@@ -1,4 +1,5 @@
 #include "polymorphic-composite-shape.hpp"
+#include "../common/shape-utils.hpp"
 
 #include <algorithm>
 #include <cmath>
@@ -10,14 +11,6 @@ namespace bulgakov
   namespace
   {
     constexpr double kTwo = 2.0;
-
-    void requireFinitePoint(point_t point)
-    {
-      if (!std::isfinite(point.x) || !std::isfinite(point.y))
-      {
-        throw std::invalid_argument("Coordinates must be finite");
-      }
-    }
   }
 
   PolymorphicCompositeShape::PolymorphicCompositeShape(const CompositeShape &other):
@@ -65,7 +58,7 @@ namespace bulgakov
 
   void PolymorphicCompositeShape::move(point_t point)
   {
-    requireFinitePoint(point);
+    requirePoint(point);
     if (empty())
     {
       return;
@@ -103,7 +96,7 @@ namespace bulgakov
       Shape &shape = get(i);
       const point_t before = shape.getFrameRect().pos;
       const point_t target{pivot.x + coefficient * (before.x - pivot.x), pivot.y + coefficient * (before.y - pivot.y)};
-      requireFinitePoint(target);
+      requirePoint(target);
 
       shape.scale(coefficient);
       const point_t after = shape.getFrameRect().pos;
