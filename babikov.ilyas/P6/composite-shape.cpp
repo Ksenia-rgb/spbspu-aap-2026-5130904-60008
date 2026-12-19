@@ -392,6 +392,41 @@ namespace babikov
     return mergeAt(shape, 0);
   }
 
+  CompositeShape CompositeShape::mergeAt(const Shape& shape, std::size_t index) const
+  {
+    if (index > size_)
+    {
+      throw std::out_of_range(OUT_OF_RANGE_ERR);
+    }
+
+    std::size_t adjusted_index = index;
+    for (std::size_t i = 0; i < index; ++i)
+    {
+      if (containsAddress(data_[i], i))
+      {
+        --adjusted_index;
+      }
+    }
+
+    CompositeShape result = deduplicateCopy();
+    if (!containsAddress(&shape, size_))
+    {
+      result.add(shape, adjusted_index);
+    }
+
+    return result;
+  }
+
+  CompositeShape CompositeShape::merge(const Shape& shape) const
+  {
+    return mergeAt(shape, size_);
+  }
+
+  CompositeShape CompositeShape::premerge(const Shape& shape) const
+  {
+    return mergeAt(shape, 0);
+  }
+
   std::size_t CompositeShape::mergeAt(const CompositeShape& other, std::size_t index)
   {
     if (this == &other)
@@ -659,11 +694,23 @@ namespace babikov
       {
         moved_other.data_[moved_other.size_] = current;
         ++moved_other.size_;
-        other.data_[i] = nullptr;
       }
     }
 
-    other.clear();
+    for (std::size_t i = 0; i < other.size_; ++i)
+    {
+      Shape* const current = other.data_[i];
+      const bool in_self = containsAddress(current, size_);
+      const bool in_other = other.containsAddress(current, i);
+
+      if (!in_self && in_other)
+      {
+        delete current;
+      }
+      other.data_[i] = nullptr;
+    }
+    other.size_ = 0;
+
     result.add(std::move(moved_other), adjusted_index);
 
     return result;

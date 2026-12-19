@@ -47,18 +47,21 @@ namespace babikov
     CompositeShape preappend(CompositeShape&& other) const;
 
     std::size_t merge(Shape* shape);
+    CompositeShape merge(const Shape& shape) const;
     std::size_t merge(const CompositeShape& other);
     std::size_t merge(CompositeShape&& other);
     CompositeShape merge(const CompositeShape& other) const;
     CompositeShape merge(CompositeShape&& other) const;
 
     std::size_t premerge(Shape* shape);
+    CompositeShape premerge(const Shape& shape) const;
     std::size_t premerge(const CompositeShape& other);
     std::size_t premerge(CompositeShape&& other);
     CompositeShape premerge(const CompositeShape& other) const;
     CompositeShape premerge(CompositeShape&& other) const;
 
     std::size_t mergeAt(Shape* shape, std::size_t index);
+    CompositeShape mergeAt(const Shape& shape, std::size_t index) const;
     std::size_t mergeAt(const CompositeShape& other, std::size_t index);
     std::size_t mergeAt(CompositeShape&& other, std::size_t index);
     CompositeShape mergeAt(const CompositeShape& other, std::size_t index) const;
