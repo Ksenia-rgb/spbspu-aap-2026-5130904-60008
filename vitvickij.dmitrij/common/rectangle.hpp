@@ -1,15 +1,16 @@
-#ifndef DIAMOND_HPP
-#define DIAMOND_HPP
+#ifndef RECTANGLE_HPP
+#define RECTANGLE_HPP
 
 #include "shape.hpp"
 
 namespace vitvickij
 {
-  class Diamond: public Shape
+  class Rectangle: public Shape
   {
   public:
-    Diamond(const point_t& center, double horizontal_diagonal, double vertical_diagonal);
+    Rectangle(const point_t& center, double width, double height);
 
+    std::unique_ptr< Shape > clone() const override;
     double getArea() const override;
     rectangle_t getFrameRect() const override;
     void move(const point_t& point) override;
@@ -18,8 +19,8 @@ namespace vitvickij
 
   private:
     point_t center_;
-    double horizontal_diagonal_;
-    double vertical_diagonal_;
+    double width_;
+    double height_;
   };
 }
 

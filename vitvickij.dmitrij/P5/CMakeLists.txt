@@ -7,9 +7,12 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 
 add_executable(lab
   main.cpp
-  rectangle.cpp
-  square.cpp
-  diamond.cpp
+  ../common/demo.cpp
+  ../common/geometry.cpp
+  ../common/rectangle.cpp
+  ../common/square.cpp
+  ../common/diamond.cpp
 )
 
+target_include_directories(lab PRIVATE ../common)
 target_compile_options(lab PRIVATE -Wall -Wextra -Wpedantic)
