@@ -20,34 +20,34 @@ namespace babikov
     data_ = {side, center};
   }
 
-  double Xquare::getArea() const
+  Shape* Xquare::clone() const
+  {
+    return new Xquare(*this);
+  }
+
+  double Xquare::doGetArea() const
   {
     return data_.side * data_.side;
   }
 
-  rectangle_t Xquare::getFrameRect() const
+  rectangle_t Xquare::doGetFrameRect() const
   {
     const double diagonal = data_.side * std::sqrt(2.0);
 
     return {diagonal, diagonal, data_.pos};
   }
 
-  void Xquare::move(const point_t& position)
+  void Xquare::doMove(const point_t& position)
   {
-    if (!std::isfinite(position.x) || !std::isfinite(position.y))
-    {
-      throw std::invalid_argument("Invalid destination point");
-    }
-
     data_.pos = position;
   }
 
-  void Xquare::move(double dx, double dy)
+  void Xquare::doMove(double dx, double dy)
   {
     const double new_x = data_.pos.x + dx;
     const double new_y = data_.pos.y + dy;
 
-    if (!std::isfinite(dx) || !std::isfinite(dy) || !std::isfinite(new_x) || !std::isfinite(new_y))
+    if (!std::isfinite(new_x) || !std::isfinite(new_y))
     {
       throw std::invalid_argument("Invalid displacement");
     }
@@ -55,11 +55,11 @@ namespace babikov
     data_.pos = {new_x, new_y};
   }
 
-  void Xquare::scale(double coefficient)
+  void Xquare::doScale(double coefficient)
   {
     const double new_side = data_.side * coefficient;
 
-    if (!std::isfinite(coefficient) || coefficient <= 0.0 || !std::isfinite(new_side))
+    if (!std::isfinite(new_side))
     {
       throw std::invalid_argument("Invalid xquare scale coefficient");
     }
@@ -67,3 +67,4 @@ namespace babikov
     data_.side = new_side;
   }
 }
+
