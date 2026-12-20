@@ -1,37 +1,20 @@
 #include <algorithm>
 #include <cctype>
-#include <cmath>
 #include <cstddef>
 #include <exception>
 #include <iomanip>
 #include <iostream>
 #include <stdexcept>
-
-#include "base-types.hpp"
-#include "diamond.hpp"
-#include "quare.hpp"
-#include "rectangle.hpp"
-#include "shape.hpp"
+#include "../common/base-types.hpp"
+#include "../common/diamond.hpp"
+#include "../common/square.hpp"
+#include "../common/rectangle.hpp"
+#include "../common/shape.hpp"
+#include "../common/shape-operations.hpp"
 
 namespace bulgakov
 {
   constexpr double kTwo = 2.0;
-
-  void requirePositive(double value, const char *message)
-  {
-    if (!std::isfinite(value) || value <= 0.0)
-    {
-      throw std::invalid_argument(message);
-    }
-  }
-
-  void requirePoint(point_t point)
-  {
-    if (!std::isfinite(point.x) || !std::isfinite(point.y))
-    {
-      throw std::invalid_argument("Coordinates must be finite");
-    }
-  }
 
   rectangle_t getTotalFrame(Shape *shapes[], std::size_t count)
   {
@@ -58,20 +41,6 @@ namespace bulgakov
     }
 
     return rectangle_t{right - left, top - bottom, point_t{(left + right) / kTwo, (bottom + top) / kTwo}};
-  }
-
-  void scaleAbout(Shape &shape, point_t pivot, double k)
-  {
-    requirePoint(pivot);
-    requirePositive(k, "Scale must be positive and finite");
-
-    const point_t before = shape.getFrameRect().pos;
-    const point_t target{pivot.x + k * (before.x - pivot.x), pivot.y + k * (before.y - pivot.y)};
-
-    shape.scale(k);
-
-    const point_t after = shape.getFrameRect().pos;
-    shape.move(target.x - after.x, target.y - after.y);
   }
 
   void scaleAll(Shape *shapes[], std::size_t count, point_t pivot, double k)
@@ -119,9 +88,9 @@ int main()
   constexpr double kDiamondX = 2.0;
   constexpr double kDiamondY = 1.0;
 
-  constexpr double kQuareSide = 3.0;
-  constexpr double kQuareX = -1.0;
-  constexpr double kQuareY = 0.5;
+  constexpr double kSquareSide = 3.0;
+  constexpr double kSquareX = -1.0;
+  constexpr double kSquareY = 0.5;
 
   try
   {
@@ -130,9 +99,9 @@ int main()
     bulgakov::Diamond diamond(
         kDiamondHorizontalDiagonal, kDiamondVerticalDiagonal, bulgakov::point_t{kDiamondX, kDiamondY});
 
-    bulgakov::Quare quare(kQuareSide, bulgakov::point_t{kQuareX, kQuareY});
+    bulgakov::Square square(kSquareSide, bulgakov::point_t{kSquareX, kSquareY});
 
-    bulgakov::Shape *shapes[] = {&rectangle, &diamond, &quare};
+    bulgakov::Shape *shapes[] = {&rectangle, &diamond, &square};
 
     const std::size_t count = sizeof(shapes) / sizeof(shapes[0]);
 

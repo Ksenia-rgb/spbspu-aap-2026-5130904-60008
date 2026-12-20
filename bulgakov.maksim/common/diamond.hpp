@@ -15,6 +15,7 @@ namespace bulgakov
     void move(point_t position) override;
     void move(double dx, double dy) override;
     void scale(double k) override;
+    Shape *clone() const override;
 
   private:
     double horizontal_diagonal_;
