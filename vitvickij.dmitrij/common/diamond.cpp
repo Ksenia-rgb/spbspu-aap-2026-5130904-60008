@@ -33,6 +33,11 @@ namespace vitvickij
     }
   }
 
+  std::unique_ptr< Shape > Diamond::clone() const
+  {
+    return std::make_unique< Diamond >(*this);
+  }
+
   double Diamond::getArea() const
   {
     return horizontal_diagonal_ * vertical_diagonal_ * half;
