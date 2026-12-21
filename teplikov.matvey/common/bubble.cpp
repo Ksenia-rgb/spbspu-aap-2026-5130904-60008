@@ -49,3 +49,8 @@ void teplikov::Bubble::scale(double factor)
   circle_ = scaled;
   offset_ = offset;
 }
+
+std::unique_ptr< teplikov::Shape > teplikov::Bubble::clone() const
+{
+  return std::unique_ptr< Shape >(new Bubble(*this));
+}

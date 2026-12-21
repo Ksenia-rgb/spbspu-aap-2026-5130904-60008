@@ -7,9 +7,9 @@
 #include <stdexcept>
 #include <string>
 
-#include "bubble.hpp"
-#include "circle.hpp"
-#include "rectangle.hpp"
+#include "../common/bubble.hpp"
+#include "../common/circle.hpp"
+#include "../common/rectangle.hpp"
 
 namespace teplikov
 {
