@@ -52,3 +52,8 @@ void bakoz::Rectangle::scale(double k)
   data_.width *= k;
   data_.height *= k;
 }
+
+bakoz::Shape* bakoz::Rectangle::clone() const
+{
+  return new Rectangle(*this);
+}
