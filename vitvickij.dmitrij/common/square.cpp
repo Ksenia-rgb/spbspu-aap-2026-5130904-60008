@@ -30,6 +30,11 @@ namespace vitvickij
     }
   }
 
+  std::unique_ptr< Shape > Square::clone() const
+  {
+    return std::make_unique< Square >(*this);
+  }
+
   double Square::getArea() const
   {
     return side_ * side_;

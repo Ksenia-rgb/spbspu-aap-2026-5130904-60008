@@ -40,6 +40,11 @@ namespace vitvickij
     }
   }
 
+  std::unique_ptr< Shape > Rectangle::clone() const
+  {
+    return std::make_unique< Rectangle >(*this);
+  }
+
   double Rectangle::getArea() const
   {
     return width_ * height_;

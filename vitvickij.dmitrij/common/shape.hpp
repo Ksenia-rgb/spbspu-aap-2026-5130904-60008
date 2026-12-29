@@ -2,12 +2,14 @@
 #define SHAPE_HPP
 
 #include "base-types.hpp"
+#include <memory>
 
 namespace vitvickij
 {
   class Shape
   {
   public:
+    virtual std::unique_ptr< Shape > clone() const = 0;
     virtual double getArea() const = 0;
     virtual rectangle_t getFrameRect() const = 0;
     virtual void move(const point_t& point) = 0;
