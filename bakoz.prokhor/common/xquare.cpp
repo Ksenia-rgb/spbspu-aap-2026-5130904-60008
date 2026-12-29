@@ -8,11 +8,11 @@ bakoz::Xquare::Xquare(double side, point_t center):
 {
   if (!std::isfinite(side) || side <= 0.0)
   {
-    throw std::invalid_argument("side must be positive and finite");
+    throw std::invalid_argument("Side must be positive and finite");
   }
   if (!std::isfinite(center.x) || !std::isfinite(center.y))
   {
-    throw std::invalid_argument("coordinates must be finite");
+    throw std::invalid_argument("Coordinates must be finite");
   }
 }
 
@@ -32,7 +32,7 @@ void bakoz::Xquare::move(point_t position)
 {
   if (!std::isfinite(position.x) || !std::isfinite(position.y))
   {
-    throw std::invalid_argument("coordinates must be finite");
+    throw std::invalid_argument("Coordinates must be finite");
   }
   center_ = position;
 }
@@ -46,7 +46,12 @@ void bakoz::Xquare::scale(double k)
 {
   if (!std::isfinite(k) || k <= 0.0)
   {
-    throw std::invalid_argument("scale must be positive and finite");
+    throw std::invalid_argument("Scale must be positive and finite");
   }
   side_ *= k;
+}
+
+bakoz::Shape* bakoz::Xquare::clone() const
+{
+  return new Xquare(*this);
 }

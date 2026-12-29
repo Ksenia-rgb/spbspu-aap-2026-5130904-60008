@@ -1,23 +1,25 @@
-#ifndef RECTANGLE_HPP
-#define RECTANGLE_HPP
+#ifndef XQUARE_HPP
+#define XQUARE_HPP
 
 #include "shape.hpp"
 
 namespace bakoz
 {
-  class Rectangle: public Shape
+  class Xquare: public Shape
   {
   public:
-    Rectangle(double width, double height, point_t center);
+    Xquare(double side, point_t center);
 
     double getArea() const override;
     rectangle_t getFrameRect() const override;
     void move(point_t position) override;
     void move(double dx, double dy) override;
     void scale(double k) override;
+    Shape* clone() const override;
 
   private:
-    rectangle_t data_;
+    double side_;
+    point_t center_;
   };
 }
 
